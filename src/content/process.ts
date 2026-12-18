@@ -6,7 +6,6 @@ export interface ProcessPhase {
   outputs: string[];
 }
 
-// TODO: replace (whole list, all copy below is placeholder)
 export const processPhases: ProcessPhase[] = [
   {
     index: "01",

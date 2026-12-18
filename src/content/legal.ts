@@ -1,17 +1,29 @@
 import type { TitledText } from "./company";
 
-/* TODO: replace. Placeholder text only, not legal advice. Have both pages reviewed before launch. */
+/* Plain-language pages that describe how this site really works. Have them reviewed if the site starts storing data. */
 
 export const privacy: TitledText[] = [
-  { title: "What we collect", text: "When you send a brief we receive the details you type into the form: your name, email address, company and project information." },
-  { title: "How we use it", text: "We use these details to reply to you and to prepare for a possible project. We do not sell them." },
-  { title: "How long we keep it", text: "Placeholder. State how long enquiries are kept and how they are deleted." },
-  { title: "Your choices", text: "Placeholder. Explain how someone can ask to see, correct or delete their details." },
+  {
+    title: "What we collect",
+    text: "This site does not store what you type into the brief form. The form writes your answers into a WhatsApp message or an email, and you decide whether to send it.",
+  },
+  {
+    title: "How we use it",
+    text: "When you send us a message, we use your details to reply and to prepare for a possible project. We do not sell them.",
+  },
+  {
+    title: "Other services",
+    text: "Instagram reels load only after you tap one, and Instagram’s own privacy policy applies from that moment. WhatsApp and email work under the terms of their own providers.",
+  },
+  {
+    title: "Your choices",
+    text: "You can ask us to show, correct or delete the messages you have sent us. Write to us using the details on the contact page.",
+  },
 ];
 
 export const terms: TitledText[] = [
-  { title: "Using this site", text: "Placeholder. Describe what visitors may and may not do with the site." },
-  { title: "Our work", text: "Placeholder. State who owns the work, names and images shown here." },
-  { title: "Liability", text: "Placeholder. Add the limits of liability that apply to this site." },
-  { title: "Governing law", text: "Placeholder. Name the law and courts that apply." },
+  { title: "Using this site", text: "You are welcome to browse the site and share links to it. Please do not copy its design or content, or use it in a way that harms the site or other visitors." },
+  { title: "Work and names shown here", text: "Brand names, logos, packs and films belong to their owners. They appear here to show the design work we have done. If something should be changed or removed, tell us and we will look at it promptly." },
+  { title: "Quotes and projects", text: "Nothing on this site is a fixed offer. Scope, price and timing are agreed in writing before any work starts." },
+  { title: "Changes", text: "We update the site from time to time, and these terms may change with it." },
 ];

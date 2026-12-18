@@ -4,7 +4,8 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useRef, useState, type InputHTMLAttributes, type ReactNode, type Ref } from "react";
 import { useForm } from "react-hook-form";
 import { Button } from "@/components/ui/Button";
-import { briefSchema, budgets, projectTypes, timelines, type Brief } from "@/lib/brief";
+import { site } from "@/content/site";
+import { briefMessage, briefSchema, budgets, projectTypes, timelines, type Brief } from "@/lib/brief";
 import { gsap, useGSAP } from "@/lib/gsap";
 
 const STEPS: { title: string; fields: (keyof Brief)[] }[] = [
@@ -36,7 +37,10 @@ function Chip({ children, ref, ...input }: InputHTMLAttributes<HTMLInputElement>
   );
 }
 
-function Success() {
+const LINK = "inline-flex min-h-12 items-center rounded-pill px-6 font-bold no-underline";
+const whatsappLink = (message: string) => `${site.whatsapp}?text=${encodeURIComponent(message)}`;
+
+function Success({ message }: { message: string }) {
   const ref = useRef<HTMLDivElement>(null);
   useGSAP(
     () => {
@@ -63,8 +67,22 @@ function Success() {
           strokeLinejoin="round"
         />
       </svg>
-      <h3 className="mt-8">Brief received.</h3>
-      <p className="mt-3 text-brand-white/80">Thank you. We will read it properly and come back to you by email.</p>
+      <h3 className="mt-8">One last tap.</h3>
+      <p className="mt-3 max-w-[44ch] text-brand-white/80">
+        Your brief is written and waiting in WhatsApp. Press send there and it reaches us. Prefer email? That works too.
+      </p>
+      <div className="mt-8 flex flex-wrap gap-3">
+        <a href={whatsappLink(message)} target="_blank" rel="noopener noreferrer" data-cursor="link" className={`${LINK} bg-brand-lime text-brand-black hover:bg-brand-lime-hover`}>
+          Open WhatsApp again
+        </a>
+        <a
+          href={`mailto:${site.email}?subject=${encodeURIComponent("New project brief")}&body=${encodeURIComponent(message)}`}
+          data-cursor="link"
+          className={`${LINK} border border-brand-white hover:bg-surface`}
+        >
+          Send by email
+        </a>
+      </div>
     </div>
   );
 }
@@ -74,12 +92,11 @@ export function BriefForm() {
   const direction = useRef(1);
   const moved = useRef(false);
   const [step, setStep] = useState(0);
-  const [sent, setSent] = useState(false);
+  const [message, setMessage] = useState("");
   const {
     register,
     trigger,
     handleSubmit,
-    setError,
     formState: { errors, isSubmitting },
   } = useForm<Brief>({
     resolver: zodResolver(briefSchema),
@@ -104,21 +121,15 @@ export function BriefForm() {
     setStep(next);
   };
 
-  const send = handleSubmit(async (brief) => {
-    try {
-      const response = await fetch("/api/brief", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(brief),
-      });
-      if (!response.ok) throw new Error(`Brief request failed: ${response.status}`);
-      setSent(true);
-    } catch {
-      setError("root", { message: "Your brief was not sent. Check your connection and try again, or email us." });
-    }
+  const send = handleSubmit((brief) => {
+    const text = briefMessage(brief);
+    const opened = window.open(whatsappLink(text), "_blank");
+    // Cuts the link back to this page. If the browser blocked the tab, the buttons on the next screen still work.
+    if (opened) opened.opener = null;
+    setMessage(text);
   });
 
-  if (sent) return <Success />;
+  if (message) return <Success message={message} />;
 
   const errorProps = (name: keyof Brief) => ({
     "aria-invalid": errors[name] ? true : undefined,
@@ -218,9 +229,6 @@ export function BriefForm() {
         </fieldset>
       </div>
 
-      <p role="alert" className="text-[var(--error)]">
-        {errors.root?.message}
-      </p>
       <div className="mt-8 flex gap-3">
         {step > 0 ? (
           <Button variant="secondary" onClick={() => goTo(step - 1)}>
@@ -228,7 +236,7 @@ export function BriefForm() {
           </Button>
         ) : null}
         <Button type="submit" disabled={isSubmitting}>
-          {isLast ? (isSubmitting ? "Sending…" : "Send brief") : "Continue"}
+          {isLast ? "Send on WhatsApp" : "Continue"}
         </Button>
       </div>
     </form>

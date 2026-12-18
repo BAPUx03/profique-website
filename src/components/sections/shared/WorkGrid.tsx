@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { TransitionLink } from "@/components/motion/TransitionLink";
+import { BrandLink } from "@/components/sections/shared/BrandLink";
 import { BrandScene } from "@/components/sections/shared/BrandScene";
 import { FilterBar } from "@/components/ui/FilterBar";
 import type { Project, WorkCategory } from "@/content/types";
@@ -51,7 +51,7 @@ export function WorkGrid({ projects }: { projects: Project[] }) {
       <ul ref={gridRef} className="relative mt-12 grid items-start gap-x-6 gap-y-14 md:grid-cols-2">
         {projects.map((project, index) => (
           <li key={project.slug} data-flip-id={project.slug} className={isShown(project) ? "" : "hidden"}>
-            <TransitionLink href={`/work/${project.slug}`} data-cursor="view" className="group block no-underline">
+            <BrandLink project={project}>
               <div
                 className="relative aspect-[4/3] overflow-hidden rounded-[24px]"
               >
@@ -64,7 +64,7 @@ export function WorkGrid({ projects }: { projects: Project[] }) {
                 <span className="tabular-nums text-muted">{project.year}</span>
               </div>
               <p className="mt-1 text-muted">{project.services.join(", ")}</p>
-            </TransitionLink>
+            </BrandLink>
           </li>
         ))}
       </ul>

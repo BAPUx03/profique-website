@@ -1,5 +1,5 @@
 import { ClipReveal } from "@/components/motion/ClipReveal";
-import { TransitionLink } from "@/components/motion/TransitionLink";
+import { BrandLink } from "@/components/sections/shared/BrandLink";
 import { BrandScene } from "@/components/sections/shared/BrandScene";
 import { Tag } from "@/components/ui/Tag";
 import type { Project } from "@/content/types";
@@ -7,7 +7,7 @@ import type { Project } from "@/content/types";
 /** Large homepage card: full-width animated scene with an info row underneath. */
 export function ProjectCard({ project, index }: { project: Project; index: number }) {
   return (
-    <TransitionLink href={`/work/${project.slug}`} data-cursor="view" className="group block no-underline">
+    <BrandLink project={project}>
       <ClipReveal className="aspect-[4/5] md:aspect-[2/1]">
         <BrandScene scene={project.scene} label={`${project.name} packs`} />
       </ClipReveal>
@@ -25,6 +25,6 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
         </div>
         <p className="max-w-[50ch] text-muted md:col-span-4 md:pl-6">{project.summary}</p>
       </div>
-    </TransitionLink>
+    </BrandLink>
   );
 }

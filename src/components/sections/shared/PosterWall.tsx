@@ -14,8 +14,15 @@ export interface PosterGroup {
   images: SizedImage[];
 }
 
+interface PosterWallProps {
+  groups: PosterGroup[];
+  layout?: "portrait" | "wide";
+  /** Inside a dialog the page does not scroll, so the images come in at once instead of on scroll. */
+  inDialog?: boolean;
+}
+
 /** Artwork wall with a full-size viewer. With several groups, a filter picks the brand. */
-export function PosterWall({ groups, layout = "portrait" }: { groups: PosterGroup[]; layout?: "portrait" | "wide" }) {
+export function PosterWall({ groups, layout = "portrait", inDialog = false }: PosterWallProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const [selected, setSelected] = useState(groups[0].name);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
@@ -26,6 +33,10 @@ export function PosterWall({ groups, layout = "portrait" }: { groups: PosterGrou
     () => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
+        if (inDialog) {
+          gsap.from("[data-art]", { opacity: 0, y: 60, duration: 0.8, ease: "brand", stagger: 0.035 });
+          return;
+        }
         gsap.set("[data-art]", { opacity: 0, y: 70 });
         ScrollTrigger.batch(gsap.utils.toArray<HTMLElement>("[data-art]"), {
           start: "top 95%",
@@ -34,7 +45,7 @@ export function PosterWall({ groups, layout = "portrait" }: { groups: PosterGrou
         });
       });
       // The wall changes height with the brand, so everything below has to be measured again.
-      ScrollTrigger.refresh();
+      if (!inDialog) ScrollTrigger.refresh();
     },
     { scope: rootRef, dependencies: [selected], revertOnUpdate: true },
   );

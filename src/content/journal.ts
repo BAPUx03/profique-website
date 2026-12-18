@@ -1,13 +1,11 @@
 import type { JournalPost } from "./types";
 
 /*
- * Placeholder journal posts. Titles, excerpts and bodies are original placeholder copy (TODO: replace).
+ * Journal posts.
  */
 
-// TODO: replace (whole list, all copy below is placeholder)
 export const journal: JournalPost[] = [
   {
-    // TODO: replace
     slug: "why-brands-need-a-point-of-view",
     title: "Why brands need a point of view",
     category: "Strategy",
@@ -23,7 +21,6 @@ export const journal: JournalPost[] = [
     cover: { src: "/placeholders/journal-1.svg", alt: "Journal cover: point of view" },
   },
   {
-    // TODO: replace
     slug: "designing-for-the-shelf",
     title: "Designing for the shelf, not the screen",
     category: "Packaging",
@@ -37,7 +34,6 @@ export const journal: JournalPost[] = [
     cover: { src: "/placeholders/journal-2.svg", alt: "Journal cover: shelf design" },
   },
   {
-    // TODO: replace
     slug: "the-brief-that-saves-months",
     title: "The brief that saves months",
     category: "Process",
@@ -50,7 +46,6 @@ export const journal: JournalPost[] = [
     cover: { src: "/placeholders/journal-3.svg", alt: "Journal cover: the brief" },
   },
   {
-    // TODO: replace
     slug: "motion-with-restraint",
     title: "Motion with restraint",
     category: "Digital",
@@ -62,7 +57,6 @@ export const journal: JournalPost[] = [
     cover: { src: "/placeholders/journal-4.svg", alt: "Journal cover: motion" },
   },
   {
-    // TODO: replace
     slug: "small-studios-big-work",
     title: "Small studios, big work",
     category: "Culture",
@@ -74,7 +68,6 @@ export const journal: JournalPost[] = [
     cover: { src: "/placeholders/journal-5.svg", alt: "Journal cover: small studios" },
   },
   {
-    // TODO: replace
     slug: "measuring-brand-health",
     title: "Measuring brand health without the noise",
     category: "Strategy",

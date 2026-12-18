@@ -11,7 +11,6 @@ export interface Role {
   expectations: string[];
 }
 
-// TODO: replace (placeholder values)
 export const values: TitledText[] = [
   { title: "Clarity first", text: "If a customer needs it explained twice, we have not finished the work." },
   { title: "Fewer, better", text: "One strong idea carried through beats ten that compete for attention." },
@@ -19,7 +18,6 @@ export const values: TitledText[] = [
   { title: "Say it straight", text: "You hear what we think early, while there is still time to act on it." },
 ];
 
-// TODO: replace (placeholder perks, confirm before publishing)
 export const perks: TitledText[] = [
   { title: "Small teams", text: "You work with the people who make the decisions, every day." },
   { title: "Real ownership", text: "Your name is on the work, and so is your judgement." },
@@ -30,14 +28,12 @@ export const perks: TitledText[] = [
 /** Add a role here only when the job is really open. The page shows an open invitation while this is empty. */
 export const roles: Role[] = [];
 
-// TODO: replace (placeholder pricing copy)
 export const pricing: TitledText[] = [
   { title: "Fixed scope", text: "One clear price for a defined project. Best when you know what you need." },
   { title: "Monthly partnership", text: "A dedicated team for ongoing work, planned together every month." },
   { title: "Short sprint", text: "A focused burst to answer one question, such as a name, a position or a prototype." },
 ];
 
-// TODO: replace (placeholder answers, confirm before publishing)
 export const faqs: TitledText[] = [
   { title: "How long does a brand project take?", text: "It depends on scope. We agree a timeline in the brief, before any work starts, and share progress every week." },
   { title: "Do you work with new companies?", text: "Yes. Early is a good time to get the position and the name right, because everything else builds on them." },

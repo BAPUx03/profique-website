@@ -4,8 +4,10 @@ import type { NavItem, Social } from "./types";
 
 export const site = {
   name: "PROFIQUE",
-  // Production domain. Set NEXT_PUBLIC_SITE_URL before launch.
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  // The final domain if it is set, else the address Vercel gives the live site.
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000"),
   /** The brand line, used in the hero, the home page title and the social image. */
   tagline: "Make it unmistakable.",
   description:
