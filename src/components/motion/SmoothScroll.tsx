@@ -65,9 +65,12 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  // Reset to the top on every route change.
+  // Reset to the top on every route change, unless the URL points at a section.
   useEffect(() => {
-    if (lenis) {
+    const target = window.location.hash ? document.getElementById(window.location.hash.slice(1)) : null;
+    if (target) {
+      target.scrollIntoView();
+    } else if (lenis) {
       lenis.scrollTo(0, { immediate: true, force: true });
     } else {
       window.scrollTo(0, 0);

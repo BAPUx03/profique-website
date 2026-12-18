@@ -1,0 +1,68 @@
+import { Parallax } from "@/components/motion/Parallax";
+import { StackCards } from "@/components/motion/StackCards";
+import { TransitionLink } from "@/components/motion/TransitionLink";
+import { DisciplineShape } from "@/components/ui/DisciplineShape";
+import { SectionLabel } from "@/components/ui/SectionLabel";
+import { services } from "@/content/services";
+import type { Service } from "@/content/types";
+
+const TONES: Record<Service["tone"], { card: string; line: string; index: string }> = {
+  surface: { card: "bg-surface text-brand-white", line: "border-border", index: "text-brand-lime" },
+  charcoal: { card: "bg-charcoal text-brand-white", line: "border-brand-white/20", index: "text-brand-lime" },
+  soft: { card: "bg-soft text-brand-black", line: "border-brand-black/15", index: "text-brand-black" },
+  lime: { card: "bg-brand-lime text-brand-black", line: "border-brand-black/20", index: "text-brand-black" },
+};
+
+function CapabilityCard({ service }: { service: Service }) {
+  const tone = TONES[service.tone];
+  const isLight = service.tone === "soft" || service.tone === "lime";
+  return (
+    <article
+      data-focus={isLight ? "dark" : undefined}
+      className={`relative grid h-[70svh] min-h-[520px] grid-cols-12 gap-6 overflow-hidden p-6 md:h-[80svh] md:p-12 ${tone.card}`}
+    >
+      <div className="relative z-10 col-span-12 flex flex-col lg:col-span-7">
+        <span className={`font-semibold tabular-nums ${tone.index}`}>{service.index}</span>
+        <h3 className="mt-3 text-[clamp(40px,5vw,80px)] tracking-[-0.035em]">{service.title}</h3>
+        <p className="mt-4 max-w-[46ch]">{service.description}</p>
+        <ul className={`mt-auto max-w-[560px] border-t ${tone.line}`}>
+          {service.deliverables.map((item) => (
+            <li key={item} className={`border-b py-1.5 text-[15px] font-semibold md:py-2 ${tone.line}`}>
+              {item}
+            </li>
+          ))}
+        </ul>
+        <TransitionLink
+          href={`/services#${service.slug}`}
+          data-cursor="link"
+          className="group mt-5 self-start py-1 font-bold no-underline"
+        >
+          <span className="draw-underline">
+            Explore<span className="sr-only"> {service.title}</span> →
+          </span>
+        </TransitionLink>
+      </div>
+      <Parallax
+        speed={6}
+        rotate={14}
+        className="pointer-events-none absolute right-4 top-4 size-24 md:right-10 md:top-10 md:size-44 lg:static lg:col-span-5 lg:size-auto lg:self-center"
+      >
+        <DisciplineShape shape={service.shape} className="mx-auto aspect-square h-auto w-full max-w-[420px]" />
+      </Parallax>
+    </article>
+  );
+}
+
+export function Capabilities() {
+  return (
+    <section className="container py-[clamp(96px,14vw,200px)]">
+      <SectionLabel index="03">What we do</SectionLabel>
+      <h2 className="mb-16 mt-6">Four disciplines. One standard.</h2>
+      <StackCards>
+        {services.map((service) => (
+          <CapabilityCard key={service.slug} service={service} />
+        ))}
+      </StackCards>
+    </section>
+  );
+}

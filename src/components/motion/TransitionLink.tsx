@@ -23,7 +23,8 @@ export function TransitionLink({ href, onClick, children, ...rest }: TransitionL
     if (event.defaultPrevented) return;
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
     if (href.startsWith("#") || href.startsWith("mailto:") || /^https?:/.test(href)) return;
-    if (href === pathname) return;
+    // Same page, including a hash on it: the route will not change, so there is nothing to wipe to.
+    if (href.split(/[?#]/)[0] === pathname) return;
 
     event.preventDefault();
     navigate(href);

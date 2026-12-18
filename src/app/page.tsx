@@ -1,22 +1,27 @@
-import { Logo } from "@/components/ui/Logo";
+import { Capabilities } from "@/components/sections/home/Capabilities";
+import { Hero } from "@/components/sections/home/Hero";
+import { JournalPreview } from "@/components/sections/home/JournalPreview";
+import { Manifesto } from "@/components/sections/home/Manifesto";
+import { Recognition } from "@/components/sections/home/Recognition";
+import { SelectedWork } from "@/components/sections/home/SelectedWork";
+import { CultureMarquee } from "@/components/sections/shared/CultureMarquee";
+import { FinalCta } from "@/components/sections/shared/FinalCta";
+import { NumbersBand } from "@/components/sections/shared/NumbersBand";
+import { ProcessTrack } from "@/components/sections/shared/ProcessTrack";
 
-/**
- * Temporary homepage: the animated white wordmark on black, then three test blocks
- * (300vh total) for checking smooth scroll and header hide/show.
- */
 export default function HomePage() {
   return (
-    <main className="min-h-[300vh] bg-brand-black">
-      <section className="flex h-screen flex-col items-center justify-center gap-8 px-6">
-        <Logo variant="wordmark" color="white" animated height={96} priority />
-        <p className="text-center text-brand-white/80">Website coming soon</p>
-      </section>
-      <section className="flex h-screen items-center justify-center px-6">
-        <p className="text-muted">Test block 02</p>
-      </section>
-      <section className="flex h-screen items-center justify-center px-6">
-        <p className="text-muted">Test block 03</p>
-      </section>
+    <main className="bg-brand-black">
+      <Hero />
+      <Recognition />
+      <Manifesto />
+      <SelectedWork />
+      <CultureMarquee />
+      <Capabilities />
+      <ProcessTrack />
+      <NumbersBand />
+      <JournalPreview />
+      <FinalCta />
     </main>
   );
 }

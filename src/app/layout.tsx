@@ -5,6 +5,8 @@ import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { MenuProvider } from "@/components/layout/MenuContext";
 import { PageTransition } from "@/components/layout/PageTransition";
 import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
+import { Preloader } from "@/components/layout/Preloader";
 import { Menu } from "@/components/layout/Menu";
 import { Cursor } from "@/components/ui/Cursor";
 import "./globals.css";
@@ -47,12 +49,25 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className={`${rubik.variable} ${inter.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-brand-black text-brand-white">
+        <noscript>
+          <style>{"[data-preloader]{display:none}"}</style>
+        </noscript>
+        <a
+          href="#content"
+          className="fixed left-4 top-4 z-[95] -translate-y-24 rounded-pill bg-brand-lime px-6 py-3 font-bold text-brand-black focus:translate-y-0"
+        >
+          Skip to content
+        </a>
+        <Preloader />
         <SmoothScroll>
           <PageTransition>
             <MenuProvider>
               <Header />
               <Menu />
-              {children}
+              <div id="content" tabIndex={-1} className="flex-1 outline-none">
+                {children}
+              </div>
+              <Footer />
               <Cursor />
             </MenuProvider>
           </PageTransition>

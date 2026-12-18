@@ -1,62 +1,80 @@
 "use client";
 
-import { useRef, type ElementType } from "react";
-import { gsap, SplitText, useGSAP } from "@/lib/gsap";
+import { useRef } from "react";
+import { gsap, ScrollTrigger, SplitText, useGSAP } from "@/lib/gsap";
+import { onIntroReady } from "@/lib/intro";
 
 export interface SplitRevealProps {
   /** Heading level or element to render. */
-  as?: "h1" | "h2" | "h3" | "p" | "div";
-  /** The text to reveal. The full text is exposed to assistive tech via aria-label. */
+  as?: "h1" | "h2" | "h3" | "p";
   text: string;
-  /** Optional suffix that is not split, e.g. a lime full stop. */
+  /** Optional suffix, e.g. a lime full stop. */
   accent?: string;
+  /** Characters for short titles, words for longer lines that need to wrap. */
+  by?: "chars" | "words";
   className?: string;
 }
 
 /**
- * Character mask reveal: each character slides up from behind its mask (yPercent 110 to 0),
- * 0.03s stagger, 0.8s, brand easing. The split is reverted on unmount.
- * With prefers-reduced-motion the element just fades in.
+ * Mask reveal: pieces slide up from behind their masks once the element is in view
+ * and the preloader is out of the way. Reverted on unmount. Reduced motion gets a 0.3s fade.
  */
-export function SplitReveal({ as = "h1", text, accent, className = "" }: SplitRevealProps) {
-  const ref = useRef<HTMLElement>(null);
-  const Tag = as as ElementType;
-  const label = accent ? `${text}${accent}` : text;
+export function SplitReveal({ as: Tag = "h1", text, accent, by = "chars", className = "" }: SplitRevealProps) {
+  const ref = useRef<HTMLHeadingElement & HTMLParagraphElement>(null);
 
   useGSAP(
-    () => {
+    (_context, contextSafe) => {
       const el = ref.current;
-      if (!el) return;
+      const target = el?.querySelector<HTMLElement>("[data-split]");
+      if (!el || !target || !contextSafe) return;
 
-      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      if (reduceMotion) {
-        gsap.fromTo(el, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.out" });
-        return;
-      }
+      const playInView = (tween: gsap.core.Tween) =>
+        onIntroReady(
+          contextSafe(() => {
+            ScrollTrigger.create({ trigger: el, start: "top 85%", once: true, onEnter: () => tween.play() });
+          }),
+        );
 
-      const target = el.querySelector<HTMLElement>("[data-split]");
-      if (!target) return;
-
-      // Created inside the useGSAP context, so revert() on unmount restores the original text.
-      const split = SplitText.create(target, { type: "chars", mask: "chars" });
-      gsap.from(split.chars, {
-        yPercent: 110,
-        duration: 0.8,
-        ease: "brand",
-        stagger: 0.03,
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: reduce)", () =>
+        playInView(gsap.from(el, { opacity: 0, duration: 0.3, ease: "power1.out", paused: true })),
+      );
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        const split = SplitText.create(target, {
+          type: by === "chars" ? "words,chars" : "words",
+          mask: by,
+          charsClass: "pf-split",
+          wordsClass: by === "words" ? "pf-split" : "",
+          aria: "none",
+        });
+        const unsubscribe = playInView(
+          gsap.from(by === "chars" ? split.chars : split.words, {
+            yPercent: 110,
+            duration: 0.8,
+            ease: "brand",
+            stagger: by === "chars" ? 0.03 : 0.06,
+            paused: true,
+          }),
+        );
+        return () => {
+          unsubscribe();
+          split.revert();
+        };
       });
     },
-    { scope: ref, dependencies: [text] },
+    { scope: ref, dependencies: [text, by], revertOnUpdate: true },
   );
 
   return (
-    <Tag ref={ref} aria-label={label} className={className}>
-      <span data-split>{text}</span>
-      {accent ? (
-        <span aria-hidden="true" className="text-brand-lime">
-          {accent}
-        </span>
-      ) : null}
+    <Tag ref={ref} className={className}>
+      <span className="sr-only">
+        {text}
+        {accent}
+      </span>
+      <span aria-hidden="true">
+        <span data-split>{text}</span>
+        {accent ? <span className="text-brand-lime">{accent}</span> : null}
+      </span>
     </Tag>
   );
 }

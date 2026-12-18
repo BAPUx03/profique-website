@@ -8,25 +8,7 @@ import { gsap, useGSAP } from "@/lib/gsap";
 import { useLenis } from "@/components/motion/SmoothScroll";
 import { useMenu } from "@/components/layout/MenuContext";
 import { Logo } from "@/components/ui/Logo";
-
-const NAV_ITEMS = [
-  { label: "Work", href: "/work" },
-  { label: "Services", href: "/services" },
-  { label: "Process", href: "/process" },
-  { label: "About", href: "/about" },
-  { label: "Journal", href: "/journal" },
-  { label: "Careers", href: "/careers" },
-  { label: "Contact", href: "/contact" },
-] as const;
-
-const CONTACT_EMAIL = "hello@profique.com";
-
-// Placeholder social URLs. Replace with the real profiles.
-const SOCIAL_LINKS = [
-  { label: "Instagram", href: "#" },
-  { label: "LinkedIn", href: "#" },
-  { label: "Behance", href: "#" },
-] as const;
+import { navItems, site, socials } from "@/content/site";
 
 const FOCUSABLE_SELECTOR = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
@@ -179,7 +161,7 @@ export function Menu() {
         <div className="flex flex-1 flex-col gap-8 md:flex-row md:items-center md:justify-between md:gap-12">
           <nav aria-label="Primary" className="w-full md:w-[60%]">
             <ul className="flex flex-col">
-              {NAV_ITEMS.map((item, index) => {
+              {navItems.map((item, index) => {
                 const isCurrent = item.href === pathname;
                 const isHovered = hoveredIndex === index;
                 const isDimmed = hoveredIndex !== null && !isHovered;
@@ -231,7 +213,7 @@ export function Menu() {
             aria-hidden="true"
             className="relative hidden aspect-[4/5] w-[40%] max-w-[480px] md:block"
           >
-            {NAV_ITEMS.map((item, index) => (
+            {navItems.map((item, index) => (
               <div
                 key={item.href}
                 className={[
@@ -255,14 +237,14 @@ export function Menu() {
           className="flex flex-col gap-6 border-t border-border pt-8 md:flex-row md:items-center md:justify-between"
         >
           <a
-            href={`mailto:${CONTACT_EMAIL}`}
+            href={`mailto:${site.email}`}
             data-cursor="link"
             className="font-heading text-2xl font-bold tracking-[-0.02em] underline-offset-[0.22em] hover:text-brand-lime md:text-3xl"
           >
-            {CONTACT_EMAIL}
+            {site.email}
           </a>
           <ul className="flex flex-wrap gap-6 font-body text-base">
-            {SOCIAL_LINKS.map((social) => (
+            {socials.map((social) => (
               <li key={social.label}>
                 <a href={social.href} data-cursor="link" className="underline-offset-[0.22em] hover:text-brand-lime">
                   {social.label}
@@ -270,7 +252,7 @@ export function Menu() {
               </li>
             ))}
           </ul>
-          <p className="text-muted">Based in India</p>
+          <p className="text-muted">{site.location}</p>
         </div>
       </div>
     </div>

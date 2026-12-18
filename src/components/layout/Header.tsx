@@ -64,7 +64,7 @@ export function Header() {
         </TransitionLink>
 
         <div className="flex items-center gap-3">
-          <Button variant="primary" size="sm" href="/contact" className="hidden md:inline-flex">
+          <Button variant="primary" size="sm" href="/contact" className="max-md:hidden">
             Start a project
           </Button>
 

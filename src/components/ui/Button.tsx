@@ -3,8 +3,8 @@
 import { TransitionLink } from "@/components/motion/TransitionLink";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 
-export type ButtonVariant = "primary" | "secondary";
-export type ButtonSize = "md" | "sm";
+export type ButtonVariant = "primary" | "secondary" | "fill" | "dark" | "outline-dark";
+export type ButtonSize = "lg" | "md" | "sm";
 
 interface SharedProps {
   variant?: ButtonVariant;
@@ -31,9 +31,13 @@ export type ButtonProps = LinkButtonProps | NativeButtonProps;
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary: "bg-brand-lime text-brand-black border-transparent hover:bg-brand-lime-hover",
   secondary: "bg-transparent text-brand-white border-brand-white hover:bg-surface",
+  fill: "fill-up bg-transparent text-brand-white border-brand-white hover:text-brand-black",
+  dark: "bg-brand-black text-brand-lime border-brand-black",
+  "outline-dark": "bg-transparent text-brand-black border-brand-black",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
+  lg: "min-h-16 px-10 py-5 text-lg",
   md: "min-h-12 px-6 py-3 text-[15px]",
   sm: "min-h-10 px-4 py-2 text-sm",
 };
@@ -41,7 +45,7 @@ const SIZE_CLASSES: Record<ButtonSize, string> = {
 const BASE_CLASSES = [
   "group inline-flex items-center justify-center rounded-pill border",
   "font-body font-bold leading-[1.25] no-underline select-none",
-  "cursor-pointer transition-[background-color,transform] duration-fast ease-brand",
+  "cursor-pointer transition-[background-color,color,scale] duration-fast ease-brand",
   "active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-55",
 ].join(" ");
 
