@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { TransitionLink } from "@/components/motion/TransitionLink";
 import { useEffect, useState } from "react";
 import { Logo } from "@/components/ui/Logo";
 import { Button, RollingLabel } from "@/components/ui/Button";
@@ -59,9 +59,9 @@ export function Header() {
       ].join(" ")}
     >
       <div className="container flex h-full items-center justify-between">
-        <Link href="/" data-cursor="link" className="inline-flex">
+        <TransitionLink href="/" data-cursor="link" className="inline-flex">
           <Logo variant="wordmark" color="white" height={27} priority />
-        </Link>
+        </TransitionLink>
 
         <div className="flex items-center gap-3">
           <Button variant="primary" size="sm" href="/contact" className="hidden md:inline-flex">

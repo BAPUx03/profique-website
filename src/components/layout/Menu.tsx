@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
+import { usePageTransition } from "@/components/layout/PageTransition";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { useLenis } from "@/components/motion/SmoothScroll";
@@ -38,19 +39,19 @@ export function Menu() {
   const { isOpen, close } = useMenu();
   const lenis = useLenis();
   const pathname = usePathname();
-  const router = useRouter();
+  const { navigate } = usePageTransition();
 
   const overlayRef = useRef<HTMLDivElement>(null);
   const timelineRef = useRef<gsap.core.Timeline | null>(null);
   const lenisRef = useRef(lenis);
-  const routerRef = useRef(router);
+  const navigateRef = useRef(navigate);
   const pendingHrefRef = useRef<string | null>(null);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
 
   useEffect(() => {
     lenisRef.current = lenis;
-    routerRef.current = router;
-  }, [lenis, router]);
+    navigateRef.current = navigate;
+  }, [lenis, navigate]);
 
   useGSAP(
     () => {
@@ -83,7 +84,7 @@ export function Menu() {
           const next = pendingHrefRef.current;
           if (next) {
             pendingHrefRef.current = null;
-            routerRef.current.push(next);
+            navigateRef.current(next);
           }
         },
       });

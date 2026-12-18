@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { TransitionLink } from "@/components/motion/TransitionLink";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 
 export type ButtonVariant = "primary" | "secondary";
@@ -85,9 +85,9 @@ export function Button(props: ButtonProps) {
   // Every button and button-like link is a custom-cursor target.
   if (props.href !== undefined) {
     return (
-      <Link href={props.href} className={classes} data-cursor="link">
+      <TransitionLink href={props.href} className={classes} data-cursor="link">
         {label}
-      </Link>
+      </TransitionLink>
     );
   }
 
