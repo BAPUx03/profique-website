@@ -1,26 +1,21 @@
-import type { NavItem, Result, Social } from "./types";
+import type { NavItem, Social } from "./types";
 
-/*
- * Site-wide settings. Every value marked TODO is placeholder and must be replaced before launch.
- */
+/* Site-wide settings. Contact details come from the studio's client portfolio PDF. */
 
 export const site = {
   name: "PROFIQUE",
-  // TODO: replace (production domain, also read from NEXT_PUBLIC_SITE_URL)
+  // Production domain. Set NEXT_PUBLIC_SITE_URL before launch.
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
-  // TODO: replace (one-line positioning used in metadata and the hero)
-  tagline: "Brand & creative studio, India",
-  // TODO: replace
+  /** The brand line, used in the hero, the home page title and the social image. */
+  tagline: "Make it unmistakable.",
   description:
-    "PROFIQUE is a brand and creative studio. Strategy, identity and digital experiences for companies that refuse to blend in.",
-  // TODO: replace
-  heroStatement: "Strategy, identity and digital experiences for companies that refuse to blend in.",
-  // TODO: replace
-  email: "hello@profique.com",
-  // TODO: replace
-  phone: "+91 00000 00000",
-  // TODO: replace
-  address: "Address line placeholder, City, India",
+    "PROFIQUE is a brand and creative studio in India. Packaging, posters, logos, films and websites for food, snack and drinks brands, and for anyone who wants to be noticed.",
+  heroStatement: "Packaging, posters, logos and films for brands that want to be noticed, picked up and remembered.",
+  email: "pruthvirajsinh.biz@gmail.com",
+  phone: "+91 70165 92727",
+  whatsapp: "https://wa.me/917016592727",
+  // TODO: replace with the full studio address
+  address: "India",
   location: "Based in India",
 } as const;
 
@@ -34,43 +29,23 @@ export const navItems: NavItem[] = [
   { label: "Contact", href: "/contact" },
 ];
 
-// TODO: replace all social URLs with the real profiles
 export const socials: Social[] = [
-  { label: "Instagram", href: "#" },
-  { label: "LinkedIn", href: "#" },
-  { label: "Behance", href: "#" },
-  { label: "Dribbble", href: "#" },
+  { label: "Instagram", href: "https://www.instagram.com/pruthvirajsinh__makwana/" },
+  { label: "WhatsApp", href: site.whatsapp },
 ];
 
-/** Placeholder recognition items for the hero marquee. TODO: replace with real awards and clients. */
-export const recognition: string[] = [
-  "Awwwards Nominee", // TODO: replace
-  "Brand Partner 2026", // TODO: replace
-  "Packaging Design Shortlist", // TODO: replace
-  "Studio of the Year, Placeholder", // TODO: replace
-  "Identity Award, Placeholder", // TODO: replace
-  "Digital Craft Finalist", // TODO: replace
-  "Editorial Mention", // TODO: replace
-  "Independent Studio Badge", // TODO: replace
-  "Client Choice 2025", // TODO: replace
-  "Motion Design Selection", // TODO: replace
+/** Names in the marquee under the hero. */
+export const brands: string[] = [
+  "Krinks Originals",
+  "Samrat Namkeen",
+  "Frylo",
+  "Dhaasu",
+  "Revolt",
+  "Pick & Bite",
+  "Sky Choice International",
+  "Jupi Food",
+  "Jhatpat Tadka",
 ];
 
-// TODO: replace
 export const manifesto =
-  "We are a studio of strategists, designers and builders. We turn complicated businesses into brands people instantly understand — and remember.";
-
-/** Placeholder studio numbers. TODO: replace with verified figures before launch. */
-export const studioStats: Result[] = [
-  { value: 120, suffix: "+", label: "projects" }, // TODO: replace
-  { value: 8, label: "years" }, // TODO: replace
-  { value: 40, suffix: "+", label: "brands" }, // TODO: replace
-];
-
-/** Placeholder figures. TODO: replace with verified figures before launch. */
-export const numbers: Result[] = [
-  { value: 120, suffix: "+", label: "Projects delivered" }, // TODO: replace
-  { value: 8, suffix: "+", label: "Years" }, // TODO: replace
-  { value: 14, suffix: "+", label: "Industries" }, // TODO: replace
-  { value: 25, suffix: "+", label: "Repeat clients" }, // TODO: replace
-];
+  "We do not treat design as decoration. Every pack, poster and film is built around what people need to notice, understand and do next.";

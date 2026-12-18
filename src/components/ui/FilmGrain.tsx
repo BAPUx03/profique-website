@@ -1,19 +1,17 @@
+const TILE = encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="240" height="240" filter="url(#g)"/></svg>',
+);
+
 /**
- * Film-grain overlay. Generated inline with an feTurbulence filter (no image files).
- * Fixed, click-through, ~4% opacity. Purely decorative, so it is hidden from assistive tech.
+ * Film-grain overlay. A small feTurbulence tile, generated inline and repeated, so the browser
+ * draws the noise once. Fixed, click-through, about 4% opacity and hidden from assistive tech.
  */
 export function FilmGrain() {
   return (
-    <svg
+    <div
       aria-hidden="true"
-      focusable="false"
-      className="pointer-events-none fixed inset-0 z-[65] h-full w-full opacity-[0.04]"
-    >
-      <filter id="pf-grain">
-        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch" />
-        <feColorMatrix type="saturate" values="0" />
-      </filter>
-      <rect width="100%" height="100%" filter="url(#pf-grain)" />
-    </svg>
+      className="pointer-events-none fixed inset-0 z-[65] opacity-[0.04]"
+      style={{ backgroundImage: `url("data:image/svg+xml,${TILE}")` }}
+    />
   );
 }

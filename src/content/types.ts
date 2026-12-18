@@ -3,24 +3,50 @@
  * replace the typed local files without touching any component.
  */
 
-export type Discipline = "Strategy" | "Identity" | "Digital" | "Content" | "Packaging";
+/** The categories visitors can browse. A project can sit in more than one. */
+export type WorkCategory = "Packaging" | "Posters" | "Logo design" | "Films";
 
 export interface ImageRef {
-  /** Path under /public, e.g. /placeholders/project-northline-cover.svg */
+  /** Path under /public, e.g. /work/krinks/01.webp */
   src: string;
   alt: string;
 }
 
-export interface Result {
-  value: number;
-  /** Text appended to the number, e.g. "%", "+", "x". */
-  suffix?: string;
-  label: string;
+export interface SizedImage extends ImageRef {
+  width: number;
+  height: number;
 }
 
-export interface GalleryImage extends ImageRef {
-  /** "full" spans the container, "half" sits in a 2-up row. */
-  layout: "full" | "half";
+export interface SceneItem extends SizedImage {
+  /** Centre of the item, percent of the scene width. */
+  x: number;
+  /** Centre on phones. Items without it are left out there. */
+  mobileX?: number;
+  /** Distance from the bottom edge, percent of the scene height. */
+  bottom: number;
+  /** Item height, percent of the scene height. */
+  size: number;
+  rotate: number;
+  /** 0 stays still, 2 moves most. */
+  depth: number;
+}
+
+/** A wide animated picture built from the client's own packs and marks. */
+export interface Scene {
+  background: string;
+  /** Colour of the pattern and the big word behind the packs. */
+  ink: string;
+  /** Leave it out when the packs would cover most of it. */
+  word?: string;
+  pattern: "rays" | "rings";
+  items: SceneItem[];
+}
+
+export interface Film {
+  id: string;
+  title: string;
+  client: string;
+  format: "landscape" | "portrait";
 }
 
 export interface Project {
@@ -28,15 +54,33 @@ export interface Project {
   name: string;
   client: string;
   year: number;
+  industry: string;
   role: string;
-  services: Discipline[];
+  services: WorkCategory[];
   summary: string;
   challenge: string;
   approach: string;
-  outcome: string;
-  results: Result[];
-  cover: ImageRef;
-  gallery: GalleryImage[];
+  /** What was made. Add results here only when the client has confirmed them. */
+  made: string;
+  scene: Scene;
+  /** "portrait" flows posters in columns, "wide" stacks landscape pages two by two. */
+  galleryLayout: "portrait" | "wide";
+  gallery: SizedImage[];
+}
+
+export interface Pack extends SizedImage {
+  name: string;
+  brand: string;
+  background: string;
+  /** Flat artwork fills its card, a cut-out pack floats in it. */
+  flat?: boolean;
+}
+
+export interface LogoEntry extends SizedImage {
+  name: string;
+  note: string;
+  background: string;
+  href?: string;
 }
 
 export type JournalBlock =
@@ -59,19 +103,15 @@ export interface Service {
   slug: string;
   /** "01" to "04". */
   index: string;
-  title: Discipline;
+  title: string;
+  /** Work categories that show this service. */
+  work: WorkCategory[];
   description: string;
   deliverables: string[];
   /** Background colour of the stacking card. */
   tone: "surface" | "charcoal" | "soft" | "lime";
   /** Abstract shape rendered in the card. */
   shape: "rings" | "split" | "grid" | "pills";
-}
-
-export interface TeamMember {
-  name: string;
-  role: string;
-  portrait: ImageRef;
 }
 
 export interface NavItem {

@@ -1,40 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from "react";
-import { useLenis } from "@/components/motion/SmoothScroll";
+import { useCallback, useEffect, useRef, useState, type MouseEvent, type PointerEvent } from "react";
 import { ContentImage } from "@/components/ui/ContentImage";
+import { LoopingVideo } from "@/components/ui/LoopingVideo";
+import { MediaDialog, ROUND_BUTTON } from "@/components/ui/MediaDialog";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { reels, type Reel } from "@/content/reels";
 import { gsap, useGSAP } from "@/lib/gsap";
 
 const reelUrl = (reel: Reel) => `https://www.instagram.com/reel/${reel.id}/`;
-const ROUND_BUTTON =
-  "grid size-12 cursor-pointer place-items-center rounded-full border border-brand-white text-xl transition-colors duration-fast hover:border-brand-lime hover:bg-brand-lime hover:text-brand-black disabled:pointer-events-none disabled:opacity-35";
-
-/** Plays silently while it is on screen. Only rendered when an original file exists. */
-function LoopingVideo({ src, poster }: { src: string; poster: string }) {
-  const ref = useRef<HTMLVideoElement>(null);
-  useEffect(() => {
-    const video = ref.current;
-    if (!video || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) void video.play().catch(() => undefined);
-        else video.pause();
-      },
-      { threshold: 0.5 },
-    );
-    observer.observe(video);
-    return () => {
-      observer.disconnect();
-      video.pause();
-    };
-  }, []);
-  return (
-    <video ref={ref} src={src} poster={poster} muted loop playsInline preload="none" className="absolute inset-0 h-full w-full object-cover" />
-  );
-}
-
 function ReelCover({ reel }: { reel: Reel }) {
   const cover = `/reels/${reel.id}.jpg`;
   return (
@@ -58,7 +32,7 @@ function ReelCover({ reel }: { reel: Reel }) {
   );
 }
 
-function ReelCard({ reel, onOpen }: { reel: Reel; onOpen: () => void }) {
+function ReelCard({ reel, clone, onOpen }: { reel: Reel; clone: boolean; onOpen: () => void }) {
   const className = "group block w-full cursor-pointer text-left no-underline";
   const body = (
     <>
@@ -68,12 +42,12 @@ function ReelCard({ reel, onOpen }: { reel: Reel; onOpen: () => void }) {
     </>
   );
   return reel.instagramOnly ? (
-    <a href={reelUrl(reel)} target="_blank" rel="noopener noreferrer" draggable={false} data-cursor="view" data-cursor-label="Open" className={className}>
+    <a href={reelUrl(reel)} tabIndex={clone ? -1 : undefined} target="_blank" rel="noopener noreferrer" draggable={false} data-cursor="view" data-cursor-label="Open" className={className}>
       {body}
       <span className="sr-only">Opens on Instagram in a new tab</span>
     </a>
   ) : (
-    <button type="button" onClick={onOpen} data-cursor="view" data-cursor-label="Play" className={className}>
+    <button type="button" tabIndex={clone ? -1 : undefined} onClick={onOpen} data-cursor="view" data-cursor-label="Play" className={className}>
       <span className="sr-only">Play reel: </span>
       {body}
     </button>
@@ -83,45 +57,19 @@ function ReelCard({ reel, onOpen }: { reel: Reel; onOpen: () => void }) {
 const playable = reels.filter((reel) => !reel.instagramOnly);
 
 function ReelDialog({ reel, onChange, onClose }: { reel: Reel; onChange: (reel: Reel) => void; onClose: () => void }) {
-  const ref = useRef<HTMLDialogElement>(null);
-  const lenis = useLenis();
   const index = playable.indexOf(reel);
-  const step = (by: number) => onChange(playable[(index + by + playable.length) % playable.length]);
-
-  useEffect(() => {
-    const dialog = ref.current;
-    dialog?.showModal();
-    lenis?.stop();
-    document.documentElement.style.overflow = "hidden";
-    return () => {
-      document.documentElement.style.overflow = "";
-      lenis?.start();
-      dialog?.close();
-    };
-  }, [lenis]);
-
   return (
-    <dialog
-      ref={ref}
-      aria-label={`Reel: ${reel.title}`}
+    <MediaDialog
+      title={reel.title}
+      kind="reel"
+      onStep={(by) => onChange(playable[(index + by + playable.length) % playable.length])}
       onClose={onClose}
-      onClick={(event) => {
-        if (event.target === event.currentTarget) event.currentTarget.close();
-      }}
-      onKeyDown={(event) => {
-        if (event.key === "ArrowRight") step(1);
-        if (event.key === "ArrowLeft") step(-1);
-      }}
-      className="reel-dialog m-auto w-[min(420px,calc(100vw-32px))] overflow-visible bg-transparent text-brand-white"
+      footer={
+        <a href={reelUrl(reel)} target="_blank" rel="noopener noreferrer" className="py-2 text-[15px] font-semibold">
+          Watch on Instagram
+        </a>
+      }
     >
-      <div className="mb-3 flex items-center justify-between gap-4">
-        <p aria-live="polite" className="min-w-0 truncate font-semibold">
-          {reel.title}
-        </p>
-        <button type="button" onClick={() => ref.current?.close()} aria-label="Close" className={`${ROUND_BUTTON} shrink-0`}>
-          ✕
-        </button>
-      </div>
       <div className="h-[min(700px,calc(100dvh-170px))] overflow-hidden rounded-[24px] bg-surface">
         {reel.video ? (
           <video key={reel.id} src={reel.video} controls autoPlay playsInline className="h-full w-full bg-brand-black object-contain" />
@@ -135,28 +83,26 @@ function ReelDialog({ reel, onChange, onClose }: { reel: Reel; onChange: (reel: 
           />
         )}
       </div>
-      <div className="mt-3 flex items-center justify-between">
-        <button type="button" onClick={() => step(-1)} aria-label="Previous reel" className={ROUND_BUTTON}>
-          ←
-        </button>
-        <a href={reelUrl(reel)} target="_blank" rel="noopener noreferrer" className="py-2 text-[15px] font-semibold">
-          Watch on Instagram
-        </a>
-        <button type="button" onClick={() => step(1)} aria-label="Next reel" className={ROUND_BUTTON}>
-          →
-        </button>
-      </div>
-    </dialog>
+    </MediaDialog>
   );
 }
 
-/** Horizontal reel showcase: swipe on touch, drag or arrows on desktop, player in a dialog. */
+const STEP_EVERY_MS = 2600;
+/** How long the rail waits after a swipe or drag before it moves by itself again. */
+const REST_AFTER_TOUCH_MS = 2500;
+
+/**
+ * Endless reel carousel: moves on by one card at a time and never reaches an end.
+ * The list is rendered twice, and the rail jumps back by one full list when the second copy starts.
+ * It rests while a card is hovered, focused, dragged or open, while off screen, and with reduced motion.
+ */
 export function ReelShowcase({ index }: { index: string }) {
   const rootRef = useRef<HTMLElement>(null);
   const railRef = useRef<HTMLUListElement>(null);
   const drag = useRef({ active: false, startX: 0, startLeft: 0, moved: false });
+  const rest = useRef({ hovered: false, visible: false, until: 0 });
   const [open, setOpen] = useState<Reel | null>(null);
-  const [edge, setEdge] = useState({ start: true, end: false });
+  const [playing, setPlaying] = useState(true);
 
   useGSAP(
     () => {
@@ -177,25 +123,50 @@ export function ReelShowcase({ index }: { index: string }) {
     { scope: rootRef },
   );
 
-  const updateEdges = () => {
-    const rail = railRef.current;
-    if (!rail) return;
-    const start = rail.scrollLeft < 8;
-    const end = rail.scrollLeft > rail.scrollWidth - rail.clientWidth - 8;
-    setEdge((old) => (old.start === start && old.end === end ? old : { start, end }));
+  /** Distance between two cards, and the width of one full list. */
+  const measure = (rail: HTMLUListElement) => {
+    const first = rail.children[0] as HTMLElement;
+    const loop = (rail.children[reels.length] as HTMLElement).offsetLeft - first.offsetLeft;
+    return { pitch: loop / reels.length, loop };
   };
 
-  const scrollByPage = (direction: 1 | -1) => {
+  const step = useCallback((direction: 1 | -1) => {
     const rail = railRef.current;
     if (!rail) return;
+    const { pitch, loop } = measure(rail);
+    if (rail.scrollLeft >= loop - 2) rail.scrollLeft -= loop;
+    if (direction === -1 && rail.scrollLeft < pitch / 2) rail.scrollLeft += loop;
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const left = gsap.utils.clamp(0, rail.scrollWidth - rail.clientWidth, rail.scrollLeft + direction * rail.clientWidth * 0.7);
-    gsap.to(rail, { scrollLeft: left, duration: reduceMotion ? 0 : 0.9, ease: "brand", overwrite: true });
+    const target = (Math.round(rail.scrollLeft / pitch) + direction) * pitch;
+    gsap.to(rail, { scrollLeft: target, duration: reduceMotion ? 0 : 1.1, ease: "power2.inOut", overwrite: true });
+  }, []);
+
+  useEffect(() => {
+    const rail = railRef.current;
+    if (!rail || !playing || open) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const observer = new IntersectionObserver(([entry]) => (rest.current.visible = entry.isIntersecting), { threshold: 0.4 });
+    observer.observe(rail);
+    const timer = setInterval(() => {
+      const { hovered, visible, until } = rest.current;
+      if (hovered || !visible || document.hidden || drag.current.active || performance.now() < until) return;
+      if (rail.querySelector(":focus-visible")) return;
+      step(1);
+    }, STEP_EVERY_MS);
+    return () => {
+      observer.disconnect();
+      clearInterval(timer);
+    };
+  }, [playing, open, step]);
+
+  const restForTouch = () => {
+    if (railRef.current) gsap.killTweensOf(railRef.current);
+    rest.current.until = performance.now() + REST_AFTER_TOUCH_MS;
   };
 
   const onPointerDown = (event: PointerEvent<HTMLUListElement>) => {
+    restForTouch();
     if (event.pointerType !== "mouse" || event.button !== 0) return;
-    gsap.killTweensOf(event.currentTarget);
     drag.current = { active: true, startX: event.clientX, startLeft: event.currentTarget.scrollLeft, moved: false };
   };
   const onPointerMove = (event: PointerEvent<HTMLUListElement>) => {
@@ -203,8 +174,17 @@ export function ReelShowcase({ index }: { index: string }) {
     if (!state.active) return;
     const distance = event.clientX - state.startX;
     if (!state.moved && Math.abs(distance) < 6) return;
-    if (!state.moved) event.currentTarget.setPointerCapture(event.pointerId);
-    state.moved = true;
+    if (!state.moved) {
+      const rail = event.currentTarget;
+      rail.setPointerCapture(event.pointerId);
+      // Only a real drag may jump to the second copy for room. On a plain press the card would change under the pointer.
+      const { pitch, loop } = measure(rail);
+      if (rail.scrollLeft < pitch * 3) {
+        rail.scrollLeft += loop;
+        state.startLeft += loop;
+      }
+      state.moved = true;
+    }
     gsap.to(event.currentTarget, { scrollLeft: state.startLeft - distance * 1.3, duration: 0.5, ease: "power3.out", overwrite: true });
   };
   const endDrag = () => {
@@ -216,6 +196,9 @@ export function ReelShowcase({ index }: { index: string }) {
     event.preventDefault();
     event.stopPropagation();
     drag.current.moved = false;
+  };
+  const setHovered = (event: PointerEvent, hovered: boolean) => {
+    if (event.pointerType === "mouse") rest.current.hovered = hovered;
   };
 
   return (
@@ -230,10 +213,21 @@ export function ReelShowcase({ index }: { index: string }) {
             </p>
           </div>
           <div className="flex gap-3">
-            <button type="button" onClick={() => scrollByPage(-1)} disabled={edge.start} aria-label="Scroll reels back" data-cursor="link" className={ROUND_BUTTON}>
+            <button type="button" onClick={() => step(-1)} aria-label="Previous reel card" data-cursor="link" className={ROUND_BUTTON}>
               ←
             </button>
-            <button type="button" onClick={() => scrollByPage(1)} disabled={edge.end} aria-label="Scroll reels forward" data-cursor="link" className={ROUND_BUTTON}>
+            <button
+              type="button"
+              onClick={() => setPlaying((value) => !value)}
+              aria-label={playing ? "Pause auto scroll" : "Start auto scroll"}
+              data-cursor="link"
+              className={`${ROUND_BUTTON} motion-reduce:hidden`}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5" fill="currentColor">
+                <path d={playing ? "M7 5h3.500v14H7ZM13.500 5H17v14h-3.500Z" : "M8 5v14l11-7Z"} />
+              </svg>
+            </button>
+            <button type="button" onClick={() => step(1)} aria-label="Next reel card" data-cursor="link" className={ROUND_BUTTON}>
               →
             </button>
           </div>
@@ -241,21 +235,33 @@ export function ReelShowcase({ index }: { index: string }) {
       </div>
       <ul
         ref={railRef}
-        onScroll={updateEdges}
+        onPointerEnter={(event) => setHovered(event, true)}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
-        onPointerLeave={endDrag}
+        onPointerLeave={(event) => {
+          endDrag();
+          setHovered(event, false);
+        }}
+        onTouchMove={restForTouch}
+        onWheel={restForTouch}
         onClickCapture={onClickCapture}
         onDragStart={(event) => event.preventDefault()}
-        className="mt-12 flex select-none gap-4 overflow-x-auto scroll-px-[max(var(--gutter),calc((100vw-var(--container))/2))] px-[max(var(--gutter),calc((100vw-var(--container))/2))] pb-4 [scrollbar-width:none] md:gap-6 [@media(pointer:coarse)]:snap-x [@media(pointer:coarse)]:snap-mandatory"
+        className="relative mt-12 flex select-none gap-4 overflow-x-auto px-[max(var(--gutter),calc((100%-var(--container))/2))] pb-4 [scrollbar-width:none] md:gap-6"
       >
-        {reels.map((reel) => (
-          <li key={reel.id} data-reel className="w-[62vw] max-w-[280px] shrink-0 snap-start md:w-[280px]">
-            <ReelCard reel={reel} onOpen={() => setOpen(reel)} />
-          </li>
-        ))}
+        {[false, true].flatMap((clone) =>
+          reels.map((reel) => (
+            <li
+              key={`${reel.id}${clone ? "-copy" : ""}`}
+              data-reel={clone ? undefined : ""}
+              aria-hidden={clone || undefined}
+              className="w-[62vw] max-w-[280px] shrink-0 md:w-[280px]"
+            >
+              <ReelCard reel={reel} clone={clone} onOpen={() => setOpen(reel)} />
+            </li>
+          )),
+        )}
       </ul>
       {open ? <ReelDialog reel={open} onChange={setOpen} onClose={() => setOpen(null)} /> : null}
     </section>

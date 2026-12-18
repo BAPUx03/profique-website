@@ -27,30 +27,8 @@ export const perks: TitledText[] = [
   { title: "Flexible days", text: "Work where you think best. Meet when it makes the work better." },
 ];
 
-// TODO: replace (placeholder roles, none of these are live openings)
-export const roles: Role[] = [
-  {
-    title: "Brand Designer",
-    type: "Full time",
-    location: "India, hybrid",
-    summary: "You turn strategy into identity systems that work on every surface, from pack to product.",
-    expectations: ["A portfolio with complete identity systems", "Strong typography", "Comfort presenting your own work"],
-  },
-  {
-    title: "Creative Developer",
-    type: "Full time",
-    location: "Remote, India",
-    summary: "You build fast, accessible websites where the motion feels considered.",
-    expectations: ["Solid TypeScript and React", "Experience with GSAP or similar", "Care for performance and accessibility"],
-  },
-  {
-    title: "Brand Strategist",
-    type: "Contract",
-    location: "India, hybrid",
-    summary: "You find the position a business can own and write it so clearly that everyone can use it.",
-    expectations: ["Research and workshop experience", "Clear, short writing", "Curiosity about how businesses work"],
-  },
-];
+/** Add a role here only when the job is really open. The page shows an open invitation while this is empty. */
+export const roles: Role[] = [];
 
 // TODO: replace (placeholder pricing copy)
 export const pricing: TitledText[] = [

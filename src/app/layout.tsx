@@ -28,7 +28,7 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "PROFIQUE — Brand & creative studio",
+    default: "PROFIQUE — Make it unmistakable",
     template: "%s — PROFIQUE",
   },
   metadataBase: new URL(site.url),

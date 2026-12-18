@@ -22,19 +22,19 @@ export function CopyEmail({ email }: { email: string }) {
   };
 
   return (
-    <div>
+    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
       <button
         type="button"
         onClick={copy}
         data-cursor="link"
         aria-label={`Copy email address ${email}`}
-        className="group cursor-pointer text-left font-heading text-[clamp(28px,4vw,56px)] font-bold leading-[1.15] tracking-[-0.035em]"
+        className="group min-w-0 cursor-pointer py-1 text-left"
       >
-        <span className="draw-underline">{email}</span>
+        <span className="draw-underline [overflow-wrap:anywhere]">{email}</span>
       </button>
-      <p role="status" className="mt-3 h-7 font-bold text-brand-lime">
-        {copied ? "Copied" : ""}
-      </p>
+      <span role="status" className={`text-[15px] ${copied ? "text-brand-lime" : "text-muted"}`}>
+        {copied ? "Copied" : "Tap to copy"}
+      </span>
     </div>
   );
 }

@@ -50,6 +50,15 @@ export default function CareersPage() {
       </section>
       <section className="container py-[clamp(96px,14vw,200px)]">
         <h2 className="mb-10">Open roles.</h2>
+        {roles.length === 0 ? (
+          <p className="max-w-[48ch] text-lg text-brand-white/80">
+            No open roles right now. If your work is good, send it anyway to{" "}
+            <a href={`mailto:${site.email}?subject=Portfolio`} data-cursor="link">
+              {site.email}
+            </a>
+            .
+          </p>
+        ) : null}
         <Accordion
           items={roles.map((role, index) => ({
             id: `role-${index + 1}`,

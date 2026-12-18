@@ -56,7 +56,7 @@ function CapabilityCard({ service }: { service: Service }) {
 export function Capabilities() {
   return (
     <section className="container py-[clamp(96px,14vw,200px)]">
-      <SectionLabel index="04">What we do</SectionLabel>
+      <SectionLabel index="05">What we do</SectionLabel>
       <h2 className="mb-16 mt-6">Four disciplines. One standard.</h2>
       <StackCards>
         {services.map((service) => (

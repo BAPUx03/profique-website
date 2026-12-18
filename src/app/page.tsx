@@ -4,11 +4,12 @@ import { JournalPreview } from "@/components/sections/home/JournalPreview";
 import { Manifesto } from "@/components/sections/home/Manifesto";
 import { Recognition } from "@/components/sections/home/Recognition";
 import { SelectedWork } from "@/components/sections/home/SelectedWork";
-import { CultureMarquee } from "@/components/sections/shared/CultureMarquee";
+import { PosterMarquee } from "@/components/sections/shared/PosterMarquee";
+import { FilmShowcase } from "@/components/sections/shared/FilmShowcase";
 import { ReelShowcase } from "@/components/sections/shared/ReelShowcase";
 import { FinalCta } from "@/components/sections/shared/FinalCta";
-import { NumbersBand } from "@/components/sections/shared/NumbersBand";
 import { ProcessTrack } from "@/components/sections/shared/ProcessTrack";
+import { films } from "@/content/showcase";
 import { site } from "@/content/site";
 
 export const metadata = { alternates: { canonical: "/" } };
@@ -34,11 +35,11 @@ export default function HomePage() {
       <Recognition />
       <Manifesto />
       <SelectedWork />
-      <ReelShowcase index="03" />
-      <CultureMarquee />
+      <FilmShowcase index="03" title="Ads that move." intro="Tap any film to watch it with sound." films={films.filter((film) => film.format === "landscape")} />
+      <PosterMarquee />
+      <ReelShowcase index="04" />
       <Capabilities />
-      <ProcessTrack index="05" />
-      <NumbersBand />
+      <ProcessTrack index="06" />
       <JournalPreview />
       <FinalCta />
     </main>

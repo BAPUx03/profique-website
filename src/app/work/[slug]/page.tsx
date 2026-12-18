@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ClipImage } from "@/components/motion/ClipImage";
-import { CountUp } from "@/components/motion/CountUp";
-import { Parallax } from "@/components/motion/Parallax";
 import { SplitReveal } from "@/components/motion/SplitReveal";
 import { TransitionLink } from "@/components/motion/TransitionLink";
+import { BrandColours, BrandIdeas } from "@/components/sections/shared/BrandWorld";
+import { BrandScene } from "@/components/sections/shared/BrandScene";
+import { FilmShowcase } from "@/components/sections/shared/FilmShowcase";
 import { FinalCta } from "@/components/sections/shared/FinalCta";
 import { PageHero } from "@/components/sections/shared/PageHero";
-import { ContentImage } from "@/components/ui/ContentImage";
+import { PosterWall } from "@/components/sections/shared/PosterWall";
+import { brandNotes } from "@/content/brand-notes";
 import { getProject, projects } from "@/content/projects";
+import { films } from "@/content/showcase";
 import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -34,17 +36,20 @@ export default async function CaseStudyPage({ params }: CaseStudyProps) {
   const project = getProject(slug);
   if (!project) notFound();
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
+  const notes = brandNotes[project.slug];
+  const projectFilms = films.filter((film) => film.project === project.slug);
 
   const meta = [
     ["Client", project.client],
+    ["Industry", project.industry],
+    ["Our role", project.role],
     ["Year", String(project.year)],
-    ["Services", project.services.join(", ")],
-    ["Role", project.role],
   ];
   const chapters = [
-    ["Challenge", project.challenge],
-    ["Approach", project.approach],
-    ["Outcome", project.outcome],
+    ["The brand", notes.about],
+    ["The challenge", project.challenge],
+    ["The idea", project.approach],
+    ["What we made", project.made],
   ];
   const jsonLd = {
     "@context": "https://schema.org",
@@ -72,12 +77,8 @@ export default async function CaseStudyPage({ params }: CaseStudyProps) {
           ))}
         </dl>
       </PageHero>
-      <div className="relative h-[60svh] overflow-hidden md:h-[90svh]">
-        <Parallax speed={8} className="absolute inset-x-0 -inset-y-[12%]">
-          <div className="relative h-full">
-            <ContentImage src={project.cover.src} alt={project.cover.alt} sizes="100vw" priority />
-          </div>
-        </Parallax>
+      <div className="relative h-[68svh] overflow-hidden md:h-[88svh]">
+        <BrandScene scene={project.scene} label={`${project.name} packs`} priority />
       </div>
 
       <div className="container flex flex-col gap-[clamp(64px,9vw,128px)] py-[clamp(96px,14vw,200px)]">
@@ -89,28 +90,15 @@ export default async function CaseStudyPage({ params }: CaseStudyProps) {
         ))}
       </div>
 
-      <section aria-label="Project images" className="container grid gap-6 md:grid-cols-2">
-        {project.gallery.map((image) => (
-          <ClipImage
-            key={image.src}
-            src={image.src}
-            alt={image.alt}
-            className={image.layout === "full" ? "aspect-[8/5] md:col-span-2" : "aspect-[4/5]"}
-          />
-        ))}
-      </section>
+      <BrandColours notes={notes} />
+      <BrandIdeas notes={notes} />
 
-      <section aria-label="Results" className="container py-[clamp(96px,14vw,200px)]">
-        <dl className="grid gap-10 sm:grid-cols-2">
-          {project.results.map((result) => (
-            <div key={result.label} className="flex flex-col-reverse border-t border-border pt-6">
-              <dt className="mt-2 text-muted">{result.label}</dt>
-              <dd className="font-heading text-[clamp(64px,10vw,152px)] font-bold leading-none tracking-[-0.035em]">
-                <CountUp value={result.value} suffix={result.suffix} suffixClassName="text-brand-lime" />
-              </dd>
-            </div>
-          ))}
-        </dl>
+      {projectFilms.length > 0 ? <FilmShowcase title="On screen." intro="Tap any film to watch it with sound." films={projectFilms} /> : null}
+
+      <section aria-labelledby="gallery-title" className="container pb-[clamp(96px,14vw,200px)]">
+        <h2 id="gallery-title">The work.</h2>
+        <p className="mt-4 max-w-[48ch] text-brand-white/80">Tap any piece to see it full size.</p>
+        <PosterWall groups={[{ name: project.name, images: project.gallery }]} layout={project.galleryLayout} />
       </section>
 
       <TransitionLink
@@ -118,8 +106,8 @@ export default async function CaseStudyPage({ params }: CaseStudyProps) {
         data-cursor="view"
         className="group relative block overflow-hidden border-t border-border no-underline"
       >
-        <span className="absolute inset-0 scale-105 opacity-0 transition-[opacity,scale] duration-reveal ease-brand group-hover:scale-100 group-hover:opacity-60 group-focus-visible:opacity-60">
-          <ContentImage src={next.cover.src} alt="" sizes="100vw" />
+        <span className="absolute inset-0 scale-105 opacity-0 transition-[opacity,scale] duration-reveal ease-brand group-hover:scale-100 group-hover:opacity-45 group-focus-visible:opacity-45">
+          <BrandScene scene={next.scene} label="" />
         </span>
         <span className="container relative block py-[clamp(96px,14vw,200px)]">
           <span className="block text-muted">Next project</span>

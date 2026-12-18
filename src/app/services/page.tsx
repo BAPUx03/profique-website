@@ -8,11 +8,11 @@ import { services } from "@/content/services";
 import type { Service } from "@/content/types";
 import { pageMetadata } from "@/lib/metadata";
 
-const intro = "Four disciplines under one roof, so the idea survives the trip from strategy to launch.";
+const intro = "Four disciplines under one roof, so the idea survives the trip from first sketch to shelf.";
 export const metadata = pageMetadata("Services", intro, "/services");
 
 function ServiceDetail({ service }: { service: Service }) {
-  const related = projects.filter((project) => project.services.includes(service.title)).slice(0, 3);
+  const related = projects.filter((project) => project.services.some((category) => service.work.includes(category))).slice(0, 4);
   return (
     <div className="grid gap-10 md:grid-cols-12">
       <p className="text-lg text-brand-white/80 md:col-span-5">{service.description}</p>
@@ -26,7 +26,7 @@ function ServiceDetail({ service }: { service: Service }) {
           ))}
         </ul>
       </div>
-      <div className="md:col-span-3">
+      <div className="md:col-span-3" hidden={related.length === 0}>
         <h3 className="text-xl">Related work</h3>
         <ul className="mt-3">
           {related.map((project) => (

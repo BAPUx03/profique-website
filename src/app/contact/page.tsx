@@ -35,8 +35,12 @@ export default function ContactPage() {
               </dd>
             </div>
             <div>
-              <dt className="text-muted">Phone</dt>
-              <dd>{site.phone}</dd>
+              <dt className="text-muted">Phone and WhatsApp</dt>
+              <dd>
+                <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" data-cursor="link">
+                  {site.phone}
+                </a>
+              </dd>
             </div>
             <div>
               <dt className="text-muted">Studio</dt>

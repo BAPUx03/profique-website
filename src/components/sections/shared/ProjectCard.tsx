@@ -1,18 +1,16 @@
-import { ClipImage } from "@/components/motion/ClipImage";
+import { ClipReveal } from "@/components/motion/ClipReveal";
 import { TransitionLink } from "@/components/motion/TransitionLink";
+import { BrandScene } from "@/components/sections/shared/BrandScene";
 import { Tag } from "@/components/ui/Tag";
 import type { Project } from "@/content/types";
 
-/** Large homepage card: full-width image with an info row underneath. */
+/** Large homepage card: full-width animated scene with an info row underneath. */
 export function ProjectCard({ project, index }: { project: Project; index: number }) {
   return (
     <TransitionLink href={`/work/${project.slug}`} data-cursor="view" className="group block no-underline">
-      <ClipImage
-        src={project.cover.src}
-        alt={project.cover.alt}
-        className="aspect-[4/3] md:aspect-video"
-        imageClassName="saturate-[0.85] transition-[scale,filter] duration-reveal ease-brand group-hover:scale-[1.03] group-hover:saturate-100"
-      />
+      <ClipReveal className="aspect-[4/5] md:aspect-[2/1]">
+        <BrandScene scene={project.scene} label={`${project.name} packs`} />
+      </ClipReveal>
       <div className="mt-6 grid gap-4 md:grid-cols-12 md:gap-0 md:divide-x md:divide-border">
         <span className="font-semibold tabular-nums text-brand-lime md:col-span-1">
           {String(index + 1).padStart(2, "0")}

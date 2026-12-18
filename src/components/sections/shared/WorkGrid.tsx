@@ -2,12 +2,12 @@
 
 import { useRef, useState } from "react";
 import { TransitionLink } from "@/components/motion/TransitionLink";
-import { ContentImage } from "@/components/ui/ContentImage";
+import { BrandScene } from "@/components/sections/shared/BrandScene";
 import { FilterBar } from "@/components/ui/FilterBar";
-import type { Discipline, Project } from "@/content/types";
+import type { Project, WorkCategory } from "@/content/types";
 import { Flip, gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 
-const FILTERS: ("All" | Discipline)[] = ["All", "Strategy", "Identity", "Digital", "Content", "Packaging"];
+const FILTERS: ("All" | WorkCategory)[] = ["All", "Packaging", "Posters", "Logo design", "Films"];
 
 export function WorkGrid({ projects }: { projects: Project[] }) {
   const gridRef = useRef<HTMLUListElement>(null);
@@ -53,15 +53,9 @@ export function WorkGrid({ projects }: { projects: Project[] }) {
           <li key={project.slug} data-flip-id={project.slug} className={isShown(project) ? "" : "hidden"}>
             <TransitionLink href={`/work/${project.slug}`} data-cursor="view" className="group block no-underline">
               <div
-                className={`relative overflow-hidden rounded-[24px] ${index % 4 === 0 || index % 4 === 3 ? "aspect-[4/3]" : "aspect-[4/3] md:aspect-square"}`}
+                className="relative aspect-[4/3] overflow-hidden rounded-[24px]"
               >
-                <ContentImage
-                  src={project.cover.src}
-                  alt={project.cover.alt}
-                  sizes="(min-width: 768px) 50vw, 100vw"
-                  priority={index === 0}
-                  className="saturate-[0.85] transition-[scale,filter] duration-reveal ease-brand group-hover:scale-[1.03] group-hover:saturate-100"
-                />
+                <BrandScene scene={project.scene} label={`${project.name} packs`} priority={index === 0} />
               </div>
               <div className="mt-5 flex items-baseline justify-between gap-4">
                 <h2 className="text-[clamp(24px,2.4vw,36px)]">

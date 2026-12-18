@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ClipImage } from "@/components/motion/ClipImage";
+import { ClipReveal } from "@/components/motion/ClipReveal";
 import { FinalCta } from "@/components/sections/shared/FinalCta";
 import { JournalList } from "@/components/sections/shared/JournalList";
 import { PageHero } from "@/components/sections/shared/PageHero";
+import { ContentImage } from "@/components/ui/ContentImage";
 import { Tag } from "@/components/ui/Tag";
 import { getJournalPost, journal } from "@/content/journal";
 import type { JournalBlock } from "@/content/types";
@@ -67,7 +68,9 @@ export default async function ArticlePage({ params }: ArticleProps) {
           </p>
         </PageHero>
         <div className="container">
-          <ClipImage src={post.cover.src} alt={post.cover.alt} className="aspect-[4/3] md:aspect-[2/1]" />
+          <ClipReveal className="aspect-[4/3] md:aspect-[2/1]">
+            <ContentImage src={post.cover.src} alt={post.cover.alt} sizes="(min-width: 1400px) 1280px, 100vw" />
+          </ClipReveal>
         </div>
         <div className="mx-auto flex max-w-[calc(68ch+2*var(--gutter))] flex-col gap-6 px-[var(--gutter)] py-[clamp(64px,9vw,128px)] text-lg leading-[1.7]">
           {post.body.map((block, index) => (

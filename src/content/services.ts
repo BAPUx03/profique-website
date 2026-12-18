@@ -1,48 +1,44 @@
 import type { Service } from "./types";
 
-/*
- * Four disciplines. Descriptions and deliverables are placeholder copy (TODO: replace).
- */
-
-// TODO: replace (whole list, all copy below is placeholder)
+/* Deliverables follow the capability list in the studio's client portfolio. */
 export const services: Service[] = [
   {
-    slug: "strategy",
+    slug: "identity",
     index: "01",
-    title: "Strategy",
-    description:
-      "We find the position your business can own. Research, positioning and a clear story that your team can act on.",
-    deliverables: ["Market research", "Brand positioning", "Naming", "Brand voice", "Messaging framework"], // TODO: replace
+    title: "Logo & identity",
+    work: ["Logo design"],
+    description: "A name, a mark and a story people can repeat. We explore several directions, then build the one that fits.",
+    deliverables: ["Brand story and tagline", "Logo design", "Colour and typography", "Mascots", "Brand guidelines"],
     tone: "surface",
     shape: "rings",
   },
   {
-    slug: "identity",
+    slug: "packaging",
     index: "02",
-    title: "Identity",
-    description:
-      "Logos, colour, type and the rules that keep them consistent. Built to hold their ground on every surface.",
-    deliverables: ["Logo design", "Colour system", "Typography", "Brand guidelines", "Packaging systems"], // TODO: replace
+    title: "Packaging",
+    work: ["Packaging"],
+    description: "Packs that read from across the shop. The product is clear, the flavour is easy to find and the range looks like one family.",
+    deliverables: ["Pouches and labels", "Cartons and canisters", "Flavour variants", "Size adaptations", "Mock-ups and renders"],
     tone: "charcoal",
     shape: "split",
   },
   {
-    slug: "digital",
+    slug: "campaigns",
     index: "03",
-    title: "Digital",
-    description:
-      "Websites, product interfaces and digital experiences that load fast, read clearly and convert without pressure.",
-    deliverables: ["Website design", "Product UX", "Interface systems", "Motion design", "Front-end build"], // TODO: replace
+    title: "Posters & films",
+    work: ["Posters", "Films"],
+    description: "One strong idea per poster and one clear feeling per film. Made for launches, festivals and everyday social posts.",
+    deliverables: ["Poster campaigns", "Social posts and stories", "Reels and ad films", "Logo animation", "Captions and scripts"],
     tone: "soft",
     shape: "grid",
   },
   {
-    slug: "content",
+    slug: "digital",
     index: "04",
-    title: "Content",
-    description:
-      "Photography direction, film, and social content that keeps the brand recognisable at every size and speed.",
-    deliverables: ["Art direction", "Short-form film", "Photography", "Social systems", "Launch campaigns"], // TODO: replace
+    title: "Websites & growth",
+    work: [],
+    description: "Fast, mobile-first websites, and the basics that help people find you: Google Business, search and ads.",
+    deliverables: ["Business websites", "Landing pages", "Google Business profile", "SEO foundation", "Meta and Google ads"],
     tone: "lime",
     shape: "pills",
   },

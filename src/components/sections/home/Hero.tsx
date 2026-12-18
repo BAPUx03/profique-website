@@ -98,14 +98,14 @@ export function Hero({ display = "headline" }: HeroProps) {
             </h1>
           ) : (
             <h1
-              aria-label="Brands that hold ground."
-              className="font-heading text-[clamp(48px,15vw,216px)] font-bold leading-[0.95] tracking-[-0.035em]"
+              aria-label={site.tagline}
+              className="font-heading text-[clamp(40px,13.4vw,192px)] font-bold leading-[0.95] tracking-[-0.035em]"
             >
               <span aria-hidden="true" className="block whitespace-nowrap">
-                <span data-hero-line>Brands that</span>
+                <span data-hero-line>Make it</span>
               </span>
               <span aria-hidden="true" className="block whitespace-nowrap">
-                <span data-hero-line>hold ground</span>
+                <span data-hero-line>unmistakable</span>
                 <span data-hero-line className="text-brand-lime">
                   .
                 </span>

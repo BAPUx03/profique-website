@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const projectTypes = ["Strategy", "Identity", "Packaging", "Website", "Content", "Not sure yet"] as const;
+export const projectTypes = ["Logo & identity", "Packaging", "Posters & social", "Films & reels", "Website", "Not sure yet"] as const;
 // TODO: replace (placeholder ranges)
 export const budgets = ["Under ₹2 lakh", "₹2–5 lakh", "₹5–15 lakh", "₹15 lakh+", "Not decided"] as const;
 export const timelines = ["As soon as possible", "1–3 months", "3–6 months", "Flexible"] as const;
