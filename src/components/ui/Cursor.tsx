@@ -57,6 +57,9 @@ export function Cursor() {
 
     const onOver = (event: PointerEvent) => {
       const target = event.target instanceof Element ? event.target : null;
+      const label = ring.firstElementChild;
+      const text = target?.closest<HTMLElement>("[data-cursor-label]")?.dataset.cursorLabel ?? "View";
+      if (label && label.textContent !== text) label.textContent = text;
       wrapper.dataset.state = resolveState(target);
     };
 

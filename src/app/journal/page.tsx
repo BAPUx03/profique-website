@@ -1,9 +1,18 @@
-﻿import type { Metadata } from "next";
-import { PagePlaceholder } from "@/components/layout/PagePlaceholder";
+import { FinalCta } from "@/components/sections/shared/FinalCta";
+import { JournalBrowser } from "@/components/sections/shared/JournalBrowser";
+import { PageHero } from "@/components/sections/shared/PageHero";
+import { journal } from "@/content/journal";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = { title: "Journal" };
+const intro = "Short notes on brands, design and the work behind the work.";
+export const metadata = pageMetadata("Journal", intro, "/journal");
 
 export default function JournalPage() {
-  return <PagePlaceholder title="Journal" />;
+  return (
+    <main>
+      <PageHero title="Journal" intro={intro} />
+      <JournalBrowser posts={journal} />
+      <FinalCta />
+    </main>
+  );
 }
-

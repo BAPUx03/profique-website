@@ -1,9 +1,54 @@
-﻿import type { Metadata } from "next";
-import { PagePlaceholder } from "@/components/layout/PagePlaceholder";
+import { BriefForm } from "@/components/sections/shared/BriefForm";
+import { PageHero } from "@/components/sections/shared/PageHero";
+import { site } from "@/content/site";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = { title: "Contact" };
+const intro = "Tell us what you are building. Pick a call or send a brief, whichever is easier.";
+export const metadata = pageMetadata("Contact", intro, "/contact");
 
 export default function ContactPage() {
-  return <PagePlaceholder title="Contact" />;
+  const callSubject = encodeURIComponent("Book a call");
+  return (
+    <main>
+      <PageHero title="Contact" intro={intro} />
+      <div className="container grid items-start gap-6 pb-[clamp(64px,9vw,128px)] lg:grid-cols-12">
+        <section id="call" className="scroll-mt-28 rounded-[24px] border border-border p-6 md:p-10 lg:col-span-5">
+          <h2>Book a call.</h2>
+          <p className="mt-4 text-brand-white/80">
+            Thirty minutes, no slides. Send us two or three times that suit you and we will confirm one.
+          </p>
+          {/* TODO: replace with the scheduling link or embed */}
+          <a
+            href={`mailto:${site.email}?subject=${callSubject}`}
+            data-cursor="link"
+            className="mt-8 inline-flex min-h-12 items-center rounded-pill border border-brand-white px-6 font-bold no-underline hover:bg-surface"
+          >
+            Suggest a time
+          </a>
+          <dl className="mt-12 flex flex-col gap-5 border-t border-border pt-8">
+            <div>
+              <dt className="text-muted">Email</dt>
+              <dd>
+                <a href={`mailto:${site.email}`} data-cursor="link">
+                  {site.email}
+                </a>
+              </dd>
+            </div>
+            <div>
+              <dt className="text-muted">Phone</dt>
+              <dd>{site.phone}</dd>
+            </div>
+            <div>
+              <dt className="text-muted">Studio</dt>
+              <dd>{site.address}</dd>
+            </div>
+          </dl>
+        </section>
+        <section id="brief" className="scroll-mt-28 rounded-[24px] border border-border p-6 md:p-10 lg:col-span-7">
+          <h2 className="mb-8">Send a brief.</h2>
+          <BriefForm />
+        </section>
+      </div>
+    </main>
+  );
 }
-

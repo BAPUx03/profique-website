@@ -1,9 +1,20 @@
-﻿import type { Metadata } from "next";
-import { PagePlaceholder } from "@/components/layout/PagePlaceholder";
+import { FinalCta } from "@/components/sections/shared/FinalCta";
+import { PageHero } from "@/components/sections/shared/PageHero";
+import { ReelShowcase } from "@/components/sections/shared/ReelShowcase";
+import { WorkGrid } from "@/components/sections/shared/WorkGrid";
+import { projects } from "@/content/projects";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = { title: "Work" };
+const intro = "Brands, packs and products we have helped stand up, speak clearly and hold their ground.";
+export const metadata = pageMetadata("Work", intro, "/work");
 
 export default function WorkPage() {
-  return <PagePlaceholder title="Work" />;
+  return (
+    <main>
+      <PageHero title="Work" intro={intro} />
+      <WorkGrid projects={projects} />
+      <ReelShowcase index="01" />
+      <FinalCta />
+    </main>
+  );
 }
-

@@ -9,6 +9,7 @@ import { Footer } from "@/components/layout/Footer";
 import { Preloader } from "@/components/layout/Preloader";
 import { Menu } from "@/components/layout/Menu";
 import { Cursor } from "@/components/ui/Cursor";
+import { site } from "@/content/site";
 import "./globals.css";
 
 const rubik = Rubik({
@@ -27,10 +28,13 @@ const inter = Inter({
 
 export const metadata: Metadata = {
   title: {
-    default: "PROFIQUE",
-    template: "%s | PROFIQUE",
+    default: "PROFIQUE — Brand & creative studio",
+    template: "%s — PROFIQUE",
   },
-  description: "PROFIQUE is a premium creative and brand studio.",
+  metadataBase: new URL(site.url),
+  description: site.description,
+  openGraph: { siteName: site.name, type: "website", url: "/" },
+  twitter: { card: "summary_large_image" },
   icons: {
     icon: [
       { url: "/brand/favicon.svg", type: "image/svg+xml" },
@@ -64,7 +68,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             <MenuProvider>
               <Header />
               <Menu />
-              <div id="content" tabIndex={-1} className="flex-1 outline-none">
+              <div id="content" tabIndex={-1} className="flex-1 overflow-x-clip outline-none">
                 {children}
               </div>
               <Footer />
