@@ -1,0 +1,264 @@
+@import "tailwindcss";
+
+/*
+ * PROFIQUE design tokens (brand system v1.0, dark default).
+ * Source: PROFIQUE_Web_Brand_Assets/web/profique.css, [data-theme="dark"] values.
+ * The site is dark by default, so the dark values live in :root.
+ */
+:root {
+  --brand-lime: #d7ff00;
+  --brand-black: #0b0b0b;
+  --brand-white: #ffffff;
+  --brand-charcoal: #424242;
+  --brand-soft: #f4f4f1;
+  --brand-muted: #8a8a8a;
+  --accent-hover: #c5ea00;
+  --glass-bg: rgba(11, 11, 11, 0.7);
+
+  --bg: #0b0b0b;
+  --surface: #171717;
+  --text: #ffffff;
+  --text-secondary: #e8e8e8;
+  --text-muted: #b0b0b0;
+  --border: #2c2c2c;
+  --focus: #d7ff00;
+  --success: #75dba0;
+  --error: #ffaaa2;
+  --warning: #ffd18a;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+
+  --container: 1280px;
+  --gutter: clamp(20px, 4vw, 64px);
+  --section-space: clamp(48px, 8vw, 112px);
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-fast: 150ms;
+  --motion-normal: 300ms;
+  --motion-reveal: 800ms;
+}
+
+/* Tailwind v4 theme mapping: exposes the tokens as utilities (bg-brand-lime, font-heading, ...). */
+@theme inline {
+  --color-brand-lime: var(--brand-lime);
+  --color-brand-black: var(--brand-black);
+  --color-brand-white: var(--brand-white);
+  --color-brand-lime-hover: var(--accent-hover);
+  --color-charcoal: var(--brand-charcoal);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-soft: var(--brand-soft);
+  --color-muted: var(--brand-muted);
+
+  --font-heading: var(--font-rubik), "Inter", Arial, sans-serif;
+  --font-body: var(--font-inter), Arial, sans-serif;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-reveal: 800ms;
+}
+
+html {
+  color-scheme: dark;
+}
+
+/* Custom cursor: native cursor hidden only when the custom one is active (fine pointer, no reduced motion). */
+html.pf-custom-cursor,
+html.pf-custom-cursor * {
+  cursor: none !important;
+}
+
+html.pf-custom-cursor input,
+html.pf-custom-cursor textarea,
+html.pf-custom-cursor select,
+html.pf-custom-cursor [contenteditable="true"] {
+  cursor: text !important;
+}
+
+.pf-cursor {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--motion-fast) var(--ease);
+}
+
+.pf-cursor-dot,
+.pf-cursor-ring {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-radius: 999px;
+  mix-blend-mode: difference;
+  transition:
+    width var(--motion-normal) var(--ease),
+    height var(--motion-normal) var(--ease),
+    background-color var(--motion-normal) var(--ease),
+    border-color var(--motion-normal) var(--ease),
+    opacity var(--motion-normal) var(--ease);
+}
+
+.pf-cursor-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--brand-white);
+}
+
+.pf-cursor-ring {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--brand-white);
+  display: grid;
+  place-items: center;
+}
+
+.pf-cursor-label {
+  opacity: 0;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--brand-black);
+  transition: opacity var(--motion-normal) var(--ease);
+}
+
+.pf-cursor[data-state="link"] .pf-cursor-ring {
+  width: 56px;
+  height: 56px;
+}
+
+.pf-cursor[data-state="link"] .pf-cursor-dot {
+  opacity: 0;
+}
+
+.pf-cursor[data-state="view"] .pf-cursor-ring {
+  width: 88px;
+  height: 88px;
+  background: var(--brand-lime);
+  border-color: transparent;
+  mix-blend-mode: normal;
+}
+
+.pf-cursor[data-state="view"] .pf-cursor-dot {
+  opacity: 0;
+}
+
+.pf-cursor[data-state="view"] .pf-cursor-label {
+  opacity: 1;
+}
+
+.pf-cursor[data-state="text"] .pf-cursor-dot,
+.pf-cursor[data-state="text"] .pf-cursor-ring {
+  opacity: 0;
+}
+
+.container {
+  max-width: calc(var(--container) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(40px, 6.25vw, 88px);
+}
+
+h2 {
+  font-size: clamp(32px, 4vw, 56px);
+}
+
+h3 {
+  font-size: clamp(22px, 2vw, 30px);
+  letter-spacing: -0.02em;
+}
+
+p {
+  max-width: 68ch;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.22em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+
+/* Static logo reveal: clip-path wipe, used by <Logo animated />. */
+.logo-reveal {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  animation: pf-logo-reveal var(--motion-reveal) var(--ease) both;
+}
+
+@keyframes pf-logo-reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.35;
+    transform: translateY(7px);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .logo-reveal {
+    clip-path: none;
+    opacity: 1;
+    transform: none;
+  }
+}
