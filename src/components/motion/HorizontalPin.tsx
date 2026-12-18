@@ -1,7 +1,7 @@
 "use client";
 
 import { Children, useRef, type ReactNode } from "react";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 
 interface HorizontalPinProps {
   children: ReactNode;
@@ -12,34 +12,38 @@ interface HorizontalPinProps {
 }
 
 /**
- * From 768px up: the section pins and vertical scroll moves the track sideways.
+ * From 768px up: the section sticks and vertical scroll moves the track sideways.
+ * Sticking is CSS, so the browser holds it in place without layout shifts. The root gets the extra height.
  * Below that, or with reduced motion: a native swipe carousel with scroll snapping.
  */
 export function HorizontalPin({ children, label, header }: HorizontalPinProps) {
   const rootRef = useRef<HTMLDivElement>(null);
-  const pinRef = useRef<HTMLDivElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
+      const root = rootRef.current;
       const viewport = viewportRef.current;
       const track = trackRef.current;
-      if (!viewport || !track) return;
+      if (!root || !viewport || !track) return;
       const mm = gsap.matchMedia();
       mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
         viewport.scrollLeft = 0;
         const distance = () => Math.max(0, track.offsetWidth - viewport.clientWidth);
+        const setHeight = () => {
+          root.style.height = `calc(100svh + ${distance()}px)`;
+        };
+        setHeight();
+        ScrollTrigger.addEventListener("refreshInit", setHeight);
         const slide = gsap.to(track, {
           x: () => -distance(),
           ease: "none",
           scrollTrigger: {
-            trigger: pinRef.current,
+            trigger: root,
             start: "top top",
             end: () => `+=${distance()}`,
-            pin: true,
             scrub: true,
-            anticipatePin: 1,
             invalidateOnRefresh: true,
             onUpdate: (self) => gsap.set("[data-pin-progress]", { scaleX: self.progress }),
           },
@@ -62,6 +66,11 @@ export function HorizontalPin({ children, label, header }: HorizontalPinProps) {
             },
           );
         });
+
+        return () => {
+          ScrollTrigger.removeEventListener("refreshInit", setHeight);
+          root.style.height = "";
+        };
       });
     },
     { scope: rootRef },
@@ -70,8 +79,7 @@ export function HorizontalPin({ children, label, header }: HorizontalPinProps) {
   return (
     <div ref={rootRef}>
       <div
-        ref={pinRef}
-        className="flex flex-col justify-center gap-8 overflow-hidden py-16 md:motion-safe:h-svh md:motion-safe:pb-0 md:motion-safe:pt-16"
+        className="flex flex-col justify-center gap-8 overflow-hidden py-16 md:motion-safe:sticky md:motion-safe:top-0 md:motion-safe:h-svh md:motion-safe:pb-0 md:motion-safe:pt-16"
       >
         <div className="container w-full">
           {header}

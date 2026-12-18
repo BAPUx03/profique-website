@@ -23,23 +23,25 @@ export function SplitReveal({ as: Tag = "h1", text, accent, by = "chars", classN
   const ref = useRef<HTMLHeadingElement & HTMLParagraphElement>(null);
 
   useGSAP(
-    (_context, contextSafe) => {
+    () => {
       const el = ref.current;
       const target = el?.querySelector<HTMLElement>("[data-split]");
-      if (!el || !target || !contextSafe) return;
+      if (!el || !target) return;
 
-      const playInView = (tween: gsap.core.Tween) =>
+      // Must get the contextSafe of the matchMedia callback it runs in. The outer one would make the two
+      // contexts contain each other, and reverting them would then never end.
+      const playInView = (tween: gsap.core.Tween, contextSafe?: gsap.ContextSafeFunc) =>
         onIntroReady(
-          contextSafe(() => {
+          (contextSafe ?? ((run) => run))(() => {
             ScrollTrigger.create({ trigger: el, start: "top 85%", once: true, onEnter: () => tween.play() });
-          }),
+          }) as () => void,
         );
 
       const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: reduce)", () =>
-        playInView(gsap.from(el, { opacity: 0, duration: 0.3, ease: "power1.out", paused: true })),
+      mm.add("(prefers-reduced-motion: reduce)", (_context, contextSafe) =>
+        playInView(gsap.from(el, { opacity: 0, duration: 0.3, ease: "power1.out", paused: true }), contextSafe),
       );
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      mm.add("(prefers-reduced-motion: no-preference)", (_context, contextSafe) => {
         const split = SplitText.create(target, {
           type: by === "chars" ? "words,chars" : "words",
           mask: by,
@@ -55,6 +57,7 @@ export function SplitReveal({ as: Tag = "h1", text, accent, by = "chars", classN
             stagger: by === "chars" ? 0.03 : 0.06,
             paused: true,
           }),
+          contextSafe,
         );
         return () => {
           unsubscribe();
