@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef } from "react";
-import { HeroDeck } from "@/components/sections/home/HeroDeck";
 import { Button } from "@/components/ui/Button";
 import { Logo } from "@/components/ui/Logo";
 import { site } from "@/content/site";
@@ -83,7 +82,7 @@ export function Hero({ display = "headline" }: HeroProps) {
         className="pointer-events-none absolute left-0 top-0 hidden size-[600px] rounded-full bg-brand-lime opacity-[0.08] blur-[120px] [@media(pointer:fine)]:block"
       />
 
-      <div className="container relative flex min-h-svh flex-col justify-between pb-8 pt-24 md:pb-10 md:pt-32">
+      <div className="container relative flex min-h-svh flex-col justify-between pb-10 pt-28 md:pt-32">
       <p
         data-hero-fade
         className="relative font-body text-[13px] font-semibold uppercase tracking-[0.08em] text-muted"
@@ -91,14 +90,7 @@ export function Hero({ display = "headline" }: HeroProps) {
         Brand &amp; creative studio — India
       </p>
 
-      <div
-        data-hero-fade
-        className="relative -mx-[var(--gutter)] min-h-[200px] flex-1 md:absolute md:right-[var(--gutter)] md:top-24 md:mx-0 md:h-[42svh] md:w-[44%]"
-      >
-        <HeroDeck className="absolute inset-0" />
-      </div>
-
-      <div className="relative z-10 pt-6 md:mt-auto md:pt-12">
+      <div className="relative mt-auto pt-12">
         <div data-hero-title>
           {display === "wordmark" ? (
             <h1>
@@ -122,8 +114,8 @@ export function Hero({ display = "headline" }: HeroProps) {
           )}
         </div>
 
-        <div className="mt-6 flex flex-col gap-6 md:mt-10 md:flex-row md:gap-8 md:items-end md:justify-between">
-          <p data-hero-fade className="max-w-[40ch] leading-[1.6] text-brand-white/80 md:text-lg">
+        <div className="mt-10 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+          <p data-hero-fade className="max-w-[40ch] text-lg leading-[1.6] text-brand-white/80">
             {site.heroStatement}
           </p>
           <div data-hero-fade className="flex flex-wrap items-center gap-3">

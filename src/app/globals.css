@@ -417,24 +417,6 @@ a {
     rotate(calc(var(--i) * var(--open, 1) * 7deg));
 }
 
-/* The hero deck also changes order, so its cards glide to their new place. */
-.pf-deck-card {
-  width: min(70cqh, 50cqw);
-  transition: --i 900ms var(--ease), --drop 900ms var(--ease);
-}
-
-@property --i {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 0;
-}
-
-@property --drop {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 0;
-}
-
 /* Sideways rail on phones: one line of cards with the next one peeking in. Bleeds to the screen edges. */
 @media (max-width: 767px) {
   .pf-rail {
