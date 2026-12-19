@@ -4,7 +4,7 @@
  */
 
 /** The categories visitors can browse. A project can sit in more than one. */
-export type WorkCategory = "Packaging" | "Posters" | "Logo design" | "Films";
+export type WorkCategory = "Packaging" | "Posters" | "Logo design" | "Films" | "Websites";
 
 export interface ImageRef {
   /** Path under /public, e.g. /work/krinks/01.webp */
@@ -86,6 +86,28 @@ export interface FlowPart {
   layout: "grid" | "wide";
 }
 
+/** One product line on the stage of a brand banner. */
+export interface Act {
+  name: string;
+  line: string;
+  background: string;
+  ink: string;
+  pattern: "rays" | "rings";
+  items: SizedImage[];
+}
+
+/** Screenshots of a website, for the browser and the phone. */
+export interface WebShots {
+  desktop: string;
+  phone: string;
+  /** Shown in the address bar. */
+  address: string;
+  /** Link to the live site, when it is live under its own name. */
+  url?: string;
+  background: string;
+  note: string;
+}
+
 export interface Project {
   slug: string;
   name: string;
@@ -100,6 +122,10 @@ export interface Project {
   /** What was made. Add results here only when the client has confirmed them. */
   made: string;
   scene: Scene;
+  /** The story behind the brand, in a few short lines. */
+  tale: string[];
+  /** Product lines that take turns in the banner. */
+  acts?: Act[];
   /** Set when the studio made posters or films but not the pack or logo. The posters then lead the page, and brand colours are left out. */
   posters?: SizedImage[];
   /** Set when the studio built the whole brand. It gets its own animated banner and a story section. */

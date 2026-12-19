@@ -10,7 +10,7 @@ import type { Project, WorkCategory } from "@/content/types";
 import { Flip, gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 
 const PR = "PR & marketing";
-const FILTERS: ("All" | WorkCategory | typeof PR)[] = ["All", "Packaging", PR, "Posters", "Logo design", "Films"];
+const FILTERS: ("All" | WorkCategory | typeof PR)[] = ["All", "Packaging", PR, "Posters", "Logo design", "Websites", "Films"];
 
 export function WorkGrid({ projects }: { projects: Project[] }) {
   const gridRef = useRef<HTMLUListElement>(null);

@@ -1,10 +1,14 @@
+import { ActScene } from "@/components/sections/shared/ActScene";
 import { BrandScene } from "@/components/sections/shared/BrandScene";
 import { DhaasuScene } from "@/components/sections/shared/DhaasuScene";
+import { GulalooScene } from "@/components/sections/shared/GulalooScene";
 import { JupiScene } from "@/components/sections/shared/JupiScene";
 import { KhakhraScene } from "@/components/sections/shared/KhakhraScene";
 import { PosterFan } from "@/components/sections/shared/PosterFan";
 import { SkyScene } from "@/components/sections/shared/SkyScene";
+import { WebScene } from "@/components/sections/shared/WebScene";
 import type { Project } from "@/content/types";
+import { websites } from "@/content/websites";
 
 interface ProjectSceneProps {
   project: Project;
@@ -27,6 +31,16 @@ export function ProjectScene({ project, decorative = false, priority = false, in
   }
   if (project.slug === "sky-choice") {
     return <SkyScene label={decorative ? "" : "Sky Choice International logo: a world map folded into a paper plane"} priority={priority} invite={invite} />;
+  }
+  if (project.slug === "gulaloo") {
+    return <GulalooScene label={decorative ? "" : "Gulaloo: the name in bouncing pink letters and three dancing friends"} invite={invite ? "Hear how it got its name →" : undefined} />;
+  }
+  const web = websites[project.slug];
+  if (web) {
+    return <WebScene web={web} label={decorative ? "" : `${project.name} website on a desktop and a phone`} priority={priority} invite={invite ? "Open the website →" : undefined} />;
+  }
+  if (project.acts) {
+    return <ActScene acts={project.acts} label={decorative ? "" : `${project.name}: ${project.acts.map((act) => act.name).join(", ")}`} priority={priority} invite={invite ? "See the work →" : undefined} />;
   }
   if (project.posters) {
     return <PosterFan scene={project.scene} posters={project.posters} label={decorative ? "" : `${project.name} posters`} eager={priority} />;

@@ -12,9 +12,10 @@ const LABEL = "text-[13px] font-semibold uppercase tracking-[0.08em] text-muted"
 
 const workLinks: NavItem[] = [
   { label: "Packaging", href: "/work#packaging" },
-  { label: "PR & marketing", href: "/work#pr-marketing" },
+  { label: "PR & marketing", href: "/pr" },
   { label: "Posters", href: "/work#posters" },
   { label: "Logo design", href: "/work#logo-design" },
+  { label: "Websites", href: "/work#websites" },
   { label: "Films", href: "/work#films" },
   { label: "Reels", href: "/work#reels" },
 ];

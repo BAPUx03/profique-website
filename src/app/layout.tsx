@@ -6,6 +6,7 @@ import { MenuProvider } from "@/components/layout/MenuContext";
 import { PageTransition } from "@/components/layout/PageTransition";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { LiveFavicon } from "@/components/layout/LiveFavicon";
 import { Preloader } from "@/components/layout/Preloader";
 import { Menu } from "@/components/layout/Menu";
 import { Cursor } from "@/components/ui/Cursor";
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
   icons: {
     icon: [
-      { url: "/brand/favicon.svg", type: "image/svg+xml" },
+      { url: "/brand/favicon.gif", type: "image/gif", sizes: "64x64" },
       { url: "/brand/favicon.ico", sizes: "any" },
     ],
     apple: [{ url: "/brand/apple-touch-icon.png", sizes: "512x512", type: "image/png" }],
@@ -77,6 +78,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           </PageTransition>
         </SmoothScroll>
         <FilmGrain />
+        <LiveFavicon />
       </body>
     </html>
   );

@@ -9,15 +9,36 @@ const BLUE = "#1746c4";
 const tile = (name: string, alt: string): SizedImage => ({ src: `/work/sky-story/${name}.webp`, alt: `Sky Choice logo idea: ${alt}`, width: 640, height: 480 });
 const part = (name: string, alt: string): SizedImage => ({ src: `/work/sky-story/${name}.webp`, alt, width: 900, height: 524 });
 
+const step = (number: number, alt: string): SizedImage => ({ src: `/work/sky-story/step-${number}.webp`, alt, width: 1200, height: 900 });
+
 const idea = (file: string, background: string, name: string, text: string) => ({ name, text, background, image: tile(file, name), fill: true });
 
 export const skyStory: BrandStory = {
   theme: { main: "#bcd3ff", ink: NAVY, paper: "#eef4ff", frame: "card" },
   title: "The world, folded to fly",
   intro:
-    "Sky Choice International helps people go abroad: visa consultancy, trip planning, hotel bookings and holiday packages. The logo had to feel like the moment a plan becomes a journey. We drew twelve ideas, and one took off.",
+    "Sky Choice International helps people go abroad: visa consultancy, trip planning, hotel bookings and holiday packages. The logo had to feel like the moment a plan becomes a journey. So we started the way every journey starts: with a sheet of paper.",
   logo: cut("sky-logo", "Sky Choice International logo: a world map folded into a paper plane beside the name"),
-  chapters: [],
+  chapters: [
+    {
+      title: "First, the drawing.",
+      text: "A pencil, a grid and a paper plane. Three folded shapes, drawn until the sheet seemed to lift by itself.",
+      line: "A few lines, and it already wants to fly.",
+      image: step(1, "Pencil drawing of a paper plane on grid paper"),
+    },
+    {
+      title: "Then, the idea.",
+      text: "What does the plane carry? The world. We drew the continents onto the wing and bent them along the fold, so the map and the plane became one object.",
+      line: "The map is not next to the plane. It is the plane.",
+      image: step(2, "The paper plane drawing with the world map on its wing"),
+    },
+    {
+      title: "And then, the logo.",
+      text: "We took away the pencil marks and kept one colour. The shape still works at the size of a stamp, and the name beside it stands wide and calm.",
+      line: "Ready for take-off.",
+      image: step(3, "The finished Sky Choice mark in white on blue"),
+    },
+  ],
   build: {
     title: "One map. One fold. One plane.",
     text: "The final logo is called Atlas Fold. It joins two things everyone knows, so it needs no explanation in any language.",
@@ -43,21 +64,15 @@ export const skyStory: BrandStory = {
     type: { name: "Syne Bold", text: "Wide, open letters that feel modern and stay easy to read on a sign. INTERNATIONAL sits underneath in small, widely spaced capitals." },
   },
   options: {
-    title: "Twelve ideas on the table.",
-    text: "We worked in four rounds. Every idea starts from one clear thought about leaving home and arriving somewhere new, and each one has its own lettering.",
+    title: "Other lines we followed.",
+    text: "A good drawing needs a few detours. Every idea here starts from one clear thought about leaving home and arriving somewhere new, and each one has its own lettering.",
     items: [
-      idea("atlas", "#0b2967", "Atlas Fold, the chosen one", "A world map folded into a paper plane. Set in Syne Bold."),
       idea("junction", "#1646c4", "Choice Junction", "Two directions meet in the letter S, a signpost for the decision ahead. Set in Outfit SemiBold."),
       idea("window", "#ffffff", "Window Seat", "A sunrise sits inside the cabin window, and the same view opens in the letter o. Set in Bricolage Grotesque Bold."),
       idea("offer", "#102c6b", "Offer Letter", "Three steps rise from an open envelope. An offer letter becomes a way forward. Set in Literata SemiBold."),
       idea("world", "#1647bd", "SC World", "The initials hold the globe while a plane circles it. Set in Space Grotesk Bold."),
       idea("visa", "#144cd7", "Open Visa", "An open passport with the world on its pages and a plane in the middle. Set in DM Serif Display Italic."),
-      idea("departure", "#233ba9", "Departure Y", "The letter Y in Sky turns into a plane at take-off."),
-      idea("stamp", "#164036", "Visa Stamp", "The initials inside a stamp, with a globe rising above them."),
-      idea("passport", "#fa6427", "Passport Talk", "A passport shaped like a speech bubble, because good advice starts with a conversation."),
-      idea("roam", "#1744c1", "Room to Roam", "A hotel bed fits inside the suitcase. The stay is part of the trip. Set in Manrope ExtraBold."),
       idea("routebook", "#ffffff", "Routebook", "An S-shaped route crosses a folded map. Every stop has a place in the plan. Set in Sora SemiBold."),
-      idea("bell", "#1655c7", "Bell & Bay", "A reception bell meets the sea. Hotel service with a holiday feeling. Set in Lora SemiBold Italic."),
     ],
   },
 };

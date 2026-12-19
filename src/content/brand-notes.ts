@@ -8,7 +8,7 @@ export interface BrandNotes {
   colourNote: string;
   colours: { name: string; hex: string }[];
   ideasTitle: string;
-  ideas: { kind: "Poster" | "Pack" | "Logo" | "Mascot" | "Story" | "Film"; title: string; text: string }[];
+  ideas: { kind: "Poster" | "Pack" | "Logo" | "Mascot" | "Story" | "Film" | "Website" | "Name"; title: string; text: string }[];
 }
 
 export const brandNotes: Record<string, BrandNotes> = {
@@ -26,6 +26,8 @@ export const brandNotes: Record<string, BrandNotes> = {
     ],
     ideasTitle: "One snack, one thought.",
     ideas: [
+      { kind: "Pack", title: "Crix Wrix", text: "One flavour, one colour, edge to edge. The crinkle of the chip is the hero, so it gets the biggest space." },
+      { kind: "Pack", title: "Farali Crunch", text: "On a fasting day people read the pack twice. So the front answers first: the real chips and no palm oil." },
       { kind: "Poster", title: "The Crunch Daily", text: "A launch told as front-page news. The three flavours sit where the lead photo would be." },
       { kind: "Poster", title: "Missing: palm oil", text: "The ingredient that is not there becomes the headline. One drop-shaped gap says it faster than a list." },
       { kind: "Poster", title: "Pepper plays royal", text: "Mari Gathiya takes its place on a chessboard, because pepper makes the strong move." },
@@ -86,6 +88,8 @@ export const brandNotes: Record<string, BrandNotes> = {
     ],
     ideasTitle: "Snack first. Then play.",
     ideas: [
+      { kind: "Pack", title: "Magic Gulak", text: "Every Indian child has shaken a clay money pot to hear what is inside. The pack borrows that curiosity." },
+      { kind: "Pack", title: "Mood Masti", text: "One big smiley, many moods and an emoji gift inside. Turn it, and the mood changes." },
       { kind: "Poster", title: "Catch the luck", text: "Lucky Draw sits inside a claw machine. Everyone knows the feeling of almost winning." },
       { kind: "Poster", title: "Dive for the treasure", text: "Jalpari becomes an underwater maze with jewels along the way, because the gift inside is jewellery." },
       { kind: "Pack", title: "Jalpari FunRolls", text: "A mermaid on hot pink, because the surprise inside is jewellery. The picture tells you before the words do." },
@@ -103,8 +107,11 @@ export const brandNotes: Record<string, BrandNotes> = {
       { name: "Guava pink", hex: "#E84B6A" },
       { name: "Tamarind brown", hex: "#A6421A" },
     ],
-    ideasTitle: "Same bottle. New weather.",
+    ideasTitle: "One thought in every bottle.",
     ideas: [
+      { kind: "Pack", title: "The face on Revolt Energy", text: "Fire and lightning form a face that stares back from the fridge. No fruit, only attitude." },
+      { kind: "Poster", title: "Low battery?", text: "The bottle stands inside a battery and fills it. Everybody with a phone understands it in a second." },
+      { kind: "Film", title: "Back to 100%", text: "Ten seconds from a blinking red battery to a full line-up on the beat." },
       { kind: "Poster", title: "Even the ocean agrees", text: "A wave curls round the bottle and keeps its distance. The drink looks like the calm centre of a storm." },
       { kind: "Poster", title: "Heat meets its match", text: "The sun sits right behind the cap like a halo. It is the hottest poster in the set, for the coldest drink." },
       { kind: "Poster", title: "Refresh the extreme", text: "Desert on one side, sea on the other. The bottle is the line where they meet." },
@@ -182,6 +189,105 @@ export const brandNotes: Record<string, BrandNotes> = {
       { kind: "Logo", title: "Chef’s hat", text: "It sits on the J and says cooking at first glance." },
       { kind: "Logo", title: "Spice spoon", text: "The bar of the T turns into a spoon with a pinch of masala, the tadka in the name." },
       { kind: "Logo", title: "Green leaves", text: "A small fresh note that balances the copper and keeps the mark light." },
+    ],
+  },
+  gulaloo: {
+    about: "A new brand for Holi colours. The brief was open: find the name, the look and the characters for a gulal that people ask for by name.",
+    character: ["Joyful", "Loud", "Friendly"],
+    colourNote: "Marigold yellow leads, pink brings the expression and a deep blue keeps the other two in place.",
+    colours: [
+      { name: "Marigold", hex: "#FECD3F" },
+      { name: "Gulal pink", hex: "#E01B6A" },
+      { name: "Festival blue", hex: "#1B3FB5" },
+      { name: "White", hex: "#FFFFFF" },
+    ],
+    ideasTitle: "What is in the name.",
+    ideas: [
+      { kind: "Name", title: "Gulal plus a laugh", text: "The product is already in the word, so nobody has to ask what it is. The “oo” turns it into a sound." },
+      { kind: "Logo", title: "Letters that bounce", text: "Thick, round and slightly out of line, like people laughing in a row." },
+      { kind: "Mascot", title: "The three friends", text: "Yellow, pink and blue, always in the middle of a dance. They carry the party onto every bag and sign." },
+      { kind: "Story", title: "Khul ke khilo", text: "Three short words that fit a wall, a pack and a T-shirt." },
+    ],
+  },
+  "jmj-logistics": {
+    about: "JMJ Logistics Services is a courier company in London: same-day delivery, pallets, man and van, and careful handling for fragile loads.",
+    character: ["Quick", "Clear", "Reliable"],
+    colourNote: "Navy for trust and a bright blue for everything you can tap.",
+    colours: [
+      { name: "Signal blue", hex: "#1554E0" },
+      { name: "Navy", hex: "#0A1633" },
+      { name: "Mist", hex: "#E9F1FD" },
+      { name: "White", hex: "#FFFFFF" },
+    ],
+    ideasTitle: "Made for people in a hurry.",
+    ideas: [
+      { kind: "Website", title: "The promise first", text: "“Same-day courier in London.” The headline is the service, so nobody has to search." },
+      { kind: "Website", title: "One button that matters", text: "The quote button is on the first screen and comes back with every service." },
+    ],
+  },
+  modtech: {
+    about: "Modtech designs and builds machines for investment casting and robotic automation for foundries.",
+    character: ["Precise", "Strong", "Modern"],
+    colourNote: "Dark green and black like a control room, with one bright green for action.",
+    colours: [
+      { name: "Signal green", hex: "#1FBF7A" },
+      { name: "Control black", hex: "#07130F" },
+      { name: "Ice", hex: "#F1FBF7" },
+    ],
+    ideasTitle: "Big machines, small words.",
+    ideas: [
+      { kind: "Website", title: "Four words, two worlds", text: "Investment casting. Robotic automation. The first screen says what Modtech does in four words." },
+      { kind: "Story", title: "The same voice on social media", text: "Posts pick up one machine or one question at a time, in the same plain words as the website." },
+    ],
+  },
+  tattvamudra: {
+    about: "Tattvamudra is a Vastu practice that advises homes, offices and factories.",
+    character: ["Calm", "Warm", "Wise"],
+    colourNote: "Ivory like paper, deep blue for the words and saffron for the moments that matter.",
+    colours: [
+      { name: "Ivory", hex: "#FBF6EC" },
+      { name: "Deep blue", hex: "#16205C" },
+      { name: "Saffron", hex: "#EE8F2B" },
+      { name: "Temple red", hex: "#A5301F" },
+    ],
+    ideasTitle: "Stillness, on purpose.",
+    ideas: [
+      { kind: "Website", title: "Where space meets stillness", text: "The headline has room around it, because the subject is room." },
+      { kind: "Website", title: "Circles like a floor plan", text: "Thin lines behind the text recall old drawings and stay almost invisible." },
+    ],
+  },
+  "la-gajjar": {
+    about: "La Gajjar, since 1935. The festive box carries its sweets to families, friends and partners at Diwali.",
+    character: ["Festive", "Generous", "Rooted"],
+    colourNote: "The colours of a Diwali evening: night purple, marigold, rani pink and the red of a new sari.",
+    colours: [
+      { name: "Night purple", hex: "#3A1266" },
+      { name: "Marigold", hex: "#F7931E" },
+      { name: "Rani pink", hex: "#E6227C" },
+      { name: "Festive red", hex: "#E8324A" },
+      { name: "Teal", hex: "#10A6A0" },
+    ],
+    ideasTitle: "Look closer at the lid.",
+    ideas: [
+      { kind: "Pack", title: "A rangoli of moments", text: "Every tile is a small picture of its own. Together they make one pattern." },
+      { kind: "Pack", title: "A message on the side", text: "“Sweeten Your Diwali” is the line you read when the boxes are stacked." },
+    ],
+  },
+  nafed: {
+    about: "Nafed is a name people across India connect with food they can rely on. This is our packaging proposal for its namkeen range.",
+    character: ["Trusted", "Simple", "Indian"],
+    colourNote: "Green and red hold the name. Every product gets one deep colour.",
+    colours: [
+      { name: "Nafed green", hex: "#0F6B34" },
+      { name: "Royal blue", hex: "#1B3E9B" },
+      { name: "Turmeric", hex: "#EFA51E" },
+      { name: "Violet", hex: "#4A1C86" },
+      { name: "Maroon", hex: "#6B1526" },
+    ],
+    ideasTitle: "Old trust, new clothes.",
+    ideas: [
+      { kind: "Pack", title: "Colour finds the taste", text: "Blue for Sing Bhujia, yellow for Sev Mumura, violet for Aloo Sev, maroon for Ratlami Sev." },
+      { kind: "Pack", title: "Two languages, one look", text: "English and Hindi stand together on the front, so more people can read the pack." },
     ],
   },
 };

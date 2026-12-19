@@ -7,12 +7,13 @@ import { PageHero } from "@/components/sections/shared/PageHero";
 import { PosterWall } from "@/components/sections/shared/PosterWall";
 import { PrShowcase } from "@/components/sections/shared/PrShowcase";
 import { ReelShowcase } from "@/components/sections/shared/ReelShowcase";
+import { WebShelf } from "@/components/sections/shared/WebShelf";
 import { WorkGrid } from "@/components/sections/shared/WorkGrid";
 import { projects } from "@/content/projects";
 import { films, logos, packs } from "@/content/showcase";
 import { pageMetadata } from "@/lib/metadata";
 
-const intro = "Packs, posters, logos, films and PR for brands people meet every day. Browse by brand, or jump to what you need.";
+const intro = "Packs, posters, logos, websites, films and PR for brands people meet every day. Browse by brand, or jump to what you need.";
 export const metadata = pageMetadata("Work", intro, "/work");
 
 const CATEGORIES = [
@@ -21,6 +22,7 @@ const CATEGORIES = [
   ["PR & marketing", "pr-marketing"],
   ["Posters", "posters"],
   ["Logo design", "logo-design"],
+  ["Websites", "websites"],
   ["Films", "films"],
   ["Reels", "reels"],
 ];
@@ -83,6 +85,11 @@ export default function WorkPage() {
         <SplitReveal as="h2" by="words" text="Marks with a reason." />
         <p className={INTRO}>A good logo can be explained in one sentence. Here is the thought behind each of these.</p>
         <LogoWall logos={logos} />
+      </section>
+      <section id="websites" className={SECTION}>
+        <SplitReveal as="h2" by="words" text="Pages that get to the point." />
+        <p className={INTRO}>A website has one job: help people find what they came for. These do it on every phone.</p>
+        <WebShelf />
       </section>
       <FilmShowcase id="films" title="Ads that move." intro="Launch films, brand films and festive greetings. Choose a brand, then tap a film to watch it with sound." groups={filmGroups} />
       <div id="reels" className="scroll-mt-20">

@@ -23,6 +23,7 @@ export const site = {
 
 export const navItems: NavItem[] = [
   { label: "Work", href: "/work" },
+  { label: "PR", href: "/pr" },
   { label: "Services", href: "/services" },
   { label: "Process", href: "/process" },
   { label: "About", href: "/about" },
@@ -38,14 +39,19 @@ export const socials: Social[] = [
 
 /** Names in the marquee under the hero. */
 export const brands: string[] = [
-  "Krinks Originals",
-  "Samrat Namkeen",
-  "Frylo",
-  "Dhaasu",
-  "Revolt",
   "Pick & Bite",
+  "Dhaasu",
+  "Krinks Originals",
+  "Gulaloo",
+  "Revolt",
   "Sky Choice International",
+  "Frylo",
+  "JMJ Logistics",
   "Jupi Food",
+  "Modtech",
+  "Tattvamudra",
+  "Samrat Namkeen",
+  "La Gajjar",
   "Jhatpat Tadka",
 ];
 

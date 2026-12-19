@@ -5,6 +5,7 @@ import { TransitionLink } from "@/components/motion/TransitionLink";
 import { BrandFlow } from "@/components/sections/shared/BrandFlow";
 import { BrandColours, BrandIdeas } from "@/components/sections/shared/BrandWorld";
 import { BrandStorySection } from "@/components/sections/shared/BrandStorySection";
+import { BrandTale } from "@/components/sections/shared/BrandTale";
 import { FilmShowcase } from "@/components/sections/shared/FilmShowcase";
 import { FinalCta } from "@/components/sections/shared/FinalCta";
 import { PageHero } from "@/components/sections/shared/PageHero";
@@ -13,6 +14,7 @@ import { brandNotes } from "@/content/brand-notes";
 import { getProject, projects } from "@/content/projects";
 import { films } from "@/content/showcase";
 import { site } from "@/content/site";
+import { websites } from "@/content/websites";
 import { pageMetadata } from "@/lib/metadata";
 
 interface CaseStudyProps {
@@ -37,6 +39,7 @@ export default async function CaseStudyPage({ params }: CaseStudyProps) {
   const project = getProject(slug);
   if (!project) notFound();
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
+  const web = websites[project.slug];
   const notes = brandNotes[project.slug];
   const projectFilms = films.filter((film) => film.project === project.slug);
 
@@ -77,12 +80,19 @@ export default async function CaseStudyPage({ params }: CaseStudyProps) {
             </div>
           ))}
         </dl>
+        {web?.url ? (
+          <a href={web.url} target="_blank" rel="noopener noreferrer" data-cursor="link" className="group mt-8 inline-block py-2 text-lg font-bold no-underline">
+            <span className="draw-underline">Visit {web.address} ↗</span>
+          </a>
+        ) : null}
       </PageHero>
       <div className="relative h-[60svh] overflow-hidden md:h-[88svh]">
         <ProjectScene project={project} priority />
       </div>
 
-      <div className="container flex flex-col gap-[clamp(48px,9vw,128px)] py-[clamp(72px,14vw,200px)]">
+      <BrandTale lines={project.tale} name={project.name} />
+
+      <div className="container flex flex-col gap-[clamp(48px,9vw,128px)] pb-[clamp(72px,14vw,200px)]">
         {chapters.map(([title, text]) => (
           <section key={title} className="grid gap-6 md:grid-cols-12">
             <SplitReveal as="h2" text={title} className="md:col-span-5" />

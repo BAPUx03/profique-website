@@ -1,206 +1,1357 @@
 {
   "cuts": {
-    "dhaasu-chilli": [664,900],
-    "dhaasu-cornpuff": [664,900],
-    "dhaasu-jalpari": [664,900],
-    "dhaasu-khichdi": [231,317],
-    "dhaasu-pasta": [351,480],
-    "dhaasu-sticks": [664,900],
-    "dhaasu-tubes": [664,900],
-    "dhaasu-zigzaag": [231,317],
-    "frylo-golmol": [394,521],
-    "frylo-tyfoonz": [317,410],
-    "golmol-ball": [261,262],
-    "jhatpat-logo": [416,395],
-    "jmj-logo": [1132,486],
-    "jupi-juppu": [346,432],
-    "jupi-logo-1": [1115,382],
-    "jupi-logo-2": [934,403],
-    "jupi-logo-3": [1373,498],
-    "krinks-farali-black": [639,900],
-    "krinks-farali-blue": [671,900],
-    "krinks-farali-red": [673,900],
-    "krinks-korean": [660,900],
-    "krinks-logo": [942,500],
-    "krinks-onion": [660,900],
-    "krinks-tomato": [660,900],
-    "pb-can-blue": [280,717],
-    "pb-can-green": [282,716],
-    "pb-can-violet": [305,740],
-    "pb-logo": [578,575],
-    "pb-logo-plum": [843,800],
-    "pb-bear-choose": [446,561],
-    "pb-bear-taste": [453,547],
-    "pb-bear-enjoy": [590,469],
-    "pb-pouch-blue": [415,655],
-    "pb-pouch-green": [414,655],
-    "pb-pouch-red": [414,672],
-    "pb-pouch-violet": [412,684],
-    "pb-ragi": [576,869],
-    "pb-tub": [720,880],
-    "revolt-guava": [450,900],
-    "revolt-lemon": [266,900],
-    "revolt-litchi": [450,900],
-    "revolt-pomegranate": [450,900],
-    "revolt-tamarind": [264,900],
-    "samrat-bikaneri": [399,671],
-    "samrat-chips": [485,762],
-    "samrat-khatta": [516,875],
-    "samrat-papdi": [388,655],
-    "samrat-ratlami": [560,896],
-    "samrat-soya": [449,703],
-    "sky-logo": [4850,809],
-    "sky-mark-fold": [341,188],
-    "sky-mark-letter": [219,194],
-    "sky-mark-s": [212,189],
-    "sky-mark-visa": [263,212],
-    "sky-mark-world": [357,195]
+    "dhaasu-chilli": [
+      664,
+      900
+    ],
+    "dhaasu-cornpuff": [
+      664,
+      900
+    ],
+    "dhaasu-jalpari": [
+      664,
+      900
+    ],
+    "dhaasu-khichdi": [
+      231,
+      317
+    ],
+    "dhaasu-pasta": [
+      351,
+      480
+    ],
+    "dhaasu-sticks": [
+      664,
+      900
+    ],
+    "dhaasu-tubes": [
+      664,
+      900
+    ],
+    "dhaasu-zigzaag": [
+      231,
+      317
+    ],
+    "frylo-golmol": [
+      394,
+      521
+    ],
+    "frylo-tyfoonz": [
+      317,
+      410
+    ],
+    "golmol-ball": [
+      261,
+      262
+    ],
+    "jhatpat-logo": [
+      416,
+      395
+    ],
+    "jmj-logo": [
+      1132,
+      486
+    ],
+    "jupi-juppu": [
+      346,
+      432
+    ],
+    "jupi-logo-1": [
+      1115,
+      382
+    ],
+    "jupi-logo-2": [
+      934,
+      403
+    ],
+    "jupi-logo-3": [
+      1373,
+      498
+    ],
+    "krinks-farali-black": [
+      639,
+      900
+    ],
+    "krinks-farali-blue": [
+      671,
+      900
+    ],
+    "krinks-farali-red": [
+      673,
+      900
+    ],
+    "krinks-korean": [
+      660,
+      900
+    ],
+    "krinks-logo": [
+      942,
+      500
+    ],
+    "krinks-onion": [
+      660,
+      900
+    ],
+    "krinks-tomato": [
+      660,
+      900
+    ],
+    "pb-can-blue": [
+      280,
+      717
+    ],
+    "pb-can-green": [
+      282,
+      716
+    ],
+    "pb-can-violet": [
+      305,
+      740
+    ],
+    "pb-logo": [
+      578,
+      575
+    ],
+    "pb-logo-plum": [
+      843,
+      800
+    ],
+    "pb-bear-choose": [
+      446,
+      561
+    ],
+    "pb-bear-taste": [
+      453,
+      547
+    ],
+    "pb-bear-enjoy": [
+      590,
+      469
+    ],
+    "pb-pouch-blue": [
+      415,
+      655
+    ],
+    "pb-pouch-green": [
+      414,
+      655
+    ],
+    "pb-pouch-red": [
+      414,
+      672
+    ],
+    "pb-pouch-violet": [
+      412,
+      684
+    ],
+    "pb-ragi": [
+      576,
+      869
+    ],
+    "pb-tub": [
+      720,
+      880
+    ],
+    "revolt-guava": [
+      450,
+      900
+    ],
+    "revolt-lemon": [
+      266,
+      900
+    ],
+    "revolt-litchi": [
+      450,
+      900
+    ],
+    "revolt-pomegranate": [
+      450,
+      900
+    ],
+    "revolt-tamarind": [
+      264,
+      900
+    ],
+    "samrat-bikaneri": [
+      399,
+      671
+    ],
+    "samrat-chips": [
+      485,
+      762
+    ],
+    "samrat-khatta": [
+      516,
+      875
+    ],
+    "samrat-papdi": [
+      388,
+      655
+    ],
+    "samrat-ratlami": [
+      560,
+      896
+    ],
+    "samrat-soya": [
+      449,
+      703
+    ],
+    "sky-logo": [
+      4850,
+      809
+    ],
+    "sky-mark-fold": [
+      341,
+      188
+    ],
+    "sky-mark-letter": [
+      219,
+      194
+    ],
+    "sky-mark-s": [
+      212,
+      189
+    ],
+    "sky-mark-visa": [
+      263,
+      212
+    ],
+    "sky-mark-world": [
+      357,
+      195
+    ],
+    "dhaasu-gulak": [
+      752,
+      1000
+    ],
+    "dhaasu-katori": [
+      752,
+      1000
+    ],
+    "dhaasu-sawari": [
+      741,
+      1000
+    ],
+    "dhaasu-wheels": [
+      753,
+      1000
+    ],
+    "dhaasu-ratlami": [
+      920,
+      1000
+    ],
+    "dhaasu-bhujia": [
+      799,
+      1000
+    ],
+    "dhaasu-aloo": [
+      920,
+      1000
+    ],
+    "dhaasu-mung": [
+      798,
+      1000
+    ],
+    "dhaasu-chana": [
+      799,
+      1000
+    ],
+    "dhaasu-shing": [
+      798,
+      1000
+    ],
+    "dhaasu-papdi": [
+      586,
+      672
+    ],
+    "dhaasu-mamra": [
+      919,
+      1000
+    ],
+    "dhaasu-bhavnagri": [
+      805,
+      1000
+    ],
+    "dhaasu-desi": [
+      808,
+      980
+    ],
+    "dhaasu-salted": [
+      896,
+      1000
+    ],
+    "dhaasu-tadka": [
+      896,
+      1000
+    ],
+    "sohar-violet": [
+      720,
+      1000
+    ],
+    "sohar-sky": [
+      545,
+      718
+    ],
+    "sohar-cream": [
+      413,
+      679
+    ],
+    "revolt-energy": [
+      379,
+      1300
+    ],
+    "revolt-red": [
+      327,
+      1053
+    ],
+    "gulaloo-word": [
+      1341,
+      467
+    ],
+    "gulaloo-boy": [
+      524,
+      437
+    ],
+    "gulaloo-group": [
+      1065,
+      776
+    ],
+    "rangooba-group": [
+      1072,
+      850
+    ],
+    "nafed-range": [
+      1209,
+      398
+    ],
+    "lagajjar-box": [
+      1166,
+      943
+    ],
+    "frylo-tyfoonz-3d": [
+      766,
+      1000
+    ],
+    "frylo-tyfoonz-classic": [
+      767,
+      1000
+    ],
+    "dhaasu-mood": [
+      739,
+      1000
+    ]
   },
   "krinks": [
-    [1000,1000,"The Crunch Daily"],
-    [1000,1000,"Missing: palm oil"],
-    [1000,1333,"Crunch takes flight"],
-    [1000,1333,"Pepper plays royal"],
-    [1000,1000,"Unlock your fasting crunch"],
-    [1000,1000,"Potato at heart"],
-    [1000,1000,"The sound of fasting just changed"],
-    [1000,1000,"In case of fasting cravings, crunch"],
-    [1000,1000,"Fits right into your fast"],
-    [1000,1333,"Turn up the tikha"],
-    [1000,1333,"Desi, down to the last crunch"],
-    [1000,1333,"Garlic with attitude"],
-    [1000,1000,"F is for fasting, F is for farali"],
-    [1000,1333,"Turn up the crunch"],
-    [1000,1333,"A crunch worthy of the court"],
-    [1000,1333,"Masala wears the crown"],
-    [1000,1333,"Born for the durbar"],
-    [1000,1333,"India, up in the world"],
-    [1000,1333,"Masala in a new orbit"],
-    [1000,1333,"Blue crosses borders"]
+    [
+      1000,
+      1000,
+      "The Crunch Daily"
+    ],
+    [
+      1000,
+      1000,
+      "Missing: palm oil"
+    ],
+    [
+      1000,
+      1333,
+      "Crunch takes flight"
+    ],
+    [
+      1000,
+      1333,
+      "Pepper plays royal"
+    ],
+    [
+      1000,
+      1000,
+      "Unlock your fasting crunch"
+    ],
+    [
+      1000,
+      1000,
+      "Potato at heart"
+    ],
+    [
+      1000,
+      1000,
+      "The sound of fasting just changed"
+    ],
+    [
+      1000,
+      1000,
+      "In case of fasting cravings, crunch"
+    ],
+    [
+      1000,
+      1000,
+      "Fits right into your fast"
+    ],
+    [
+      1000,
+      1333,
+      "Turn up the tikha"
+    ],
+    [
+      1000,
+      1333,
+      "Desi, down to the last crunch"
+    ],
+    [
+      1000,
+      1333,
+      "Garlic with attitude"
+    ],
+    [
+      1000,
+      1000,
+      "F is for fasting, F is for farali"
+    ],
+    [
+      1000,
+      1333,
+      "Turn up the crunch"
+    ],
+    [
+      1000,
+      1333,
+      "A crunch worthy of the court"
+    ],
+    [
+      1000,
+      1333,
+      "Masala wears the crown"
+    ],
+    [
+      1000,
+      1333,
+      "Born for the durbar"
+    ],
+    [
+      1000,
+      1333,
+      "India, up in the world"
+    ],
+    [
+      1000,
+      1333,
+      "Masala in a new orbit"
+    ],
+    [
+      1000,
+      1333,
+      "Blue crosses borders"
+    ]
   ],
   "samrat": [
-    [1000,1333,"The taste that feels like home"],
-    [1000,1333,"The green room"],
-    [1000,1333,"Khaike paan Banaras wala"],
-    [1000,1333,"Badtameez dil"],
-    [1000,1333,"Aankh marey"],
-    [1000,1333,"Aaj ki party meri taraf se"],
-    [1000,1333,"London thumakda"],
-    [1000,1333,"Gallan goodiyaan"],
-    [1000,1333,"What jhumka?"],
-    [1000,1333,"Kala chashma"],
-    [1000,1333,"Tauba tauba"],
-    [1000,1333,"Apna time aayega"],
-    [1000,1333,"Snack forecast"],
-    [1000,1333,"Break glass in case of boring"],
-    [1000,1333,"Mood: full power"],
-    [1000,1333,"Taste that rules"],
-    [1000,1333,"Pause the scroll"],
-    [1000,1333,"Your 4 pm plot twist"],
-    [1000,1333,"India runs on namkeen"],
-    [1000,1333,"No small talk, big flavour only"]
+    [
+      1000,
+      1333,
+      "The taste that feels like home"
+    ],
+    [
+      1000,
+      1333,
+      "The green room"
+    ],
+    [
+      1000,
+      1333,
+      "Khaike paan Banaras wala"
+    ],
+    [
+      1000,
+      1333,
+      "Badtameez dil"
+    ],
+    [
+      1000,
+      1333,
+      "Aankh marey"
+    ],
+    [
+      1000,
+      1333,
+      "Aaj ki party meri taraf se"
+    ],
+    [
+      1000,
+      1333,
+      "London thumakda"
+    ],
+    [
+      1000,
+      1333,
+      "Gallan goodiyaan"
+    ],
+    [
+      1000,
+      1333,
+      "What jhumka?"
+    ],
+    [
+      1000,
+      1333,
+      "Kala chashma"
+    ],
+    [
+      1000,
+      1333,
+      "Tauba tauba"
+    ],
+    [
+      1000,
+      1333,
+      "Apna time aayega"
+    ],
+    [
+      1000,
+      1333,
+      "Snack forecast"
+    ],
+    [
+      1000,
+      1333,
+      "Break glass in case of boring"
+    ],
+    [
+      1000,
+      1333,
+      "Mood: full power"
+    ],
+    [
+      1000,
+      1333,
+      "Taste that rules"
+    ],
+    [
+      1000,
+      1333,
+      "Pause the scroll"
+    ],
+    [
+      1000,
+      1333,
+      "Your 4 pm plot twist"
+    ],
+    [
+      1000,
+      1333,
+      "India runs on namkeen"
+    ],
+    [
+      1000,
+      1333,
+      "No small talk, big flavour only"
+    ]
   ],
   "golmol": [
-    [1000,1000,"Crunch has lift-off"],
-    [1000,1000,"Surf the crunch"],
-    [1000,1000,"Orbit of crunch"],
-    [1000,1000,"Mission: crunch"],
-    [1000,1000,"Dock into crunch"],
-    [1000,1000,"Enter the crunch zone"],
-    [1000,1000,"A new crunch discovered"],
-    [1000,1000,"Bas ek aur"],
-    [1000,1000,"The king of crunch"],
-    [1000,1000,"Chai ho, to Gol Mol ho"],
-    [1000,1000,"Every bite, mood right"],
-    [1000,1000,"Hard to stop"],
-    [1000,1000,"Round, golden, crunchy"],
-    [1000,1000,"Main character crunch"],
-    [1000,1000,"Drop the crunch"],
-    [1000,1000,"Fast lane, full crunch"],
-    [1000,1000,"Goal Mol!"],
-    [1000,1000,"Grab the crunch"]
+    [
+      1000,
+      1000,
+      "Crunch has lift-off"
+    ],
+    [
+      1000,
+      1000,
+      "Surf the crunch"
+    ],
+    [
+      1000,
+      1000,
+      "Orbit of crunch"
+    ],
+    [
+      1000,
+      1000,
+      "Mission: crunch"
+    ],
+    [
+      1000,
+      1000,
+      "Dock into crunch"
+    ],
+    [
+      1000,
+      1000,
+      "Enter the crunch zone"
+    ],
+    [
+      1000,
+      1000,
+      "A new crunch discovered"
+    ],
+    [
+      1000,
+      1000,
+      "Bas ek aur"
+    ],
+    [
+      1000,
+      1000,
+      "The king of crunch"
+    ],
+    [
+      1000,
+      1000,
+      "Chai ho, to Gol Mol ho"
+    ],
+    [
+      1000,
+      1000,
+      "Every bite, mood right"
+    ],
+    [
+      1000,
+      1000,
+      "Hard to stop"
+    ],
+    [
+      1000,
+      1000,
+      "Round, golden, crunchy"
+    ],
+    [
+      1000,
+      1000,
+      "Main character crunch"
+    ],
+    [
+      1000,
+      1000,
+      "Drop the crunch"
+    ],
+    [
+      1000,
+      1000,
+      "Fast lane, full crunch"
+    ],
+    [
+      1000,
+      1000,
+      "Goal Mol!"
+    ],
+    [
+      1000,
+      1000,
+      "Grab the crunch"
+    ]
   ],
   "dhaasu": [
-    [1000,1000,"Catch the luck"],
-    [1000,1000,"Dive for the treasure"],
-    [900,1600,"Twist foreign, crunch Dhaasu"],
-    [1000,1000,"Spin, win, crunch"],
-    [1000,1000,"Pop into fun"],
-    [1000,1000,"Find your lucky way"],
-    [900,1600,"Crunch ka volume full"],
-    [900,1600,"Face cool, bite fire"],
-    [1000,1000,"Flip, bounce, munch"],
-    [1000,1000,"City bajake, fun badhake"],
-    [1000,1000,"Crunch makes the move"],
-    [1000,1000,"Piece together the fun"],
-    [1000,1000,"Hop to the top"],
-    [1000,1000,"Splash your way to fun"],
-    [1000,1000,"Pasta maze on"],
-    [1000,1000,"Stack up the taste"],
-    [1000,1000,"Roll into the surprise"],
-    [1000,1000,"Bowl a Dhaasu strike"],
-    [900,1600,"City boring? Bajao crunch"],
-    [1000,1000,"Ready, set, float"]
+    [
+      1000,
+      1000,
+      "Catch the luck"
+    ],
+    [
+      1000,
+      1000,
+      "Dive for the treasure"
+    ],
+    [
+      900,
+      1600,
+      "Twist foreign, crunch Dhaasu"
+    ],
+    [
+      1000,
+      1000,
+      "Spin, win, crunch"
+    ],
+    [
+      1000,
+      1000,
+      "Pop into fun"
+    ],
+    [
+      1000,
+      1000,
+      "Find your lucky way"
+    ],
+    [
+      900,
+      1600,
+      "Crunch ka volume full"
+    ],
+    [
+      900,
+      1600,
+      "Face cool, bite fire"
+    ],
+    [
+      1000,
+      1000,
+      "Flip, bounce, munch"
+    ],
+    [
+      1000,
+      1000,
+      "City bajake, fun badhake"
+    ],
+    [
+      1000,
+      1000,
+      "Crunch makes the move"
+    ],
+    [
+      1000,
+      1000,
+      "Piece together the fun"
+    ],
+    [
+      1000,
+      1000,
+      "Hop to the top"
+    ],
+    [
+      1000,
+      1000,
+      "Splash your way to fun"
+    ],
+    [
+      1000,
+      1000,
+      "Pasta maze on"
+    ],
+    [
+      1000,
+      1000,
+      "Stack up the taste"
+    ],
+    [
+      1000,
+      1000,
+      "Roll into the surprise"
+    ],
+    [
+      1000,
+      1000,
+      "Bowl a Dhaasu strike"
+    ],
+    [
+      900,
+      1600,
+      "City boring? Bajao crunch"
+    ],
+    [
+      1000,
+      1000,
+      "Ready, set, float"
+    ]
   ],
   "revolt": [
-    [1000,1000,"Masala matters, even the ocean agrees"],
-    [1000,1000,"Heat meets its match"],
-    [1000,1000,"Refresh the extreme"],
-    [1000,1000,"Born to be fresh"],
-    [1000,1000,"Masala matters"],
-    [1000,1000,"Stay cool, stay ahead"],
-    [1000,1000,"Summer in control"],
-    [1000,1000,"Spark the day"],
-    [1000,1000,"Sip the summer spirit"],
-    [1000,1000,"Elevate your refreshment"],
-    [1000,1000,"Light, fresh, unstoppable"],
-    [1000,1000,"Bright days start here"],
-    [1000,1000,"Because summer deserves more than ordinary"]
+    [
+      1000,
+      1000,
+      "Masala matters, even the ocean agrees"
+    ],
+    [
+      1000,
+      1000,
+      "Heat meets its match"
+    ],
+    [
+      1000,
+      1000,
+      "Refresh the extreme"
+    ],
+    [
+      1000,
+      1000,
+      "Born to be fresh"
+    ],
+    [
+      1000,
+      1000,
+      "Masala matters"
+    ],
+    [
+      1000,
+      1000,
+      "Stay cool, stay ahead"
+    ],
+    [
+      1000,
+      1000,
+      "Summer in control"
+    ],
+    [
+      1000,
+      1000,
+      "Spark the day"
+    ],
+    [
+      1000,
+      1000,
+      "Sip the summer spirit"
+    ],
+    [
+      1000,
+      1000,
+      "Elevate your refreshment"
+    ],
+    [
+      1000,
+      1000,
+      "Light, fresh, unstoppable"
+    ],
+    [
+      1000,
+      1000,
+      "Bright days start here"
+    ],
+    [
+      1000,
+      1000,
+      "Because summer deserves more than ordinary"
+    ]
   ],
   "pickbite": [
-    [1280,854,"Early colour option for khakhra and makhana: cobalt and sunshine"],
-    [1600,1067,"Story page: the choosy bear"],
-    [1600,1067,"Story page: a shelf of favourites"],
-    [1600,1067,"Story page: the orange door opens"],
-    [1600,1067,"Mascot system: choose, taste, enjoy"],
-    [1600,1067,"Brand pattern made from the pantry shelf"],
-    [1280,854,"Early colour option for khakhra and makhana: sunflower and deep teal"],
-    [1280,854,"Early colour option for khakhra and makhana: tangerine and deep plum"],
-    [1280,854,"Early colour option for khakhra and makhana: violet and mango"],
-    [1280,854,"Early colour option for khakhra and makhana: red and black"],
-    [1600,900,"Ragi chips pack, concept one"],
-    [1600,900,"Ragi chips pack, concept two"],
-    [1600,900,"Ragi chips pack, concept three"],
-    [1600,1067,"Standee and shelf signage"]
+    [
+      1280,
+      854,
+      "Early colour option for khakhra and makhana: cobalt and sunshine"
+    ],
+    [
+      1600,
+      1067,
+      "Story page: the choosy bear"
+    ],
+    [
+      1600,
+      1067,
+      "Story page: a shelf of favourites"
+    ],
+    [
+      1600,
+      1067,
+      "Story page: the orange door opens"
+    ],
+    [
+      1600,
+      1067,
+      "Mascot system: choose, taste, enjoy"
+    ],
+    [
+      1600,
+      1067,
+      "Brand pattern made from the pantry shelf"
+    ],
+    [
+      1280,
+      854,
+      "Early colour option for khakhra and makhana: sunflower and deep teal"
+    ],
+    [
+      1280,
+      854,
+      "Early colour option for khakhra and makhana: tangerine and deep plum"
+    ],
+    [
+      1280,
+      854,
+      "Early colour option for khakhra and makhana: violet and mango"
+    ],
+    [
+      1280,
+      854,
+      "Early colour option for khakhra and makhana: red and black"
+    ],
+    [
+      1600,
+      900,
+      "Ragi chips pack, concept one"
+    ],
+    [
+      1600,
+      900,
+      "Ragi chips pack, concept two"
+    ],
+    [
+      1600,
+      900,
+      "Ragi chips pack, concept three"
+    ],
+    [
+      1600,
+      1067,
+      "Standee and shelf signage"
+    ]
   ],
   "skychoice": [
-    [1600,942,"Three concepts: choice junction, window seat and offer letter"],
-    [1600,731,"Three directions: SC World, Atlas Fold and Open Visa"],
-    [1600,723,"Three directions: Departure Y, Visa Stamp and PassportTalk"],
-    [1600,897,"Three concepts built on luggage, a map and a service bell"]
+    [
+      1600,
+      942,
+      "Three concepts: choice junction, window seat and offer letter"
+    ],
+    [
+      1600,
+      731,
+      "Three directions: SC World, Atlas Fold and Open Visa"
+    ],
+    [
+      1600,
+      723,
+      "Three directions: Departure Y, Visa Stamp and PassportTalk"
+    ],
+    [
+      1600,
+      897,
+      "Three concepts built on luggage, a map and a service bell"
+    ]
   ],
   "jupi": [
-    [1600,900,"Concept one: Together Smile"],
-    [1600,900,"How the mark is built: two founders and a shared smile"],
-    [1600,900,"Concept one brand pattern"],
-    [1600,900,"Concept one on outdoor campaign panels"],
-    [1600,900,"Concept two: Classic Wordmark"],
-    [1600,900,"Concept two shop signage"],
-    [1600,900,"Concept three: Jupi and Juppu, with mascot"],
-    [1600,900,"Concept three website and phone"]
+    [
+      1600,
+      900,
+      "Concept one: Together Smile"
+    ],
+    [
+      1600,
+      900,
+      "How the mark is built: two founders and a shared smile"
+    ],
+    [
+      1600,
+      900,
+      "Concept one brand pattern"
+    ],
+    [
+      1600,
+      900,
+      "Concept one on outdoor campaign panels"
+    ],
+    [
+      1600,
+      900,
+      "Concept two: Classic Wordmark"
+    ],
+    [
+      1600,
+      900,
+      "Concept two shop signage"
+    ],
+    [
+      1600,
+      900,
+      "Concept three: Jupi and Juppu, with mascot"
+    ],
+    [
+      1600,
+      900,
+      "Concept three website and phone"
+    ]
   ],
   "jhatpat": [
-    [1600,1000,"Brand guidelines cover"],
-    [1600,1000,"The primary logo and what each part means"],
-    [1600,1000,"Colour palette from the Indian kitchen"],
-    [1600,1000,"Channel banner and Instagram card"]
+    [
+      1600,
+      1000,
+      "Brand guidelines cover"
+    ],
+    [
+      1600,
+      1000,
+      "The primary logo and what each part means"
+    ],
+    [
+      1600,
+      1000,
+      "Colour palette from the Indian kitchen"
+    ],
+    [
+      1600,
+      1000,
+      "Channel banner and Instagram card"
+    ]
   ],
   "dhaasupacks": [
-    [900,1200,"Cornpuff pack front"],
-    [900,1200,"Jalpari FunRolls pack front"],
-    [900,1200,"Snack Sticks pack front"],
-    [900,1200,"First Class Tubes pack front"],
-    [900,1200,"Chilli Biscuit pack front"],
-    [900,1200,"Pasta Ka Time pack front"]
+    [
+      900,
+      1200,
+      "Cornpuff pack front"
+    ],
+    [
+      900,
+      1200,
+      "Jalpari FunRolls pack front"
+    ],
+    [
+      900,
+      1200,
+      "Snack Sticks pack front"
+    ],
+    [
+      900,
+      1200,
+      "First Class Tubes pack front"
+    ],
+    [
+      900,
+      1200,
+      "Chilli Biscuit pack front"
+    ],
+    [
+      900,
+      1200,
+      "Pasta Ka Time pack front"
+    ]
+  ],
+  "dhaasunew": [
+    [
+      1000,
+      1200,
+      "Magic Gulak pack front"
+    ],
+    [
+      1000,
+      1200,
+      "Ketchup Katori pack front"
+    ],
+    [
+      1000,
+      1200,
+      "Sawari pack front"
+    ],
+    [
+      1000,
+      1200,
+      "Wheels pack front"
+    ],
+    [
+      1000,
+      1200,
+      "Mood Masti pack front, the smiley pack"
+    ]
+  ],
+  "dhaasunamkeen": [
+    [
+      1000,
+      1200,
+      "Ratlami Sev pack front"
+    ],
+    [
+      1000,
+      1200,
+      "Bhujia Sev pack front"
+    ],
+    [
+      1000,
+      1200,
+      "Aloo Bhujia pack front"
+    ],
+    [
+      1000,
+      1200,
+      "Mung Dal pack front"
+    ],
+    [
+      1000,
+      1200,
+      "Chana Dal pack front"
+    ],
+    [
+      1000,
+      1200,
+      "Shing Bhujia pack front"
+    ],
+    [
+      1000,
+      1200,
+      "Papdi Gathiya pack front"
+    ],
+    [
+      1000,
+      1200,
+      "Masala Sev Murmura pack front"
+    ],
+    [
+      1000,
+      1200,
+      "Bhavnagri Gathiya pack front"
+    ],
+    [
+      1000,
+      1200,
+      "Desi Papdi Gathiya pack front"
+    ],
+    [
+      1000,
+      1200,
+      "Simply Salted chips pack front"
+    ],
+    [
+      1000,
+      1200,
+      "Tadka Masala chips pack front"
+    ]
+  ],
+  "dhaasuvan": [
+    [
+      1280,
+      767,
+      "Delivery van, the fryums side"
+    ],
+    [
+      1280,
+      767,
+      "Delivery van, the namkeen side"
+    ],
+    [
+      1280,
+      853,
+      "Delivery van, back doors"
+    ]
+  ],
+  "krinkspacks": [
+    [
+      1000,
+      1200,
+      "Crix Wrix Tangy Tomato pack front"
+    ],
+    [
+      1000,
+      1200,
+      "Crix Wrix Korean Chilli pack front"
+    ],
+    [
+      1000,
+      1200,
+      "Crix Wrix Cream & Onion pack front"
+    ],
+    [
+      1000,
+      1200,
+      "Farali Crunch Rock Salt & Pepper pack front"
+    ],
+    [
+      1000,
+      1200,
+      "Farali Crunch Himalayan Rock Salt pack front"
+    ],
+    [
+      1000,
+      1200,
+      "Farali Crunch Rock Salt & Chilly pack front"
+    ],
+    [
+      1000,
+      1200,
+      "Sohar Chips Korean Chilli, route one pack front"
+    ],
+    [
+      1000,
+      1200,
+      "Sohar Chips Salted pack front"
+    ],
+    [
+      1000,
+      1200,
+      "Sohar Chips Korean Chilli, route two pack front"
+    ]
+  ],
+  "revoltenergy": [
+    [
+      1000,
+      1250,
+      "Energy drink bottle with the flame label"
+    ],
+    [
+      781,
+      804,
+      "Energy drink label artwork"
+    ],
+    [
+      1600,
+      1194,
+      "Van branding for Revolt Energy"
+    ],
+    [
+      1600,
+      2400,
+      "Van side panel for Revolt Energy"
+    ],
+    [
+      568,
+      574,
+      "Attitude label artwork for the Gulf"
+    ],
+    [
+      1000,
+      1250,
+      "Red drink bottle with the rhino label"
+    ]
+  ],
+  "gulaloo": [
+    [
+      1304,
+      978,
+      "Gulaloo drawing study"
+    ],
+    [
+      1600,
+      900,
+      "Gulaloo name and character"
+    ],
+    [
+      1600,
+      900,
+      "Gulaloo characters"
+    ],
+    [
+      1600,
+      900,
+      "Gulaloo on signs, clothing and phone"
+    ],
+    [
+      1304,
+      978,
+      "Rangooba drawing study"
+    ],
+    [
+      1600,
+      900,
+      "Rangooba name and characters"
+    ],
+    [
+      1600,
+      900,
+      "Rangooba on posters, bags and clothing"
+    ],
+    [
+      1304,
+      978,
+      "Hueloka drawing study"
+    ],
+    [
+      1600,
+      900,
+      "Hueloka name and characters"
+    ],
+    [
+      1600,
+      900,
+      "Hueloka on posters, bags and clothing"
+    ]
+  ],
+  "nafed": [
+    [
+      1280,
+      598,
+      "Namkeen range, four pack fronts"
+    ]
+  ],
+  "lagajjar": [
+    [
+      1254,
+      1254,
+      "Diwali sweet box"
+    ]
+  ],
+  "tyfoonz": [
+    [
+      1000,
+      1200,
+      "Tyfoonz 3D pack front"
+    ],
+    [
+      1000,
+      1200,
+      "Tyfoonz pack front"
+    ]
+  ],
+  "web-jmj": [
+    [
+      1440,
+      900,
+      "Home page"
+    ],
+    [
+      1440,
+      900,
+      "Home page, second screen"
+    ],
+    [
+      1440,
+      900,
+      "Home page, third screen"
+    ]
+  ],
+  "web-modtech": [
+    [
+      1440,
+      900,
+      "Home page"
+    ],
+    [
+      1440,
+      900,
+      "Home page, second screen"
+    ],
+    [
+      1440,
+      900,
+      "Home page, third screen"
+    ]
+  ],
+  "web-tattva": [
+    [
+      1440,
+      900,
+      "Home page"
+    ],
+    [
+      1440,
+      900,
+      "Home page, second screen"
+    ],
+    [
+      1440,
+      900,
+      "Home page, third screen"
+    ]
+  ],
+  "web-dhaasu": [
+    [
+      1440,
+      900,
+      "Home page"
+    ],
+    [
+      1440,
+      900,
+      "Home page, second screen"
+    ],
+    [
+      1440,
+      900,
+      "Home page, third screen"
+    ]
+  ],
+  "revoltnew": [
+    [
+      1080,
+      1350,
+      "Low battery, back to 100 percent"
+    ],
+    [
+      1080,
+      1350,
+      "The city sleeps, you don’t"
+    ],
+    [
+      1080,
+      1350,
+      "Red, set, go"
+    ],
+    [
+      1080,
+      1350,
+      "The sun has met its match"
+    ],
+    [
+      1080,
+      1350,
+      "Turn it up, five fruit drinks"
+    ]
   ]
 }

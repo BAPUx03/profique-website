@@ -1,21 +1,19 @@
+import { SplitReveal } from "@/components/motion/SplitReveal";
 import { Capabilities } from "@/components/sections/home/Capabilities";
 import { Hero } from "@/components/sections/home/Hero";
 import { JournalPreview } from "@/components/sections/home/JournalPreview";
 import { Manifesto } from "@/components/sections/home/Manifesto";
 import { Recognition } from "@/components/sections/home/Recognition";
 import { SelectedWork } from "@/components/sections/home/SelectedWork";
+import { WorkReel } from "@/components/sections/home/WorkReel";
 import { PosterMarquee } from "@/components/sections/shared/PosterMarquee";
-import { FilmShowcase } from "@/components/sections/shared/FilmShowcase";
-import { ReelShowcase } from "@/components/sections/shared/ReelShowcase";
+import { PrStage } from "@/components/sections/shared/PrStage";
+import { WebShelf } from "@/components/sections/shared/WebShelf";
 import { FinalCta } from "@/components/sections/shared/FinalCta";
 import { ProcessTrack } from "@/components/sections/shared/ProcessTrack";
-import { films } from "@/content/showcase";
 import { site } from "@/content/site";
 
 export const metadata = { alternates: { canonical: "/" } };
-
-/** Films on the home page. All of them are on /work. */
-const HOME_FILMS = ["revolt-ad", "dhaasu-ad"];
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -38,9 +36,14 @@ export default function HomePage() {
       <Recognition />
       <Manifesto />
       <SelectedWork />
-      <FilmShowcase title="Ads that move." intro="Tap any film to watch it with sound." groups={[{ name: "All", films: films.filter((film) => HOME_FILMS.includes(film.id)) }]} />
+      <WorkReel />
+      <PrStage />
       <PosterMarquee />
-      <ReelShowcase />
+      <section className="container py-[clamp(72px,14vw,200px)]">
+        <SplitReveal as="h2" by="words" text="Websites people enjoy using." />
+        <p className="mt-4 max-w-[52ch] text-lg text-brand-white/80">From a courier in London to a foundry full of robots. Every page gets to the point.</p>
+        <WebShelf />
+      </section>
       <Capabilities />
       <ProcessTrack />
       <JournalPreview />

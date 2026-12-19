@@ -54,7 +54,8 @@ export function BrandGallery({ project, onClose }: { project: Project; onClose: 
           <p className="max-w-[22ch] font-heading text-[clamp(30px,4.4vw,68px)] font-bold leading-[1.06] tracking-[-0.035em]">{project.summary}</p>
           <div className="mt-8 grid gap-8 md:mt-12 md:grid-cols-12 md:gap-12">
             <div className="md:col-span-7">
-              <p className="max-w-[60ch] text-lg leading-[1.6] text-brand-white/80">{notes.about}</p>
+              <p className="max-w-[34ch] font-heading text-[clamp(21px,2vw,30px)] font-semibold leading-[1.35] tracking-[-0.02em]">{project.tale.join(" ")}</p>
+              <p className="mt-6 max-w-[60ch] text-lg leading-[1.6] text-brand-white/80">{notes.about}</p>
               {fullStory}
             </div>
             <dl className="grid content-start gap-4 md:col-span-5">

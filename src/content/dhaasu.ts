@@ -5,11 +5,12 @@ import type { BrandStory, SizedImage } from "./types";
 
 const art = (name: string, width: number, height: number, alt: string): SizedImage => ({ src: `/work/dhaasu-story/${name}.webp`, alt, width, height });
 
-export const dhaasuLogo = art("logo", 1200, 665, "Dhaasu logo with the line A Delicious Treat");
+export const dhaasuLogo = art("logo-red", 1400, 561, "Dhaasu logo: white letters on a red oval");
 export const skater = art("skate", 859, 933, "The Dhaasu mascot, a squirrel in a red cap, jumping on a skateboard");
 
 const posters = folder("dhaasu", "Dhaasu poster");
-const packs = folder("dhaasupacks", "Dhaasu packaging");
+const packs = folder("dhaasunew", "Dhaasu packaging");
+const namkeen = folder("dhaasunamkeen", "Dhaasu packaging");
 
 export const dhaasuStory: BrandStory = {
   theme: { main: "#ffd400", ink: "#1d2f66", paper: "#fff6d6", frame: "card" },
@@ -19,9 +20,9 @@ export const dhaasuStory: BrandStory = {
   logo: dhaasuLogo,
   chapters: [
     {
-      title: "Every flavour has a colour.",
-      text: "In a small shop the packs hang side by side, so each one needs its own place. Black and red for chilli, hot pink for Jalpari, bright blue for Snack Sticks. You can ask for a pack by its colour.",
-      line: "One look and you know your pack.",
+      title: "Every pack is a small world.",
+      text: "A gulak full of coins, a road for fast cars, a smiley in many moods. Each pack in the fryums range starts with something children already love, and gives it one strong colour.",
+      line: "You can ask for it without knowing the name.",
       image: packs[0],
     },
     {
@@ -29,6 +30,12 @@ export const dhaasuStory: BrandStory = {
       text: "Many packs hide a small free gift. We brought it to the front of the design and the posters. Lucky Draw became a claw machine, because everyone knows the feeling of almost winning.",
       line: "Open it for the snack. Remember it for the surprise.",
       image: posters[0],
+    },
+    {
+      title: "The classics get a label too.",
+      text: "Ratlami Sev, Bhujia, Mung Dal and nine more. The namkeen side speaks to the whole family, so it is calmer: a full bowl, a clear name and a strong colour for every taste.",
+      line: "Same brand, grown-up manners.",
+      image: namkeen[0],
     },
     {
       title: "Every poster is a game.",

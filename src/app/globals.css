@@ -472,13 +472,134 @@ a {
   }
 }
 
-/* The early ideas: two by two when narrow, one row when wide. */
-.pf-sky-ideas {
-  display: grid;
-  grid-template-columns: repeat(2, min(26cqw, 24cqh));
-  grid-auto-rows: min(22cqw, 20cqh);
-  place-content: center;
-  gap: 5cqh 10cqw;
+
+/* Gulaloo. Narrow: name on top, friends below. Wide: name on the left, friends on the right. */
+.pf-gu-line {
+  stroke-opacity: 0;
+}
+
+.pf-gu-name {
+  top: 9cqh;
+  left: 50%;
+  width: min(86cqw, 100cqh);
+  translate: -50% 0;
+}
+
+.pf-gu-say {
+  top: calc(9cqh + min(86cqw, 100cqh) * 0.36);
+  right: 0;
+  left: 0;
+  text-align: center;
+}
+
+.pf-gu-friends {
+  bottom: 3cqh;
+  left: 50%;
+  width: min(78cqw, 58cqh);
+  translate: -50% 0;
+}
+
+.pf-gu-friends-up {
+  bottom: 12cqh;
+  width: min(66cqw, 50cqh);
+}
+
+@container (min-aspect-ratio: 8/5) {
+  .pf-gu-name {
+    top: 50%;
+    left: 5cqw;
+    width: min(50cqw, 150cqh);
+    translate: 0 -62%;
+  }
+
+  .pf-gu-say {
+    top: calc(50% + min(50cqw, 150cqh) * 0.17);
+    right: auto;
+    left: calc(5cqw + min(50cqw, 150cqh) * 0.3);
+    text-align: left;
+  }
+
+  .pf-gu-friends,
+  .pf-gu-friends-up {
+    right: 4cqw;
+    bottom: 7cqh;
+    left: auto;
+    width: min(38cqw, 112cqh);
+    translate: none;
+  }
+}
+
+/* A website in a browser with a phone in front. */
+.pf-web-browser {
+  top: 50%;
+  left: 5cqw;
+  width: min(84cqw, 108cqh);
+  translate: 0 -54%;
+}
+
+.pf-web-phone {
+  right: 5cqw;
+  bottom: 6cqh;
+  width: min(25cqw, 27cqh);
+}
+
+.pf-web-up {
+  translate: 0 -62%;
+}
+
+.pf-web-phone-up {
+  bottom: 14cqh;
+}
+
+@container (min-aspect-ratio: 8/5) {
+  .pf-web-browser {
+    left: 50%;
+    width: min(66cqw, 124cqh);
+    translate: -58% -50%;
+  }
+
+  .pf-web-up {
+    translate: -58% -55%;
+  }
+
+  .pf-web-phone {
+    right: calc(50cqw - min(66cqw, 124cqh) * 0.6);
+    width: min(14cqw, 31cqh);
+  }
+}
+
+/* The moving summary on the home page. --size is the width of a square piece in vw, taller pieces get narrower. */
+.pf-reel-place {
+  top: var(--my);
+  left: var(--mx);
+  rotate: var(--mturn);
+  translate: -50% -50%;
+}
+
+.pf-reel-piece {
+  width: calc(var(--size) * 1.62vw * pow(min(var(--ratio), 2), 0.6));
+  max-width: none;
+}
+
+@media (min-width: 768px) {
+  .pf-reel-place {
+    top: var(--y);
+    left: var(--x);
+    rotate: var(--turn);
+  }
+
+  .pf-reel-piece {
+    width: min(calc(var(--size) * 0.94vw * pow(min(var(--ratio), 2), 0.6)), calc(var(--size) * 1.72svh * pow(min(var(--ratio), 2), 0.6)));
+  }
+}
+
+/* The second line-up of packs waits out of sight until the scene plays. */
+.pf-dh-second {
+  visibility: hidden;
+}
+
+.pf-scene-on .pf-dh-second {
+  visibility: visible;
 }
 
 /* Dhaasu banner. Narrow: logo, skater and a pack on each side. Wide: skater on the left, logo above three packs. */
@@ -507,11 +628,6 @@ a {
 }
 
 @container (min-aspect-ratio: 8/5) {
-  .pf-sky-ideas {
-    grid-template-columns: repeat(4, 13cqw);
-    grid-auto-rows: min(13cqw, 30cqh);
-    gap: 6cqw;
-  }
 
   .pf-dh-logo {
     top: 6cqh;
