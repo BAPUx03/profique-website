@@ -1,3 +1,4 @@
+import { SplitReveal } from "@/components/motion/SplitReveal";
 import { FilmShowcase } from "@/components/sections/shared/FilmShowcase";
 import { FinalCta } from "@/components/sections/shared/FinalCta";
 import { LogoWall } from "@/components/sections/shared/LogoWall";
@@ -27,7 +28,7 @@ const posterGroups = projects
   .filter((project) => project.services.includes("Posters"))
   .map((project) => ({ name: project.name, note: project.summary, images: project.gallery.filter((image) => image.alt.includes("poster")) }));
 
-const SECTION = "container scroll-mt-20 py-[clamp(80px,11vw,160px)]";
+const SECTION = "container scroll-mt-20 py-[clamp(64px,11vw,160px)]";
 
 const INTRO = "mt-4 max-w-[56ch] text-lg text-brand-white/80";
 
@@ -36,13 +37,13 @@ export default function WorkPage() {
     <main>
       <PageHero title="Work" intro={intro}>
         <nav aria-label="Work categories" className="mt-10">
-          <ul className="flex flex-wrap gap-2">
+          <ul className="pf-rail md:flex md:flex-wrap md:gap-2">
             {CATEGORIES.map(([label, id]) => (
               <li key={id}>
                 <a
                   href={`#${id}`}
                   data-cursor="link"
-                  className="inline-flex min-h-11 items-center rounded-pill border border-border px-5 font-semibold no-underline transition-colors duration-normal hover:border-brand-white"
+                  className="inline-flex min-h-11 items-center whitespace-nowrap rounded-pill border border-border px-5 font-semibold no-underline transition-colors duration-normal hover:border-brand-white"
                 >
                   {label}
                 </a>
@@ -56,7 +57,7 @@ export default function WorkPage() {
       </div>
       <section id="packaging" className={SECTION}>
         <SectionLabel index="01">Packaging</SectionLabel>
-        <h2 className="mt-6">Made to be picked up.</h2>
+        <SplitReveal as="h2" by="words" text="Made to be picked up." className="mt-6" />
         <p className={INTRO}>
           A pack has a few seconds on the shelf. We make the product clear, the flavour easy to find and the whole range feel like one family.
         </p>
@@ -64,7 +65,7 @@ export default function WorkPage() {
       </section>
       <section id="posters" className={SECTION}>
         <SectionLabel index="02">Posters</SectionLabel>
-        <h2 className="mt-6">One idea at a time.</h2>
+        <SplitReveal as="h2" by="words" text="One idea at a time." className="mt-6" />
         <p className={`${INTRO} mb-10`}>
           Every poster starts with a single thought and one clear picture. Choose a brand to see how its campaign works as a set.
         </p>
@@ -72,7 +73,7 @@ export default function WorkPage() {
       </section>
       <section id="logo-design" className={SECTION}>
         <SectionLabel index="03">Logo design</SectionLabel>
-        <h2 className="mt-6">Marks with a reason.</h2>
+        <SplitReveal as="h2" by="words" text="Marks with a reason." className="mt-6" />
         <p className={INTRO}>A good logo can be explained in one sentence. Here is the thought behind each of these.</p>
         <LogoWall logos={logos} />
       </section>

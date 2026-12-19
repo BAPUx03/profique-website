@@ -28,6 +28,17 @@ export function HorizontalPin({ children, label, header }: HorizontalPinProps) {
       const track = trackRef.current;
       if (!root || !viewport || !track) return;
       const mm = gsap.matchMedia();
+      mm.add("(max-width: 767px), (prefers-reduced-motion: reduce)", () => {
+        // Swiped by hand: the line follows the carousel and starts at the share of the first card.
+        const follow = () => {
+          const first = viewport.clientWidth / viewport.scrollWidth;
+          const share = viewport.scrollLeft / Math.max(1, viewport.scrollWidth - viewport.clientWidth);
+          gsap.set("[data-pin-progress]", { scaleX: first + (1 - first) * share });
+        };
+        follow();
+        viewport.addEventListener("scroll", follow, { passive: true });
+        return () => viewport.removeEventListener("scroll", follow);
+      });
       mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
         viewport.scrollLeft = 0;
         const distance = () => Math.max(0, track.offsetWidth - viewport.clientWidth);
@@ -83,7 +94,7 @@ export function HorizontalPin({ children, label, header }: HorizontalPinProps) {
       >
         <div className="container w-full">
           {header}
-          <div aria-hidden="true" className="mt-6 hidden h-0.5 bg-border md:motion-safe:block">
+          <div aria-hidden="true" className="mt-6 h-0.5 bg-border">
             <div data-pin-progress className="h-full origin-left scale-x-0 bg-brand-lime" />
           </div>
         </div>

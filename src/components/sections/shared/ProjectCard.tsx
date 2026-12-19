@@ -1,17 +1,17 @@
 import { ClipReveal } from "@/components/motion/ClipReveal";
 import { BrandLink } from "@/components/sections/shared/BrandLink";
-import { BrandScene } from "@/components/sections/shared/BrandScene";
+import { ProjectScene } from "@/components/sections/shared/ProjectScene";
 import { Tag } from "@/components/ui/Tag";
 import type { Project } from "@/content/types";
 
 /** Large homepage card: full-width animated scene with an info row underneath. */
 export function ProjectCard({ project, index }: { project: Project; index: number }) {
   return (
-    <BrandLink project={project}>
-      <ClipReveal className="aspect-[4/5] md:aspect-[2/1]">
-        <BrandScene scene={project.scene} label={`${project.name} packs`} />
+    <BrandLink project={project} className="max-md:bg-surface max-md:p-3 max-md:pb-6">
+      <ClipReveal className="h-[min(50svh,118vw)] md:aspect-[2/1] md:h-auto">
+        <ProjectScene project={project} />
       </ClipReveal>
-      <div className="mt-6 grid gap-4 md:grid-cols-12 md:gap-0 md:divide-x md:divide-border">
+      <div className="mt-5 grid gap-3 max-md:px-3 md:mt-6 md:grid-cols-12 md:gap-0 md:divide-x md:divide-border">
         <span className="font-semibold tabular-nums text-brand-lime md:col-span-1">
           {String(index + 1).padStart(2, "0")}
         </span>

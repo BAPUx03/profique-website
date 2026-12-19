@@ -2,7 +2,7 @@
 
 import { useRef, useState } from "react";
 import { BrandLink } from "@/components/sections/shared/BrandLink";
-import { BrandScene } from "@/components/sections/shared/BrandScene";
+import { ProjectScene } from "@/components/sections/shared/ProjectScene";
 import { FilterBar } from "@/components/ui/FilterBar";
 import type { Project, WorkCategory } from "@/content/types";
 import { Flip, gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
@@ -48,14 +48,14 @@ export function WorkGrid({ projects }: { projects: Project[] }) {
       <p role="status" className="sr-only">
         {count} {count === 1 ? "project" : "projects"} shown
       </p>
-      <ul ref={gridRef} className="relative mt-12 grid items-start gap-x-6 gap-y-14 md:grid-cols-2">
+      <ul ref={gridRef} className="relative mt-8 grid items-start gap-x-6 gap-y-10 md:mt-12 md:gap-y-14 md:grid-cols-2">
         {projects.map((project, index) => (
           <li key={project.slug} data-flip-id={project.slug} className={isShown(project) ? "" : "hidden"}>
             <BrandLink project={project}>
               <div
-                className="relative aspect-[4/3] overflow-hidden rounded-[24px]"
+                className="relative aspect-square md:aspect-[4/3] overflow-hidden rounded-[24px]"
               >
-                <BrandScene scene={project.scene} label={`${project.name} packs`} priority={index === 0} />
+                <ProjectScene project={project} priority={index === 0} />
               </div>
               <div className="mt-5 flex items-baseline justify-between gap-4">
                 <h2 className="text-[clamp(24px,2.4vw,36px)]">
@@ -63,7 +63,7 @@ export function WorkGrid({ projects }: { projects: Project[] }) {
                 </h2>
                 <span className="tabular-nums text-muted">{project.year}</span>
               </div>
-              <p className="mt-1 text-muted">{project.services.join(", ")}</p>
+              <p className="mt-1 text-muted">{[project.services.join(", "), `${project.gallery.length} designs`].join(" · ")}</p>
             </BrandLink>
           </li>
         ))}

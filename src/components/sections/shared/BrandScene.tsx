@@ -21,7 +21,6 @@ export function BrandScene({ scene, label, priority = false }: { scene: Scene; l
 
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         const whilePassing = () => ({ trigger: root, start: "top bottom", end: "bottom top", scrub: true });
-        if (scene.word) gsap.fromTo("[data-scene-word]", { xPercent: 5 }, { xPercent: -5, ease: "none", scrollTrigger: whilePassing() });
         gsap.utils.toArray<HTMLElement>("[data-scene-depth]").forEach((layer) => {
           const travel = Number(layer.dataset.sceneDepth) * 8;
           gsap.fromTo(layer, { yPercent: travel }, { yPercent: -travel, ease: "none", scrollTrigger: whilePassing() });
@@ -69,18 +68,7 @@ export function BrandScene({ scene, label, priority = false }: { scene: Scene; l
         aria-hidden="true"
         className={`absolute left-1/2 top-1/2 -ml-[75cqmax] -mt-[75cqmax] size-[150cqmax] rounded-full opacity-[0.12] ${scene.pattern === "rays" ? "pf-rays" : "pf-rings"}`}
       />
-      {scene.word ? (
-      <div data-scene-word className="absolute inset-0 grid place-items-center">
-        <span
-          aria-hidden="true"
-          className="whitespace-nowrap font-heading font-bold leading-none tracking-[-0.05em]"
-          style={{ fontSize: `${Math.min(30, 150 / scene.word.length)}cqw` }}
-        >
-          {scene.word}
-        </span>
-      </div>
-      ) : null}
-      {scene.items.map((item, index) => (
+      {scene.items?.map((item, index) => (
         <div
           key={`${item.src}-${index}`}
           className={`absolute bottom-[var(--bottom)] h-[calc(var(--size)*0.72)] -translate-x-1/2 md:left-[var(--x)] md:h-[var(--size)] ${

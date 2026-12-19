@@ -78,7 +78,7 @@ export default async function ArticlePage({ params }: ArticleProps) {
           ))}
         </div>
       </article>
-      <section className="container pb-[clamp(96px,14vw,200px)]">
+      <section className="container pb-[clamp(72px,14vw,200px)]">
         <h2 className="mb-10">More notes.</h2>
         <JournalList posts={more} />
       </section>

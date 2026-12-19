@@ -30,6 +30,11 @@ export function FilterBar({ label, options, value, onChange }: FilterBarProps) {
       };
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       place(reduceMotion ? 0 : 0.5);
+      const bar = rootRef.current;
+      const active = bar?.querySelector<HTMLElement>("[aria-pressed='true']");
+      if (bar && active && bar.scrollWidth > bar.clientWidth) {
+        bar.scrollTo({ left: active.offsetLeft - (bar.clientWidth - active.offsetWidth) / 2, behavior: reduceMotion ? "auto" : "smooth" });
+      }
       const observer = new ResizeObserver(() => place(0));
       if (rootRef.current) observer.observe(rootRef.current);
       return () => observer.disconnect();
@@ -38,7 +43,7 @@ export function FilterBar({ label, options, value, onChange }: FilterBarProps) {
   );
 
   return (
-    <div ref={rootRef} role="group" aria-label={label} className="relative flex flex-wrap gap-x-8 gap-y-2">
+    <div ref={rootRef} role="group" aria-label={label} className="pf-rail relative md:flex md:flex-wrap md:gap-x-8 md:gap-y-2">
       {options.map((option) => (
         <button
           key={option}
@@ -46,7 +51,7 @@ export function FilterBar({ label, options, value, onChange }: FilterBarProps) {
           aria-pressed={option === value}
           onClick={() => onChange(option)}
           data-cursor="link"
-          className={`min-h-11 cursor-pointer py-2 font-semibold transition-colors duration-normal hover:text-brand-white ${
+          className={`min-h-11 cursor-pointer whitespace-nowrap py-2 max-md:mr-2 font-semibold transition-colors duration-normal hover:text-brand-white ${
             option === value ? "text-brand-white" : "text-muted"
           }`}
         >

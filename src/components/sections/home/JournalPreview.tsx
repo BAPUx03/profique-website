@@ -5,7 +5,7 @@ import { journal } from "@/content/journal";
 
 export function JournalPreview() {
   return (
-    <section className="container py-[clamp(96px,14vw,200px)]">
+    <section className="container py-[clamp(72px,14vw,200px)]">
       <SectionLabel index="07">Journal</SectionLabel>
       <div className="mb-12 mt-6 flex flex-wrap items-end justify-between gap-6">
         <h2>Notes from the studio.</h2>

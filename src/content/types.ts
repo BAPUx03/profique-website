@@ -34,12 +34,11 @@ export interface SceneItem extends SizedImage {
 /** A wide animated picture built from the client's own packs and marks. */
 export interface Scene {
   background: string;
-  /** Colour of the pattern and the big word behind the packs. */
+  /** Colour of the pattern. */
   ink: string;
-  /** Leave it out when the packs would cover most of it. */
-  word?: string;
   pattern: "rays" | "rings";
-  items: SceneItem[];
+  /** Cut-out packs and marks. Poster campaigns show their posters instead. */
+  items?: SceneItem[];
 }
 
 export interface Film {
@@ -63,6 +62,8 @@ export interface Project {
   /** What was made. Add results here only when the client has confirmed them. */
   made: string;
   scene: Scene;
+  /** Set when the studio made posters or films but not the pack or logo. The posters then lead the page, and brand colours are left out. */
+  posters?: SizedImage[];
   /** "portrait" flows posters in columns, "wide" stacks landscape pages two by two. */
   galleryLayout: "portrait" | "wide";
   gallery: SizedImage[];

@@ -1,5 +1,5 @@
 import { cut, folder, type CutName } from "./art";
-import type { Project, SceneItem } from "./types";
+import type { Project, SceneItem, SizedImage } from "./types";
 
 /*
  * Stories come from the studio's own portfolio, brand story and guideline PDFs.
@@ -12,6 +12,11 @@ type Placement = [CutName, number, number, number, number, number, number?];
 const place = (items: Placement[]): SceneItem[] =>
   items.map(([name, x, bottom, size, rotate, depth, mobileX]) => ({ ...cut(name), x, bottom, size, rotate, depth, mobileX }));
 
+const pick = (name: Parameters<typeof folder>[0], label: string, numbers: number[]): SizedImage[] => {
+  const images = folder(name, label);
+  return numbers.map((number) => images[number - 1]);
+};
+
 export const projects: Project[] = [
   {
     slug: "krinks",
@@ -19,27 +24,21 @@ export const projects: Project[] = [
     client: "Krinks Originals",
     year: 2026,
     industry: "Snacks, international",
-    role: "Posters, packaging",
-    services: ["Posters", "Packaging"],
+    role: "Poster campaign",
+    services: ["Posters"],
     summary: "A snack range with a poster for every mood, and a pack that always stays the hero.",
     challenge:
       "Krinks speaks to buyers in India, the Gulf and beyond. The range needed a clearer structure and a consistent look that feels ready for export.",
     approach:
       "We gave each product line its own world. Farali Crunch gets flat colour and one sharp visual joke: a front page, a lock, a missing drop of palm oil. The namkeen range borrows from kites, chessboards and palace halls. The pack never changes, so every poster still reads as Krinks.",
-    made: "A poster series for Farali Crunch and the namkeen range, shown with the Crix Wrix and Farali Crunch packs.",
+    made: "Twenty posters: one set for Farali Crunch and one for the namkeen range.",
     scene: {
       background: "linear-gradient(115deg, #ffd23a 0%, #ffb300 100%)",
       ink: "#5a2596",
       pattern: "rays",
-      items: place([
-        ["krinks-farali-blue", 13, 12, 54, -12, 0.7],
-        ["krinks-farali-red", 87, 12, 54, 12, 0.7],
-        ["krinks-onion", 31, 3, 72, -7, 1.2, 14],
-        ["krinks-tomato", 69, 3, 72, 7, 1.2, 86],
-        ["krinks-korean", 50, -4, 90, 0, 1.8, 50],
-      ]),
     },
     galleryLayout: "portrait",
+    posters: pick("krinks", "Krinks poster", [12, 4, 14, 3, 10]),
     gallery: folder("krinks", "Krinks poster"),
   },
   {
@@ -60,16 +59,9 @@ export const projects: Project[] = [
       background: "linear-gradient(115deg, #ffe7b3 0%, #ffc857 100%)",
       ink: "#b3141b",
       pattern: "rays",
-      items: place([
-        ["samrat-papdi", 11, 10, 56, -11, 0.7],
-        ["samrat-khatta", 89, 10, 56, 9, 0.7],
-        ["samrat-soya", 27, 5, 70, -6, 1.1, 14],
-        ["samrat-ratlami", 73, 5, 70, 6, 1.1, 86],
-        ["samrat-chips", 43, -3, 84, -3, 1.6, 50],
-        ["samrat-bikaneri", 59, -3, 84, 4, 1.7],
-      ]),
     },
     galleryLayout: "portrait",
+    posters: pick("samrat", "Samrat poster", [10, 4, 3, 13, 9]),
     gallery: folder("samrat", "Samrat poster"),
   },
   {
@@ -89,19 +81,10 @@ export const projects: Project[] = [
     scene: {
       background: "radial-gradient(circle at 70% 130%, #1d5a94 0%, #0b1430 55%, #060a1c 100%)",
       ink: "#ff8a1f",
-      word: "GOL MOL",
       pattern: "rings",
-      items: place([
-        ["golmol-ball", 10, 58, 20, 0, 0.5],
-        ["golmol-ball", 22, 14, 36, 0, 1.5, 12],
-        ["golmol-ball", 36, 66, 12, 0, 0.3, 24],
-        ["frylo-tyfoonz", 72, 4, 66, 9, 1.1],
-        ["golmol-ball", 89, 50, 26, 0, 1.8, 90],
-        ["golmol-ball", 62, 74, 9, 0, 0.3, 74],
-        ["frylo-golmol", 47, 0, 88, -6, 1.4, 52],
-      ]),
     },
     galleryLayout: "portrait",
+    posters: pick("golmol", "Gol Mol poster", [10, 2, 1, 17, 9]),
     gallery: folder("golmol", "Gol Mol poster"),
   },
   {
@@ -150,17 +133,10 @@ export const projects: Project[] = [
     scene: {
       background: "linear-gradient(115deg, #fff04d 0%, #ffbe0b 100%)",
       ink: "#0b7a3b",
-      word: "REVOLT",
       pattern: "rings",
-      items: place([
-        ["revolt-tamarind", 18, 6, 68, -10, 0.8],
-        ["revolt-pomegranate", 34, 4, 80, -5, 1.3, 20],
-        ["revolt-lemon", 50, -2, 94, 0, 1.8, 50],
-        ["revolt-guava", 66, 4, 80, 5, 1.3, 80],
-        ["revolt-litchi", 82, 6, 68, 10, 0.8],
-      ]),
     },
     galleryLayout: "portrait",
+    posters: pick("revolt", "Revolt poster", [4, 2, 1, 3, 9]),
     gallery: folder("revolt", "Revolt poster"),
   },
   {
@@ -209,7 +185,6 @@ export const projects: Project[] = [
     scene: {
       background: "linear-gradient(115deg, #1746c4 0%, #0b2867 100%)",
       ink: "#5b8cff",
-      word: "SKYCHOICE",
       pattern: "rings",
       items: place([
         ["sky-mark-s", 12, 50, 28, -8, 0.7],
@@ -265,7 +240,6 @@ export const projects: Project[] = [
     scene: {
       background: "linear-gradient(115deg, #fbf6f1 0%, #ecd9c8 100%)",
       ink: "#b65e32",
-      word: "TADKA",
       pattern: "rays",
       items: place([["jhatpat-logo", 50, 10, 80, 0, 1.4, 50]]),
     },

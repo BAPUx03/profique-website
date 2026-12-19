@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useRef, useState } from "react";
+import { Button } from "@/components/ui/Button";
 import { FilterBar } from "@/components/ui/FilterBar";
 import { MediaDialog } from "@/components/ui/MediaDialog";
 import type { SizedImage } from "@/content/types";
@@ -21,12 +22,18 @@ interface PosterWallProps {
   inDialog?: boolean;
 }
 
+/** Posters shown first on phones when the wall holds several brands. */
+const PHONE_START = 8;
+
 /** Artwork wall with a full-size viewer. With several groups, a filter picks the brand. */
 export function PosterWall({ groups, layout = "portrait", inDialog = false }: PosterWallProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const [selected, setSelected] = useState(groups[0].name);
+  const [showAll, setShowAll] = useState(false);
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const { images, note } = groups.find((group) => group.name === selected) ?? groups[0];
+  // Several brands share one long page, so phones start with a short set.
+  const shortened = groups.length > 1 && !showAll && images.length > PHONE_START;
   const open = openIndex === null ? null : images[openIndex];
 
   useGSAP(
@@ -47,13 +54,16 @@ export function PosterWall({ groups, layout = "portrait", inDialog = false }: Po
       // The wall changes height with the brand, so everything below has to be measured again.
       if (!inDialog) ScrollTrigger.refresh();
     },
-    { scope: rootRef, dependencies: [selected], revertOnUpdate: true },
+    { scope: rootRef, dependencies: [selected, showAll], revertOnUpdate: true },
   );
 
   return (
     <div ref={rootRef}>
       {groups.length > 1 ? (
-        <FilterBar label="Choose a brand" options={groups.map((group) => group.name)} value={selected} onChange={setSelected} />
+        <FilterBar label="Choose a brand" options={groups.map((group) => group.name)} value={selected} onChange={(next) => {
+            setSelected(next);
+            setShowAll(false);
+          }} />
       ) : null}
       {note ? <p className="mt-8 max-w-[56ch] text-lg text-brand-white/80">{note}</p> : null}
       <ul
@@ -61,7 +71,7 @@ export function PosterWall({ groups, layout = "portrait", inDialog = false }: Po
         className={`mt-10 ${layout === "portrait" ? "columns-2 gap-4 md:columns-3 md:gap-6 xl:columns-4" : "grid items-start gap-4 md:grid-cols-2 md:gap-6"}`}
       >
         {images.map((image, index) => (
-          <li key={image.src} data-art className={layout === "portrait" ? "mb-4 break-inside-avoid md:mb-6" : ""}>
+          <li key={image.src} data-art className={`${layout === "portrait" ? "mb-4 break-inside-avoid md:mb-6" : ""} ${shortened && index >= PHONE_START ? "max-md:hidden" : ""}`}>
             <button
               type="button"
               onClick={() => setOpenIndex(index)}
@@ -80,6 +90,13 @@ export function PosterWall({ groups, layout = "portrait", inDialog = false }: Po
           </li>
         ))}
       </ul>
+      {shortened ? (
+        <div className="mt-4 md:hidden">
+          <Button variant="secondary" className="w-full" onClick={() => setShowAll(true)}>
+            Show all {images.length} posters
+          </Button>
+        </div>
+      ) : null}
       {open && openIndex !== null ? (
         <MediaDialog
           title={open.alt}

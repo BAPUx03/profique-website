@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type MouseEvent, type PointerEvent } from "react";
+import { SplitReveal } from "@/components/motion/SplitReveal";
 import { ContentImage } from "@/components/ui/ContentImage";
 import { LoopingVideo } from "@/components/ui/LoopingVideo";
 import { MediaDialog, ROUND_BUTTON } from "@/components/ui/MediaDialog";
@@ -202,12 +203,12 @@ export function ReelShowcase({ index }: { index: string }) {
   };
 
   return (
-    <section ref={rootRef} className="overflow-hidden py-[clamp(96px,14vw,200px)]">
+    <section ref={rootRef} className="overflow-hidden py-[clamp(72px,14vw,200px)]">
       <div className="container">
         <SectionLabel index={index}>Reels</SectionLabel>
         <div className="mt-6 flex flex-wrap items-end justify-between gap-6">
           <div>
-            <h2>Stories that stop the scroll.</h2>
+            <SplitReveal as="h2" by="words" text="Stories that stop the scroll." />
             <p className="mt-4 max-w-[48ch] text-brand-white/80">
               Short films for food, property, education and public life. Tap any one to watch it here.
             </p>

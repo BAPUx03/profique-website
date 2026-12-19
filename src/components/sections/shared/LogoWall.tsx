@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { RevealItems } from "@/components/motion/RevealItems";
 import { TransitionLink } from "@/components/motion/TransitionLink";
 import type { LogoEntry } from "@/content/types";
 
@@ -24,9 +25,9 @@ function LogoCard({ logo }: { logo: LogoEntry }) {
 
 export function LogoWall({ logos }: { logos: LogoEntry[] }) {
   return (
-    <ul className="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+    <RevealItems className="pf-rail mt-10 md:mt-12 md:grid md:grid-cols-2 md:gap-x-6 md:gap-y-10 lg:grid-cols-3">
       {logos.map((logo) => (
-        <li key={logo.name}>
+        <li key={logo.name} className="max-md:w-[76vw] max-md:max-w-[360px]">
           {logo.href ? (
             <TransitionLink href={logo.href} data-cursor="view" className="group block no-underline">
               <LogoCard logo={logo} />
@@ -38,6 +39,6 @@ export function LogoWall({ logos }: { logos: LogoEntry[] }) {
           )}
         </li>
       ))}
-    </ul>
+    </RevealItems>
   );
 }

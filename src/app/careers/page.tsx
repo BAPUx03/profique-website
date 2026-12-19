@@ -48,7 +48,7 @@ export default function CareersPage() {
           ))}
         </div>
       </section>
-      <section className="container py-[clamp(96px,14vw,200px)]">
+      <section className="container py-[clamp(72px,14vw,200px)]">
         <h2 className="mb-10">Open roles.</h2>
         {roles.length === 0 ? (
           <p className="max-w-[48ch] text-lg text-brand-white/80">

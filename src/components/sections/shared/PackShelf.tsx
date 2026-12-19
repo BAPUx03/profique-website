@@ -25,7 +25,7 @@ export function PackShelf({ packs }: { packs: Pack[] }) {
   );
 
   return (
-    <ul ref={rootRef} className="mt-12 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 md:gap-x-6 md:gap-y-10 xl:grid-cols-4">
+    <ul ref={rootRef} className="mt-12 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 md:gap-x-6 md:gap-y-10">
       {packs.map((pack) => (
         <li key={pack.src} data-pack className="group">
           <div className="relative aspect-[4/5] overflow-hidden rounded-[24px]" style={{ background: pack.background }}>
@@ -33,7 +33,7 @@ export function PackShelf({ packs }: { packs: Pack[] }) {
               src={pack.src}
               alt={pack.alt}
               fill
-              sizes="(min-width: 1280px) 24vw, (min-width: 768px) 32vw, 48vw"
+              sizes="(min-width: 768px) 32vw, 48vw"
               className={`transition-[scale,rotate] duration-reveal ease-brand group-hover:scale-[1.07] ${
                 pack.flat ? "object-cover object-top" : "object-contain p-[10%] drop-shadow-[0_18px_22px_rgba(0,0,0,0.3)] group-hover:-rotate-3"
               }`}

@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/Button";
 export function FinalCta() {
   return (
     <section data-focus="dark" className="overflow-hidden bg-brand-lime text-brand-black">
-      <div className="container py-[clamp(96px,14vw,200px)]">
+      <div className="container py-[clamp(72px,14vw,200px)]">
         <SlideLines
           lines={["Have an idea?", "Let’s make it real."]}
           className="text-[clamp(36px,9.5vw,136px)] leading-none"

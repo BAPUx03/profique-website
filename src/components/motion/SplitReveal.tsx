@@ -17,7 +17,7 @@ export interface SplitRevealProps {
 
 /**
  * Mask reveal: pieces slide up from behind their masks once the element is in view
- * and the preloader is out of the way. Reverted on unmount. Reduced motion gets a 0.3s fade.
+ * and the preloader is out of the way. Reverted on unmount. With reduced motion the text is simply there.
  */
 export function SplitReveal({ as: Tag = "h1", text, accent, by = "chars", className = "" }: SplitRevealProps) {
   const ref = useRef<HTMLHeadingElement & HTMLParagraphElement>(null);
@@ -38,9 +38,6 @@ export function SplitReveal({ as: Tag = "h1", text, accent, by = "chars", classN
         );
 
       const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: reduce)", (_context, contextSafe) =>
-        playInView(gsap.from(el, { opacity: 0, duration: 0.3, ease: "power1.out", paused: true }), contextSafe),
-      );
       mm.add("(prefers-reduced-motion: no-preference)", (_context, contextSafe) => {
         const split = SplitText.create(target, {
           type: by === "chars" ? "words,chars" : "words",

@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { RevealItems } from "@/components/motion/RevealItems";
+import { SplitReveal } from "@/components/motion/SplitReveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
 import { LoopingVideo } from "@/components/ui/LoopingVideo";
 import { MediaDialog } from "@/components/ui/MediaDialog";
@@ -57,25 +59,27 @@ export function FilmShowcase({ films, title, intro, index, id }: FilmShowcasePro
   const card = (film: Film) => <FilmCard film={film} onOpen={() => setOpenIndex(films.indexOf(film))} />;
 
   return (
-    <section id={id} className="container scroll-mt-20 py-[clamp(80px,11vw,160px)]">
+    <section id={id} className="container scroll-mt-20 py-[clamp(64px,11vw,160px)]">
       {index ? <SectionLabel index={index}>Films</SectionLabel> : null}
-      <h2 className={index ? "mt-6" : ""}>{title}</h2>
+      <SplitReveal as="h2" by="words" text={title} className={index ? "mt-6" : ""} />
       {intro ? <p className="mt-4 max-w-[48ch] text-brand-white/80">{intro}</p> : null}
       {landscape.length > 0 ? (
-        <ul className="mt-12 grid gap-x-6 gap-y-10 md:grid-cols-2">
+        <RevealItems className="mt-10 grid gap-x-6 gap-y-8 md:mt-12 md:grid-cols-2 md:gap-y-10">
           {landscape.map((film, position) => (
             <li key={film.id} className={position === 0 && landscape.length % 2 === 1 ? "md:col-span-2" : ""}>
               {card(film)}
             </li>
           ))}
-        </ul>
+        </RevealItems>
       ) : null}
       {portrait.length > 0 ? (
-        <ul className="mt-10 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:gap-x-6">
+        <RevealItems className="pf-rail mt-10 md:grid md:grid-cols-3 md:gap-x-6 md:gap-y-10">
           {portrait.map((film) => (
-            <li key={film.id}>{card(film)}</li>
+            <li key={film.id} className="max-md:w-[62vw]">
+              {card(film)}
+            </li>
           ))}
-        </ul>
+        </RevealItems>
       ) : null}
       {open && openIndex !== null ? (
         <MediaDialog

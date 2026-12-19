@@ -58,6 +58,7 @@ export function Header() {
         isHidden ? "-translate-y-full" : "translate-y-0",
       ].join(" ")}
     >
+      <span aria-hidden="true" className="pf-read-line absolute inset-x-0 -bottom-px h-0.5 bg-brand-lime" />
       <div className="container flex h-full items-center justify-between">
         <TransitionLink href="/" data-cursor="link" className="inline-flex">
           <Logo variant="wordmark" color="white" height={27} priority />

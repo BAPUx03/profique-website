@@ -29,7 +29,7 @@ export const brandNotes: Record<string, BrandNotes> = {
       { kind: "Poster", title: "The Crunch Daily", text: "A launch told as front-page news. The three flavours sit where the lead photo would be." },
       { kind: "Poster", title: "Missing: palm oil", text: "The ingredient that is not there becomes the headline. One drop-shaped gap says it faster than a list." },
       { kind: "Poster", title: "Pepper plays royal", text: "Mari Gathiya takes its place on a chessboard, because pepper makes the strong move." },
-      { kind: "Pack", title: "Crix Wrix", text: "One wave runs across every pack. The colour changes with the flavour, so the family is clear from a distance." },
+      { kind: "Poster", title: "Turn up the crunch", text: "Five flavours stand on glowing columns, like the bars of a sound system at full volume." },
     ],
   },
   "samrat-namkeen": {

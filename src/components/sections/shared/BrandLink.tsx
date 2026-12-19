@@ -9,7 +9,7 @@ import type { Project } from "@/content/types";
  * Card link that opens every design of the brand on the spot. It stays a real link, so opening it
  * in a new tab (or without JavaScript) leads to the project page.
  */
-export function BrandLink({ project, children }: { project: Project; children: ReactNode }) {
+export function BrandLink({ project, children, className = "" }: { project: Project; children: ReactNode; className?: string }) {
   const [open, setOpen] = useState(false);
   return (
     <>
@@ -23,7 +23,7 @@ export function BrandLink({ project, children }: { project: Project; children: R
         }}
         data-cursor="view"
         data-cursor-label="Open"
-        className="group block no-underline"
+        className={`group block no-underline ${className}`}
       >
         {children}
       </TransitionLink>

@@ -16,17 +16,11 @@ const [gulak, ketchup] = folder("dhaasupack", "Dhaasu packaging");
 
 export const packs: Pack[] = [
   { ...cut("pb-pouch-blue", "Pick & Bite makhana pouch in yellow and cobalt"), name: "Makhana pouch", brand: "Pick & Bite", background: "#1746c4" },
-  { ...cut("krinks-korean", "Krinks Crix Wrix Korean Chilli pack"), name: "Crix Wrix, Korean Chilli", brand: "Krinks", background: "#ffc21a" },
   { ...gulak, name: "Magic Gulak", brand: "Dhaasu", background: "#ff5a00", flat: true },
   { ...cut("pb-ragi", "Pick & Bite ragi chips pouch, concept one"), name: "Ragi chips, concept one", brand: "Pick & Bite", background: "#5b2bb0" },
-  { ...cut("krinks-farali-black", "Krinks Farali Crunch pack in black"), name: "Farali Crunch, black", brand: "Krinks", background: "#e8e1d0" },
   { ...cut("pb-can-green", "Pick & Bite mini khakhra canister in yellow and teal"), name: "Mini khakhra canister", brand: "Pick & Bite", background: "#0b5d55" },
-  { ...cut("krinks-onion", "Krinks Crix Wrix Cream and Onion pack"), name: "Crix Wrix, Cream & Onion", brand: "Krinks", background: "#5a2596" },
   { ...ketchup, name: "Ketchup Katori", brand: "Dhaasu", background: "#e0201b", flat: true },
   { ...cut("pb-pouch-violet", "Pick & Bite makhana pouch in mango and violet"), name: "Makhana, violet option", brand: "Pick & Bite", background: "#2c1250" },
-  { ...cut("krinks-farali-blue", "Krinks Farali Crunch pack in blue"), name: "Farali Crunch, blue", brand: "Krinks", background: "#9bd0ee" },
-  { ...cut("krinks-tomato", "Krinks Crix Wrix Tangy Tomato pack"), name: "Crix Wrix, Tangy Tomato", brand: "Krinks", background: "#173f2a" },
-  { ...cut("krinks-farali-red", "Krinks Farali Crunch pack in red"), name: "Farali Crunch, red", brand: "Krinks", background: "#f6b6a6" },
 ];
 
 export const logos: LogoEntry[] = [

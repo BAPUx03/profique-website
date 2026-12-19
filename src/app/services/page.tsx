@@ -58,7 +58,7 @@ export default function ServicesPage() {
           }))}
         />
       </section>
-      <section className="container py-[clamp(96px,14vw,200px)]">
+      <section className="container py-[clamp(72px,14vw,200px)]">
         <h2>How we price.</h2>
         <div className="mt-12 grid gap-10 md:grid-cols-3">
           {pricing.map((item) => (
@@ -69,7 +69,7 @@ export default function ServicesPage() {
           ))}
         </div>
       </section>
-      <section className="container pb-[clamp(96px,14vw,200px)]">
+      <section className="container pb-[clamp(72px,14vw,200px)]">
         <h2 className="mb-10">Fair questions.</h2>
         <Accordion
           items={faqs.map((faq, index) => ({

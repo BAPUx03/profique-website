@@ -13,7 +13,7 @@ export default function AboutPage() {
     <main>
       <PageHero title="About" intro={intro} />
       <Manifesto />
-      <section className="container py-[clamp(96px,14vw,200px)]">
+      <section className="container py-[clamp(72px,14vw,200px)]">
         <h2>What we hold to.</h2>
         <div className="mt-12 grid gap-4 md:grid-cols-2">
           {values.map((value) => (

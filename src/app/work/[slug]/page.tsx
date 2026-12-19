@@ -3,11 +3,11 @@ import { notFound } from "next/navigation";
 import { SplitReveal } from "@/components/motion/SplitReveal";
 import { TransitionLink } from "@/components/motion/TransitionLink";
 import { BrandColours, BrandIdeas } from "@/components/sections/shared/BrandWorld";
-import { BrandScene } from "@/components/sections/shared/BrandScene";
 import { FilmShowcase } from "@/components/sections/shared/FilmShowcase";
 import { FinalCta } from "@/components/sections/shared/FinalCta";
 import { PageHero } from "@/components/sections/shared/PageHero";
 import { PosterWall } from "@/components/sections/shared/PosterWall";
+import { ProjectScene } from "@/components/sections/shared/ProjectScene";
 import { brandNotes } from "@/content/brand-notes";
 import { getProject, projects } from "@/content/projects";
 import { films } from "@/content/showcase";
@@ -77,26 +77,27 @@ export default async function CaseStudyPage({ params }: CaseStudyProps) {
           ))}
         </dl>
       </PageHero>
-      <div className="relative h-[68svh] overflow-hidden md:h-[88svh]">
-        <BrandScene scene={project.scene} label={`${project.name} packs`} priority />
+      <div className="relative h-[60svh] overflow-hidden md:h-[88svh]">
+        <ProjectScene project={project} priority />
       </div>
 
-      <div className="container flex flex-col gap-[clamp(64px,9vw,128px)] py-[clamp(96px,14vw,200px)]">
+      <div className="container flex flex-col gap-[clamp(48px,9vw,128px)] py-[clamp(72px,14vw,200px)]">
         {chapters.map(([title, text]) => (
           <section key={title} className="grid gap-6 md:grid-cols-12">
             <SplitReveal as="h2" text={title} className="md:col-span-5" />
-            <p className="text-xl leading-[1.6] text-brand-white/80 md:col-span-7">{text}</p>
+            <p className="text-lg leading-[1.6] text-brand-white/80 md:text-xl md:col-span-7">{text}</p>
           </section>
         ))}
       </div>
 
-      <BrandColours notes={notes} />
+      {/* Posters borrow the brand's colours. The palette is only shown when the studio worked on the pack or logo. */}
+      {project.posters ? null : <BrandColours notes={notes} />}
       <BrandIdeas notes={notes} />
 
       {projectFilms.length > 0 ? <FilmShowcase title="On screen." intro="Tap any film to watch it with sound." films={projectFilms} /> : null}
 
-      <section aria-labelledby="gallery-title" className="container pb-[clamp(96px,14vw,200px)]">
-        <h2 id="gallery-title">The work.</h2>
+      <section aria-labelledby="gallery-title" className="container pb-[clamp(72px,14vw,200px)]">
+        <h2 id="gallery-title">{project.posters ? "The posters." : "The work."}</h2>
         <p className="mt-4 max-w-[48ch] text-brand-white/80">Tap any piece to see it full size.</p>
         <PosterWall groups={[{ name: project.name, images: project.gallery }]} layout={project.galleryLayout} />
       </section>
@@ -106,10 +107,10 @@ export default async function CaseStudyPage({ params }: CaseStudyProps) {
         data-cursor="view"
         className="group relative block overflow-hidden border-t border-border no-underline"
       >
-        <span className="absolute inset-0 scale-105 opacity-0 transition-[opacity,scale] duration-reveal ease-brand group-hover:scale-100 group-hover:opacity-45 group-focus-visible:opacity-45">
-          <BrandScene scene={next.scene} label="" />
+        <span className="absolute inset-0 scale-105 opacity-0 transition-[opacity,scale] duration-reveal ease-brand group-hover:scale-100 group-hover:opacity-45 group-focus-visible:opacity-45 [@media(hover:none)]:opacity-35">
+          <ProjectScene project={next} decorative />
         </span>
-        <span className="container relative block py-[clamp(96px,14vw,200px)]">
+        <span className="container relative block py-[clamp(72px,14vw,200px)]">
           <span className="block text-muted">Next project</span>
           <span className="mt-4 block font-heading text-[clamp(40px,9vw,136px)] font-bold leading-none tracking-[-0.035em]">
             {next.name}
