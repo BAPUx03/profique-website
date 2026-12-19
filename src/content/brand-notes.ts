@@ -127,6 +127,7 @@ export const brandNotes: Record<string, BrandNotes> = {
       { kind: "Logo", title: "The bear and the name", text: "The face and the stacked letters work as one sign. On small spaces the bear can stand alone." },
       { kind: "Mascot", title: "Choose, taste, enjoy", text: "One bear, three clear actions. The amber glasses stay the same in every scene, so he is always himself." },
       { kind: "Story", title: "The orange door", text: "The doorway from the story frames the logo, the mascot and the product, and becomes the brand pattern too." },
+      { kind: "Pack", title: "Khakhra on Repeat", text: "The round khakhra becomes a record and the bear becomes the DJ. One look and you know the snack and the mood." },
       { kind: "Pack", title: "Ragi chips", text: "Three routes for one new snack. One shouts the name, one makes the benefits easy to find and one joins the makhana family." },
     ],
   },

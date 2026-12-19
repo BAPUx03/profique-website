@@ -1,6 +1,7 @@
 "use client";
 
 import { TransitionLink } from "@/components/motion/TransitionLink";
+import { BrandStorySection } from "@/components/sections/shared/BrandStorySection";
 import { PosterWall } from "@/components/sections/shared/PosterWall";
 import { ROUND_BUTTON } from "@/components/ui/MediaDialog";
 import { useModal } from "@/components/ui/useModal";
@@ -42,6 +43,12 @@ export function BrandGallery({ project, onClose }: { project: Project; onClose: 
             </TransitionLink>
           </span>
         </div>
+        {project.story ? (
+          <div className="mt-8">
+            <BrandStorySection story={project.story} />
+            <h3 className="mt-16 text-[clamp(32px,4.6vw,72px)] md:mt-24">All the designs.</h3>
+          </div>
+        ) : null}
         <PosterWall groups={[{ name: project.name, images: project.gallery }]} layout={project.galleryLayout} inDialog />
       </div>
     </dialog>

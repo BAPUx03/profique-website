@@ -1,9 +1,25 @@
 import { BrandScene } from "@/components/sections/shared/BrandScene";
+import { JupiScene } from "@/components/sections/shared/JupiScene";
+import { KhakhraScene } from "@/components/sections/shared/KhakhraScene";
 import { PosterFan } from "@/components/sections/shared/PosterFan";
 import type { Project } from "@/content/types";
 
-/** The posters themselves for poster campaigns, the packs and marks for brands the studio also designed for. */
-export function ProjectScene({ project, decorative = false, priority = false }: { project: Project; decorative?: boolean; priority?: boolean }) {
+interface ProjectSceneProps {
+  project: Project;
+  decorative?: boolean;
+  priority?: boolean;
+  /** For cards that open the gallery: shows a small "open" sign where the scene has one. */
+  invite?: boolean;
+}
+
+/** The brand's own world when the studio built it, the posters themselves for poster campaigns, the packs and marks for brands the studio also designed for. */
+export function ProjectScene({ project, decorative = false, priority = false, invite = false }: ProjectSceneProps) {
+  if (project.slug === "pick-and-bite") {
+    return <KhakhraScene label={decorative ? "" : "Pick & Bite Khakhra on Repeat pack artwork: the bear plays a khakhra like a record"} priority={priority} invite={invite} />;
+  }
+  if (project.slug === "jupi-food" && project.story) {
+    return <JupiScene label={decorative ? "" : "Jupi Food logo: two founders and a shared smile"} tagline={`${project.story.tagline}.`} invite={invite} />;
+  }
   if (project.posters) {
     return <PosterFan scene={project.scene} posters={project.posters} label={decorative ? "" : `${project.name} posters`} eager={priority} />;
   }

@@ -48,6 +48,26 @@ export interface Film {
   format: "landscape" | "portrait";
 }
 
+/** The world behind a brand the studio built, told in the brand's own colours. */
+export interface BrandStory {
+  theme: { main: string; ink: string; paper: string; frame: "arch" | "card" };
+  title: string;
+  tagline: string;
+  intro: string;
+  logo: SizedImage;
+  /** Finished pack: the flat label is shown as it is and wrapped around a turning tub. */
+  packaging?: { title: string; text: string; label: SizedImage; tubAlt: string; details: { name: string; text: string }[] };
+  chapters: { title: string; text: string; line: string; image: SizedImage }[];
+  /** How the logo is put together: part + part = mark. */
+  build?: { title: string; text: string; parts: { name: string; text: string; viewBox: string; shapes: { d: string; fill: string }[] }[] };
+  /** Logo directions that were explored. */
+  options?: { title: string; text: string; items: { name: string; text: string; image: SizedImage; background: string }[] };
+  mascot?: { title: string; text: string; poses: { name: string; text: string; image: SizedImage }[] };
+  voice?: { title: string; lines: { name: string; quote: string; text: string }[] };
+  /** Where the work stands today. */
+  now?: { title: string; text: string };
+}
+
 export interface Project {
   slug: string;
   name: string;
@@ -64,6 +84,8 @@ export interface Project {
   scene: Scene;
   /** Set when the studio made posters or films but not the pack or logo. The posters then lead the page, and brand colours are left out. */
   posters?: SizedImage[];
+  /** Set when the studio built the whole brand. It gets its own animated banner and a story section. */
+  story?: BrandStory;
   /** "portrait" flows posters in columns, "wide" stacks landscape pages two by two. */
   galleryLayout: "portrait" | "wide";
   gallery: SizedImage[];

@@ -15,12 +15,13 @@ export const films: (Film & { project: string })[] = [
 const [gulak, ketchup] = folder("dhaasupack", "Dhaasu packaging");
 
 export const packs: Pack[] = [
-  { ...cut("pb-pouch-blue", "Pick & Bite makhana pouch in yellow and cobalt"), name: "Makhana, cobalt", brand: "Pick & Bite", background: "#1746c4" },
-  { ...cut("pb-can-green", "Pick & Bite mini khakhra canister in yellow and teal"), name: "Mini khakhra, teal", brand: "Pick & Bite", background: "#0b5d55" },
+  { ...cut("pb-tub", "Pick & Bite mini khakhra tub with the Khakhra on Repeat label"), name: "Khakhra on Repeat", brand: "Pick & Bite", background: "#fff1d6" },
+  { ...cut("pb-can-blue", "Pick & Bite mini khakhra canister in cobalt"), name: "Mini khakhra, cobalt option", brand: "Pick & Bite", background: "#ffc21a" },
+  { ...cut("pb-pouch-blue", "Pick & Bite makhana pouch in yellow and cobalt"), name: "Makhana, cobalt option", brand: "Pick & Bite", background: "#1746c4" },
+  { ...cut("pb-can-green", "Pick & Bite mini khakhra canister in yellow and teal"), name: "Mini khakhra, teal option", brand: "Pick & Bite", background: "#0b5d55" },
   { ...cut("pb-ragi", "Pick & Bite ragi chips pouch, concept one"), name: "Ragi chips", brand: "Pick & Bite", background: "#5b2bb0" },
-  { ...cut("pb-can-blue", "Pick & Bite mini khakhra canister in cobalt"), name: "Mini khakhra, cobalt", brand: "Pick & Bite", background: "#ffc21a" },
-  { ...cut("pb-pouch-green", "Pick & Bite makhana pouch in teal and yellow"), name: "Makhana, teal", brand: "Pick & Bite", background: "#ffe7b3" },
-  { ...cut("pb-pouch-violet", "Pick & Bite makhana pouch in mango and violet"), name: "Makhana, violet", brand: "Pick & Bite", background: "#2c1250" },
+  { ...cut("pb-pouch-green", "Pick & Bite makhana pouch in teal and yellow"), name: "Makhana, teal option", brand: "Pick & Bite", background: "#ffe7b3" },
+  { ...cut("pb-pouch-violet", "Pick & Bite makhana pouch in mango and violet"), name: "Makhana, violet option", brand: "Pick & Bite", background: "#2c1250" },
   { ...cut("dhaasu-cornpuff", "Dhaasu Cornpuff pack"), name: "Cornpuff", brand: "Dhaasu", background: "#ffb53d" },
   { ...cut("dhaasu-jalpari", "Dhaasu Jalpari FunRolls pack"), name: "Jalpari FunRolls", brand: "Dhaasu", background: "#ffd1e6" },
   { ...cut("dhaasu-sticks", "Dhaasu Snack Sticks pack"), name: "Snack Sticks", brand: "Dhaasu", background: "#ffd400" },

@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { HeroMark } from "@/components/sections/home/HeroMark";
 import { Button } from "@/components/ui/Button";
 import { Logo } from "@/components/ui/Logo";
 import { site } from "@/content/site";
@@ -90,7 +91,9 @@ export function Hero({ display = "headline" }: HeroProps) {
         Brand &amp; creative studio — India
       </p>
 
-      <div className="relative mt-auto pt-12">
+      <HeroMark />
+
+      <div className="relative mt-auto pt-6 md:pt-12">
         <div data-hero-title>
           {display === "wordmark" ? (
             <h1>

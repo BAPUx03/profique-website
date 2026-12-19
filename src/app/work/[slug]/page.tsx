@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { SplitReveal } from "@/components/motion/SplitReveal";
 import { TransitionLink } from "@/components/motion/TransitionLink";
 import { BrandColours, BrandIdeas } from "@/components/sections/shared/BrandWorld";
+import { BrandStorySection } from "@/components/sections/shared/BrandStorySection";
 import { FilmShowcase } from "@/components/sections/shared/FilmShowcase";
 import { FinalCta } from "@/components/sections/shared/FinalCta";
 import { PageHero } from "@/components/sections/shared/PageHero";
@@ -89,6 +90,12 @@ export default async function CaseStudyPage({ params }: CaseStudyProps) {
           </section>
         ))}
       </div>
+
+      {project.story ? (
+        <div className="container pb-[clamp(72px,14vw,200px)]">
+          <BrandStorySection story={project.story} />
+        </div>
+      ) : null}
 
       {/* Posters borrow the brand's colours. The palette is only shown when the studio worked on the pack or logo. */}
       {project.posters ? null : <BrandColours notes={notes} />}

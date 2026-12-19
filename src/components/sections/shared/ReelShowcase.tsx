@@ -32,7 +32,7 @@ function ReelCover({ reel }: { reel: Reel }) {
   );
 }
 
-function ReelCard({ reel, clone, onOpen }: { reel: Reel; clone: boolean; onOpen: () => void }) {
+export function ReelCard({ reel, clone = false, onOpen }: { reel: Reel; clone?: boolean; onOpen: () => void }) {
   const className = "group block w-full cursor-pointer text-left no-underline";
   const body = (
     <>
@@ -54,9 +54,8 @@ function ReelCard({ reel, clone, onOpen }: { reel: Reel; clone: boolean; onOpen:
   );
 }
 
-const playable = reels.filter((reel) => !reel.instagramOnly);
-
-function ReelDialog({ reel, onChange, onClose }: { reel: Reel; onChange: (reel: Reel) => void; onClose: () => void }) {
+export function ReelDialog({ list, reel, onChange, onClose }: { list: Reel[]; reel: Reel; onChange: (reel: Reel) => void; onClose: () => void }) {
+  const playable = list.filter((item) => !item.instagramOnly);
   const index = playable.indexOf(reel);
   return (
     <MediaDialog
@@ -262,7 +261,7 @@ export function ReelShowcase() {
           )),
         )}
       </ul>
-      {open ? <ReelDialog reel={open} onChange={setOpen} onClose={() => setOpen(null)} /> : null}
+      {open ? <ReelDialog list={reels} reel={open} onChange={setOpen} onClose={() => setOpen(null)} /> : null}
     </section>
   );
 }

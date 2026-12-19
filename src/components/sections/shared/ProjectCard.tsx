@@ -9,7 +9,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
   return (
     <BrandLink project={project} className="max-md:bg-surface max-md:p-3 max-md:pb-6">
       <ClipReveal className="h-[min(50svh,118vw)] md:aspect-[2/1] md:h-auto">
-        <ProjectScene project={project} />
+        <ProjectScene project={project} invite />
       </ClipReveal>
       <div className="mt-5 grid gap-3 max-md:px-3 md:mt-6 md:grid-cols-12 md:gap-0 md:divide-x md:divide-border">
         <span className="font-semibold tabular-nums text-brand-lime md:col-span-1">

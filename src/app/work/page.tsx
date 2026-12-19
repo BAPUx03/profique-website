@@ -5,13 +5,14 @@ import { LogoWall } from "@/components/sections/shared/LogoWall";
 import { PackShelf } from "@/components/sections/shared/PackShelf";
 import { PageHero } from "@/components/sections/shared/PageHero";
 import { PosterWall } from "@/components/sections/shared/PosterWall";
+import { PrShowcase } from "@/components/sections/shared/PrShowcase";
 import { ReelShowcase } from "@/components/sections/shared/ReelShowcase";
 import { WorkGrid } from "@/components/sections/shared/WorkGrid";
 import { projects } from "@/content/projects";
 import { films, logos, packs } from "@/content/showcase";
 import { pageMetadata } from "@/lib/metadata";
 
-const intro = "Packs, posters, logos and films for brands people meet every day. Browse by brand, or jump to what you need.";
+const intro = "Packs, posters, logos, films and PR for brands people meet every day. Browse by brand, or jump to what you need.";
 export const metadata = pageMetadata("Work", intro, "/work");
 
 const CATEGORIES = [
@@ -20,6 +21,7 @@ const CATEGORIES = [
   ["Posters", "posters"],
   ["Logo design", "logo-design"],
   ["Films", "films"],
+  ["PR & marketing", "pr-marketing"],
   ["Reels", "reels"],
 ];
 
@@ -78,6 +80,11 @@ export default function WorkPage() {
         <LogoWall logos={logos} />
       </section>
       <FilmShowcase id="films" title="Ads that move." intro="Launch films, brand films and festive greetings. Choose a brand, then tap a film to watch it with sound." groups={filmGroups} />
+      <section id="pr-marketing" className={SECTION}>
+        <SplitReveal as="h2" by="words" text="Seen, heard and talked about." />
+        <p className={INTRO}>PR and marketing for people, companies and public life. Choose a client to see the reels we made for them.</p>
+        <PrShowcase />
+      </section>
       <div id="reels" className="scroll-mt-20">
         <ReelShowcase />
       </div>

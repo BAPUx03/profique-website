@@ -1,4 +1,6 @@
 import { cut, folder, type CutName } from "./art";
+import { jupiStory } from "./jupi-food";
+import { khakhraLabel, pickAndBiteStory } from "./pick-and-bite";
 import type { Project, SceneItem, SizedImage } from "./types";
 
 /*
@@ -24,28 +26,22 @@ export const projects: Project[] = [
     client: "Pick & Bite",
     year: 2026,
     industry: "Healthy snacks",
-    role: "Brand story, identity, packaging",
+    role: "Brand story, mascot, identity, packaging",
     services: ["Logo design", "Packaging"],
     summary: "A choosy bear, an orange door and a pantry full of favourites.",
     challenge:
       "Pick & Bite is for people who choose with care and eat with pleasure. It needed a face and a story that could carry makhana, khakhra and whatever comes next.",
     approach:
       "We wrote the story first. A bear who is hard to impress keeps an almost empty cupboard, then fills it with things worth coming back to. When visitors keep asking what he would pick, he paints his door orange and opens the pantry. Every brand element comes from that story: the bear, the doorway frame, the shelf pattern and the line “Goodness worth a bite”.",
-    made: "The character story, logo, colour and type system, mascot poses, five pack colour options, three ragi chips pack concepts and shelf signage.",
+    made: "The character story and tagline, the bear and his poses, the logo, colours and type, the “Khakhra on Repeat” label for mini khakhra, pack options for makhana and ragi chips, and shelf signage.",
     scene: {
       background: "linear-gradient(115deg, #ff8a45 0%, #ff6a1c 100%)",
       ink: "#4b2038",
       pattern: "rings",
-      items: place([
-        ["pb-can-green", 12, 8, 66, -8, 0.8],
-        ["pb-pouch-blue", 27, 2, 76, -5, 1.2, 12],
-        ["pb-pouch-green", 73, 2, 76, 5, 1.2, 88],
-        ["pb-can-violet", 88, 8, 66, 8, 0.8],
-        ["pb-logo", 50, 20, 58, 0, 1.7, 50],
-      ]),
     },
     galleryLayout: "wide",
-    gallery: folder("pickbite", "Pick & Bite"),
+    story: pickAndBiteStory,
+    gallery: [khakhraLabel, ...folder("pickbite", "Pick & Bite")],
   },
   {
     slug: "krinks",
@@ -203,25 +199,21 @@ export const projects: Project[] = [
     client: "Jupi Food",
     year: 2026,
     industry: "Food",
-    role: "Brand story, logo concepts",
+    role: "Brand story, logo, brand design",
     services: ["Logo design"],
     summary: "Two founders, one shared smile, three ways to say it.",
     challenge:
-      "Two brothers built a packaging machinery business together and then started a food brand. The identity had to hold that journey and still feel like everyday food.",
+      "Two brothers built a packaging machinery business together. Then they wanted to enter FMCG with a food brand of their own. The identity had to hold that journey and still feel like everyday food.",
     approach:
       "We drew three expressions of one promise, “Swaad jo apna lage”. Together Smile joins two forms into one welcoming face. Classic Wordmark leads with a strong initial and a golden curve. Jupi & Juppu adds a mascot who loves a snack break.",
-    made: "Three complete identity concepts, each with logo versions, colour, type, pattern, signage, stationery and campaign layouts.",
+    made: "The brand story and three complete identity concepts, each with logo versions, colour, type, pattern, signage, stationery and campaign layouts. Marketing and sales support come next.",
     scene: {
       background: "linear-gradient(115deg, #fff0cf 0%, #ffd98a 100%)",
       ink: "#ff9d1e",
       pattern: "rings",
-      items: place([
-        ["jupi-logo-1", 23, 66, 18, -3, 0.9, 50],
-        ["jupi-logo-2", 79, 63, 21, 3, 0.9],
-        ["jupi-juppu", 51, 2, 62, 0, 1.6, 50],
-      ]),
     },
     galleryLayout: "wide",
+    story: jupiStory,
     gallery: folder("jupi", "Jupi Food"),
   },
   {

@@ -55,7 +55,7 @@ export function WorkGrid({ projects }: { projects: Project[] }) {
               <div
                 className="relative aspect-square md:aspect-[4/3] overflow-hidden rounded-[24px]"
               >
-                <ProjectScene project={project} priority={index === 0} />
+                <ProjectScene project={project} priority={index === 0} invite />
               </div>
               <div className="mt-5 flex items-baseline justify-between gap-4">
                 <h2 className="text-[clamp(24px,2.4vw,36px)]">
