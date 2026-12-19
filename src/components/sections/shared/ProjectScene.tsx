@@ -1,7 +1,9 @@
 import { BrandScene } from "@/components/sections/shared/BrandScene";
+import { DhaasuScene } from "@/components/sections/shared/DhaasuScene";
 import { JupiScene } from "@/components/sections/shared/JupiScene";
 import { KhakhraScene } from "@/components/sections/shared/KhakhraScene";
 import { PosterFan } from "@/components/sections/shared/PosterFan";
+import { SkyScene } from "@/components/sections/shared/SkyScene";
 import type { Project } from "@/content/types";
 
 interface ProjectSceneProps {
@@ -19,6 +21,12 @@ export function ProjectScene({ project, decorative = false, priority = false, in
   }
   if (project.slug === "jupi-food" && project.story) {
     return <JupiScene label={decorative ? "" : "Jupi Food logo: two founders and a shared smile"} tagline={`${project.story.tagline}.`} invite={invite} />;
+  }
+  if (project.slug === "dhaasu") {
+    return <DhaasuScene label={decorative ? "" : "Dhaasu: the squirrel mascot skates past the snack packs and the logo"} priority={priority} invite={invite} />;
+  }
+  if (project.slug === "sky-choice") {
+    return <SkyScene label={decorative ? "" : "Sky Choice International logo: a world map folded into a paper plane"} priority={priority} invite={invite} />;
   }
   if (project.posters) {
     return <PosterFan scene={project.scene} posters={project.posters} label={decorative ? "" : `${project.name} posters`} eager={priority} />;

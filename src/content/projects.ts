@@ -1,6 +1,8 @@
 import { cut, folder, type CutName } from "./art";
+import { dhaasuStory } from "./dhaasu";
 import { jupiStory } from "./jupi-food";
 import { khakhraLabel, pickAndBiteStory } from "./pick-and-bite";
+import { skyStory } from "./sky-choice";
 import type { Project, SceneItem, SizedImage } from "./types";
 
 /*
@@ -19,7 +21,7 @@ const pick = (name: Parameters<typeof folder>[0], label: string, numbers: number
   return numbers.map((number) => images[number - 1]);
 };
 
-export const projects: Project[] = [
+const entries: Omit<Project, "gallery">[] = [
   {
     slug: "pick-and-bite",
     name: "Pick & Bite",
@@ -39,9 +41,33 @@ export const projects: Project[] = [
       ink: "#4b2038",
       pattern: "rings",
     },
-    galleryLayout: "wide",
     story: pickAndBiteStory,
-    gallery: [khakhraLabel, ...folder("pickbite", "Pick & Bite")],
+    flow: [
+      {
+        title: "The khakhra label.",
+        text: "One wrap for the mini khakhra tub. The front shows the bear, the name and the snack. The back keeps one line: Big beats. Good eats.",
+        images: [khakhraLabel],
+        layout: "wide",
+      },
+      {
+        title: "The story and the mascot.",
+        text: "Three story pages, the bear in his three moods and a pattern taken from the pantry shelf. Everything on a pack starts here.",
+        images: pick("pickbite", "Pick & Bite", [2, 3, 4, 5, 6]),
+        layout: "wide",
+      },
+      {
+        title: "The options we explored.",
+        text: "Colour and layout routes for khakhra, makhana and ragi chips. Trying them side by side showed how far the family can stretch.",
+        images: pick("pickbite", "Pick & Bite", [1, 7, 8, 9, 10, 11, 12, 13]),
+        layout: "wide",
+      },
+      {
+        title: "In the shop.",
+        text: "A standee and shelf signs carry the same bear and the same door to the place where people choose.",
+        images: pick("pickbite", "Pick & Bite", [14]),
+        layout: "wide",
+      },
+    ],
   },
   {
     slug: "krinks",
@@ -62,9 +88,21 @@ export const projects: Project[] = [
       ink: "#5a2596",
       pattern: "rays",
     },
-    galleryLayout: "portrait",
     posters: pick("krinks", "Krinks poster", [12, 4, 14, 3, 10]),
-    gallery: folder("krinks", "Krinks poster"),
+    flow: [
+      {
+        title: "Farali Crunch.",
+        text: "Eight posters for the fasting range. Flat colour, one pack and one sharp visual joke: a front page, a lock and key, a missing drop of palm oil.",
+        images: pick("krinks", "Krinks poster", [1, 2, 5, 6, 7, 8, 9, 13]),
+        layout: "grid",
+      },
+      {
+        title: "The namkeen range.",
+        text: "Twelve posters with richer worlds. Kites, chessboards and palace halls give every flavour its own stage, while the pack stays in the centre.",
+        images: pick("krinks", "Krinks poster", [3, 4, 10, 11, 12, 14, 15, 16, 17, 18, 19, 20]),
+        layout: "grid",
+      },
+    ],
   },
   {
     slug: "samrat-namkeen",
@@ -85,9 +123,21 @@ export const projects: Project[] = [
       ink: "#b3141b",
       pattern: "rays",
     },
-    galleryLayout: "portrait",
     posters: pick("samrat", "Samrat poster", [10, 4, 3, 13, 9]),
-    gallery: folder("samrat", "Samrat poster"),
+    flow: [
+      {
+        title: "Straight from the songs.",
+        text: "Ten posters that borrow a line people already hum. The song sets the mood and one prop does the acting.",
+        images: pick("samrat", "Samrat poster", [3, 4, 5, 6, 7, 8, 9, 10, 11, 12]),
+        layout: "grid",
+      },
+      {
+        title: "Everyday moods.",
+        text: "Ten posters about small daily moments: a slow afternoon, a boring day, a 4 pm craving. The group posters bring the full cast together.",
+        images: pick("samrat", "Samrat poster", [1, 2, 13, 14, 15, 16, 17, 18, 19, 20]),
+        layout: "grid",
+      },
+    ],
   },
   {
     slug: "frylo-gol-mol",
@@ -108,9 +158,27 @@ export const projects: Project[] = [
       ink: "#ff8a1f",
       pattern: "rings",
     },
-    galleryLayout: "portrait",
     posters: pick("golmol", "Gol Mol poster", [10, 2, 1, 17, 9]),
-    gallery: folder("golmol", "Gol Mol poster"),
+    flow: [
+      {
+        title: "Gol Mol in space.",
+        text: "The round papad puts on a space suit. Six posters follow one mission, from lift-off to the moon.",
+        images: pick("golmol", "Gol Mol poster", [1, 3, 4, 5, 6, 7]),
+        layout: "grid",
+      },
+      {
+        title: "Gol Mol at play.",
+        text: "Surfing, racing, football and a DJ set. The shape of the snack decides the joke every time.",
+        images: pick("golmol", "Gol Mol poster", [2, 14, 15, 16, 17, 18]),
+        layout: "grid",
+      },
+      {
+        title: "Gol Mol at home.",
+        text: "The quiet series, mostly in Hindi. A clock where it is always tea time, an empty bowl, one more bite.",
+        images: pick("golmol", "Gol Mol poster", [8, 9, 10, 11, 12, 13]),
+        layout: "grid",
+      },
+    ],
   },
   {
     slug: "dhaasu",
@@ -118,29 +186,40 @@ export const projects: Project[] = [
     client: "Dhaasu Snacks & Namkeen, La Gajjar Group",
     year: 2026,
     industry: "Snacks for young buyers",
-    role: "Posters, packaging, films",
-    services: ["Posters", "Packaging", "Films"],
+    role: "Packaging, posters, films",
+    services: ["Packaging", "Posters", "Films"],
     summary: "The free gift became the hero, and every poster became a game.",
     challenge:
       "Product-only promotion was hiding the strongest offer. What really catches attention is the free gift inside the pack.",
     approach:
       "We moved to gift-first communication with bright pop colour. Each flavour became a game: a claw machine for Lucky Draw, a treasure maze for Jalpari, a bowling lane for Cornpuff. Bolder portrait posters speak to older teens.",
-    made: "A poster system across the range, films for launch and festivals, and pack artwork for flavours from Cornpuff and Jalpari to Magic Gulak and Ketchup Katori.",
+    made: "Packs for flavours from Cornpuff and Jalpari FunRolls to Snack Sticks and Pasta Ka Time, a poster system across the range, and films for launch and festivals.",
     scene: {
       background: "linear-gradient(115deg, #f7262d 0%, #c20f3a 100%)",
       ink: "#ffd400",
       pattern: "rays",
-      items: place([
-        ["dhaasu-pasta", 10, 10, 54, -12, 0.7],
-        ["dhaasu-khichdi", 90, 10, 54, 12, 0.7],
-        ["dhaasu-sticks", 25, 5, 68, -8, 1.1, 14],
-        ["dhaasu-cornpuff", 75, 5, 68, 8, 1.1, 86],
-        ["dhaasu-tubes", 41, -2, 82, -4, 1.6],
-        ["dhaasu-jalpari", 58, -2, 84, 4, 1.8, 50],
-      ]),
     },
-    galleryLayout: "portrait",
-    gallery: [...folder("dhaasupack", "Dhaasu packaging"), ...folder("dhaasu", "Dhaasu poster")],
+    story: dhaasuStory,
+    flow: [
+      {
+        title: "The packaging.",
+        text: "Six packs, six strong colours. Each flavour has its own character, and packs with a free gift say so on the front.",
+        images: folder("dhaasupacks", "Dhaasu packaging"),
+        layout: "grid",
+      },
+      {
+        title: "The games.",
+        text: "Sixteen posters where the pack becomes a game you want to play: a claw machine, a treasure maze, a bowling lane.",
+        images: pick("dhaasu", "Dhaasu poster", [1, 2, 4, 5, 6, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20]),
+        layout: "grid",
+      },
+      {
+        title: "The attitude.",
+        text: "Four tall posters for older teens. Real people, bold fashion and short lines in Hinglish.",
+        images: pick("dhaasu", "Dhaasu poster", [3, 7, 8, 19]),
+        layout: "grid",
+      },
+    ],
   },
   {
     slug: "revolt",
@@ -160,9 +239,21 @@ export const projects: Project[] = [
       ink: "#0b7a3b",
       pattern: "rings",
     },
-    galleryLayout: "portrait",
     posters: pick("revolt", "Revolt poster", [4, 2, 1, 3, 9]),
-    gallery: folder("revolt", "Revolt poster"),
+    flow: [
+      {
+        title: "New weather.",
+        text: "Eight posters with one fixed frame. The bottle never moves. Waves, snow, heat and open sky change around it.",
+        images: pick("revolt", "Revolt poster", [1, 2, 3, 4, 6, 7, 11, 12]),
+        layout: "grid",
+      },
+      {
+        title: "Lemon, masala and summer.",
+        text: "Five posters that stay closer to the taste: lemon slices, ice, and slow summer evenings.",
+        images: pick("revolt", "Revolt poster", [5, 8, 9, 10, 13]),
+        layout: "grid",
+      },
+    ],
   },
   {
     slug: "sky-choice",
@@ -170,7 +261,7 @@ export const projects: Project[] = [
     client: "Sky Choice International",
     year: 2026,
     industry: "Study abroad and travel",
-    role: "Logo design",
+    role: "Logo design, brand guide",
     services: ["Logo design"],
     summary: "Twelve ways to draw a new beginning, and the one that took off.",
     challenge:
@@ -182,16 +273,16 @@ export const projects: Project[] = [
       background: "linear-gradient(115deg, #1746c4 0%, #0b2867 100%)",
       ink: "#5b8cff",
       pattern: "rings",
-      items: place([
-        ["sky-mark-s", 12, 50, 28, -8, 0.7],
-        ["sky-mark-letter", 22, 8, 30, -5, 1.1, 24],
-        ["sky-mark-world", 76, 9, 28, 5, 1.1],
-        ["sky-mark-visa", 88, 50, 28, 8, 0.7, 78],
-        ["sky-mark-fold", 50, 40, 34, 0, 1.8, 50],
-      ]),
     },
-    galleryLayout: "wide",
-    gallery: folder("skychoice", "Sky Choice"),
+    story: skyStory,
+    flow: [
+      {
+        title: "The concept sheets.",
+        text: "The four pages we presented, one for each round, with the thought and the lettering behind every direction.",
+        images: folder("skychoice", "Sky Choice"),
+        layout: "wide",
+      },
+    ],
   },
   {
     slug: "jupi-food",
@@ -212,9 +303,27 @@ export const projects: Project[] = [
       ink: "#ff9d1e",
       pattern: "rings",
     },
-    galleryLayout: "wide",
     story: jupiStory,
-    gallery: folder("jupi", "Jupi Food"),
+    flow: [
+      {
+        title: "Concept one: Together Smile.",
+        text: "The lead direction. The logo, how it is built, the smile pattern and the outdoor campaign.",
+        images: pick("jupi", "Jupi Food", [1, 2, 3, 4]),
+        layout: "wide",
+      },
+      {
+        title: "Concept two: Classic Wordmark.",
+        text: "The name leads in warm red, with a golden curve underneath. Shown here as a logo and on a shop front.",
+        images: pick("jupi", "Jupi Food", [5, 6]),
+        layout: "wide",
+      },
+      {
+        title: "Concept three: Jupi & Juppu.",
+        text: "A bright blue name and a snack-shaped friend. Juppu brings the brand to life on the website and the phone.",
+        images: pick("jupi", "Jupi Food", [7, 8]),
+        layout: "wide",
+      },
+    ],
   },
   {
     slug: "jhatpat-tadka",
@@ -235,10 +344,18 @@ export const projects: Project[] = [
       pattern: "rays",
       items: place([["jhatpat-logo", 50, 10, 80, 0, 1.4, 50]]),
     },
-    galleryLayout: "wide",
-    gallery: folder("jhatpat", "Jhatpat Tadka"),
+    flow: [
+      {
+        title: "The brand guide.",
+        text: "The logo with the meaning of each part, the kitchen colour palette, and ready layouts for YouTube and Instagram.",
+        images: folder("jhatpat", "Jhatpat Tadka"),
+        layout: "wide",
+      },
+    ],
   },
 ];
+
+export const projects: Project[] = entries.map((entry) => ({ ...entry, gallery: entry.flow.flatMap((part) => part.images) }));
 
 export function getProject(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);

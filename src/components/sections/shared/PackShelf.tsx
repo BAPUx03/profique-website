@@ -41,9 +41,7 @@ export function PackShelf({ packs }: { packs: Pack[] }) {
               alt={pack.alt}
               fill
               sizes="(min-width: 768px) 32vw, 48vw"
-              className={`transition-[scale,rotate] duration-reveal ease-brand group-hover:scale-[1.07] ${
-                pack.flat ? "object-cover object-top" : "object-contain p-[10%] drop-shadow-[0_18px_22px_rgba(0,0,0,0.3)] group-hover:-rotate-3"
-              }`}
+              className="object-contain p-[10%] drop-shadow-[0_18px_22px_rgba(0,0,0,0.3)] transition-[scale,rotate] duration-reveal ease-brand group-hover:-rotate-3 group-hover:scale-[1.07]"
             />
           </div>
           <h3 className="mt-4 text-lg">{pack.name}</h3>

@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SplitReveal } from "@/components/motion/SplitReveal";
 import { TransitionLink } from "@/components/motion/TransitionLink";
+import { BrandFlow } from "@/components/sections/shared/BrandFlow";
 import { BrandColours, BrandIdeas } from "@/components/sections/shared/BrandWorld";
 import { BrandStorySection } from "@/components/sections/shared/BrandStorySection";
 import { FilmShowcase } from "@/components/sections/shared/FilmShowcase";
 import { FinalCta } from "@/components/sections/shared/FinalCta";
 import { PageHero } from "@/components/sections/shared/PageHero";
-import { PosterWall } from "@/components/sections/shared/PosterWall";
 import { ProjectScene } from "@/components/sections/shared/ProjectScene";
 import { brandNotes } from "@/content/brand-notes";
 import { getProject, projects } from "@/content/projects";
@@ -97,17 +97,15 @@ export default async function CaseStudyPage({ params }: CaseStudyProps) {
         </div>
       ) : null}
 
-      {/* Posters borrow the brand's colours. The palette is only shown when the studio worked on the pack or logo. */}
-      {project.posters ? null : <BrandColours notes={notes} />}
-      <BrandIdeas notes={notes} />
+      <div className="container pb-[clamp(72px,14vw,200px)]">
+        <BrandFlow project={project} />
+      </div>
 
       {projectFilms.length > 0 ? <FilmShowcase title="On screen." intro="Tap any film to watch it with sound." groups={[{ name: project.name, films: projectFilms }]} /> : null}
 
-      <section aria-labelledby="gallery-title" className="container pb-[clamp(72px,14vw,200px)]">
-        <h2 id="gallery-title">{project.posters ? "The posters." : "The work."}</h2>
-        <p className="mt-4 max-w-[48ch] text-brand-white/80">Tap any piece to see it full size.</p>
-        <PosterWall groups={[{ name: project.name, images: project.gallery }]} layout={project.galleryLayout} />
-      </section>
+      {/* Posters borrow the brand's colours. The palette is only shown when the studio worked on the pack or logo. */}
+      {project.posters ? null : <BrandColours notes={notes} />}
+      <BrandIdeas notes={notes} />
 
       <TransitionLink
         href={`/work/${next.slug}`}

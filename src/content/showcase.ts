@@ -1,4 +1,4 @@
-import { cut, folder } from "./art";
+import { cut } from "./art";
 import type { Film, LogoEntry, Pack } from "./types";
 
 /* What the category sections on /work show. Films live in public/work/films as <id>.mp4, <id>-loop.mp4 and <id>.webp. */
@@ -11,8 +11,6 @@ export const films: (Film & { project: string })[] = [
   { id: "frylo-ganesh", title: "Bappa ka aashirwad", client: "Frylo", format: "portrait", project: "frylo-gol-mol" },
   { id: "golmol-navratri", title: "Navratri loading", client: "Frylo Gol Mol", format: "portrait", project: "frylo-gol-mol" },
 ];
-
-const [gulak, ketchup] = folder("dhaasupack", "Dhaasu packaging");
 
 export const packs: Pack[] = [
   { ...cut("pb-tub", "Pick & Bite mini khakhra tub with the Khakhra on Repeat label"), name: "Khakhra on Repeat", brand: "Pick & Bite", background: "#fff1d6" },
@@ -28,8 +26,6 @@ export const packs: Pack[] = [
   { ...cut("dhaasu-tubes", "Dhaasu First Class Tubes pack"), name: "First Class Tubes", brand: "Dhaasu", background: "#2f6fd6" },
   { ...cut("dhaasu-chilli", "Dhaasu Chilli Biscuit pack"), name: "Chilli Biscuit", brand: "Dhaasu", background: "#f0483e" },
   { ...cut("dhaasu-pasta", "Dhaasu Pasta Ka Time pack"), name: "Pasta Ka Time", brand: "Dhaasu", background: "#1f9d63" },
-  { ...gulak, name: "Magic Gulak", brand: "Dhaasu", background: "#ff5a00", flat: true },
-  { ...ketchup, name: "Ketchup Katori", brand: "Dhaasu", background: "#e0201b", flat: true },
 ];
 
 export const logos: LogoEntry[] = [

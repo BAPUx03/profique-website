@@ -3,7 +3,7 @@ import { PageHero } from "@/components/sections/shared/PageHero";
 import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 
-const intro = "Tell us what you are building. Pick a call or send a brief, whichever is easier.";
+const intro = "Tell us about your brand and what you need. Book a call or send a brief, whichever is easier for you.";
 export const metadata = pageMetadata("Contact", intro, "/contact");
 
 export default function ContactPage() {
@@ -15,7 +15,7 @@ export default function ContactPage() {
         <section id="call" className="scroll-mt-28 rounded-[24px] border border-border p-6 md:p-10 lg:col-span-5">
           <h2>Book a call.</h2>
           <p className="mt-4 text-brand-white/80">
-            Thirty minutes, no slides. Send us two or three times that suit you and we will confirm one.
+            A 30-minute talk about your project. Send us two or three times that suit you and we will confirm one.
           </p>
           {/* TODO: replace with the scheduling link or embed */}
           <a

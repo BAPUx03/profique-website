@@ -24,6 +24,6 @@ export const privacy: TitledText[] = [
 export const terms: TitledText[] = [
   { title: "Using this site", text: "You are welcome to browse the site and share links to it. Please do not copy its design or content, or use it in a way that harms the site or other visitors." },
   { title: "Work and names shown here", text: "Brand names, logos, packs and films belong to their owners. They appear here to show the design work we have done. If something should be changed or removed, tell us and we will look at it promptly." },
-  { title: "Quotes and projects", text: "Nothing on this site is a fixed offer. Scope, price and timing are agreed in writing before any work starts." },
+  { title: "Projects", text: "This site shows our work and services. The details of each project are agreed in writing before any work starts. Contact us to talk about yours." },
   { title: "Changes", text: "We update the site from time to time, and these terms may change with it." },
 ];

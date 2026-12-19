@@ -10,33 +10,33 @@ export const processPhases: ProcessPhase[] = [
   {
     index: "01",
     title: "Discover",
-    summary: "We listen before we draw. Interviews, audits and a hard look at the category you compete in.",
+    summary: "We listen before we draw. Your product, your customers and the brands you sit next to on the shelf.",
     detail:
-      "We speak with your team and your customers, then study what everyone else in the category is saying. You get an honest picture of where the brand stands today and where the open ground is.",
-    outputs: ["Stakeholder interviews", "Category audit", "Customer insight summary"],
+      "We talk with you about the product, the people who buy it and where it is sold. Then we look at what other brands in the same space are doing. You get an honest picture of where your brand stands and where it can be different.",
+    outputs: ["A conversation about your brand", "A look at your market", "A summary of what we found"],
   },
   {
     index: "02",
     title: "Define",
-    summary: "One position, one promise, one brief. Everyone agrees on the direction before design starts.",
+    summary: "One idea, one promise, one brief. We agree on the direction before any design starts.",
     detail:
-      "We turn the findings into a position you can defend. The brief is short and specific, and it becomes the yardstick for every design decision that follows.",
-    outputs: ["Brand position", "Messaging framework", "Creative brief"],
+      "We turn what we learned into one clear idea for the brand. The brief is short and specific. It also covers the scope and the timeline, so nothing comes as a surprise later.",
+    outputs: ["The main brand idea", "Scope and timeline", "A written creative brief"],
   },
   {
     index: "03",
     title: "Design",
-    summary: "We build the system in the open. Fewer options, stronger reasons and regular working sessions.",
+    summary: "You see the work early and often. Fewer options, better reasons and regular feedback.",
     detail:
-      "You see the work early and often. We test ideas where they will live, on packs, on phones and on walls, and keep only what holds up.",
-    outputs: ["Identity system", "Key applications", "Interactive prototypes"],
+      "We share ideas early and explain the thought behind each one. We try them where they will really be seen, on packs, on phones and on walls, and keep only what works there.",
+    outputs: ["Design directions", "Mock-ups on real products", "The refined final design"],
   },
   {
     index: "04",
     title: "Deliver",
-    summary: "Files, guidelines, code and training. Your team leaves with everything needed to run the brand.",
+    summary: "Final files, clear guidelines and support at launch. Everything your team and your printer need.",
     detail:
-      "We finish the details, prepare production files and build what needs building. Then we stay close through launch so the system survives contact with the real world.",
-    outputs: ["Production files", "Brand guidelines", "Launch support"],
+      "We finish the details and prepare every file for print, social media or the web. A short guide shows how to use the design, and we stay close through the launch in case something needs a change.",
+    outputs: ["Files for print and screen", "Brand guidelines", "Support at launch"],
   },
 ];

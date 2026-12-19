@@ -1,15 +1,31 @@
 "use client";
 
 import { TransitionLink } from "@/components/motion/TransitionLink";
+import { BrandFlow } from "@/components/sections/shared/BrandFlow";
 import { BrandStorySection } from "@/components/sections/shared/BrandStorySection";
-import { PosterWall } from "@/components/sections/shared/PosterWall";
 import { ROUND_BUTTON } from "@/components/ui/MediaDialog";
 import { useModal } from "@/components/ui/useModal";
+import { brandNotes } from "@/content/brand-notes";
 import type { Project } from "@/content/types";
 
 /** Full-screen view of everything made for one brand, opened from its card. */
 export function BrandGallery({ project, onClose }: { project: Project; onClose: () => void }) {
   const ref = useModal();
+  const notes = brandNotes[project.slug];
+  const facts = [
+    ["Client", project.client],
+    ["Industry", project.industry],
+    ["Our role", project.role],
+    ["Made", project.made],
+  ];
+  // The dialog closes on the same click, so the page transition is not hidden behind it
+  const fullStory = (
+    <span onClickCapture={onClose}>
+      <TransitionLink href={`/work/${project.slug}`} className="group mt-5 inline-block py-2 font-bold no-underline">
+        <span className="draw-underline">Read the full story →</span>
+      </TransitionLink>
+    </span>
+  );
 
   return (
     <dialog
@@ -33,23 +49,44 @@ export function BrandGallery({ project, onClose }: { project: Project; onClose: 
           </button>
         </div>
       </div>
-      <div className="container pb-24 pt-8">
-        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-4">
-          <p className="max-w-[56ch] text-lg text-brand-white/80">{project.summary}</p>
-          {/* The dialog closes on the same click, so the page transition is not hidden behind it */}
-          <span onClickCapture={onClose}>
-            <TransitionLink href={`/work/${project.slug}`} className="group inline-block py-2 font-bold no-underline">
-              <span className="draw-underline">Read the full story →</span>
-            </TransitionLink>
-          </span>
-        </div>
-        {project.story ? (
-          <div className="mt-8">
-            <BrandStorySection story={project.story} />
-            <h3 className="mt-16 text-[clamp(32px,4.6vw,72px)] md:mt-24">All the designs.</h3>
+      <div className="container pb-24 pt-10 md:pt-16">
+        <section aria-label={`About ${project.name}`}>
+          <p className="max-w-[22ch] font-heading text-[clamp(30px,4.4vw,68px)] font-bold leading-[1.06] tracking-[-0.035em]">{project.summary}</p>
+          <div className="mt-8 grid gap-8 md:mt-12 md:grid-cols-12 md:gap-12">
+            <div className="md:col-span-7">
+              <p className="max-w-[60ch] text-lg leading-[1.6] text-brand-white/80">{notes.about}</p>
+              {fullStory}
+            </div>
+            <dl className="grid content-start gap-4 md:col-span-5">
+              {facts.map(([label, value]) => (
+                <div key={label} className="grid grid-cols-[7rem_1fr] gap-4 border-t border-border pt-4">
+                  <dt className="text-muted">{label}</dt>
+                  <dd className="font-semibold">{value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
-        ) : null}
-        <PosterWall groups={[{ name: project.name, images: project.gallery }]} layout={project.galleryLayout} inDialog />
+        </section>
+        {project.story ? (
+          <div className="mt-12 md:mt-20">
+            <BrandStorySection story={project.story} />
+          </div>
+        ) : (
+          <section aria-label="The thinking" className="mt-12 grid gap-4 md:mt-20 md:grid-cols-2 md:gap-6">
+            {[
+              ["The challenge", project.challenge],
+              ["Our idea", project.approach],
+            ].map(([title, text]) => (
+              <div key={title} className="rounded-[24px] bg-surface p-6 md:rounded-[36px] md:p-12">
+                <h3 className="text-[clamp(26px,2.6vw,40px)]">{title}</h3>
+                <p className="mt-4 text-lg leading-[1.6] text-brand-white/80">{text}</p>
+              </div>
+            ))}
+          </section>
+        )}
+        <div className="mt-16 md:mt-28">
+          <BrandFlow project={project} inDialog />
+        </div>
       </div>
     </dialog>
   );

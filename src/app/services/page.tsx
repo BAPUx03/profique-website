@@ -2,13 +2,14 @@ import { FinalCta } from "@/components/sections/shared/FinalCta";
 import { PageHero } from "@/components/sections/shared/PageHero";
 import { TransitionLink } from "@/components/motion/TransitionLink";
 import { Accordion } from "@/components/ui/Accordion";
-import { faqs, pricing } from "@/content/company";
+import { Button } from "@/components/ui/Button";
+import { faqs, waysToWork } from "@/content/company";
 import { projects } from "@/content/projects";
 import { services } from "@/content/services";
 import type { Service } from "@/content/types";
 import { pageMetadata } from "@/lib/metadata";
 
-const intro = "Four disciplines under one roof, so the idea survives the trip from first sketch to shelf.";
+const intro = "Logo, packaging, campaigns and websites from one studio, so your brand looks and sounds the same everywhere.";
 export const metadata = pageMetadata("Services", intro, "/services");
 
 function ServiceDetail({ service }: { service: Service }) {
@@ -59,18 +60,22 @@ export default function ServicesPage() {
         />
       </section>
       <section className="container py-[clamp(72px,14vw,200px)]">
-        <h2>How we price.</h2>
+        <h2>Three ways to work with us.</h2>
         <div className="mt-12 grid gap-10 md:grid-cols-3">
-          {pricing.map((item) => (
+          {waysToWork.map((item) => (
             <div key={item.title} className="border-t border-border pt-6">
               <h3>{item.title}</h3>
               <p className="mt-3 text-brand-white/80">{item.text}</p>
             </div>
           ))}
         </div>
+        <div className="mt-12 flex flex-col items-start gap-5 border-t border-border pt-8 sm:flex-row sm:items-center sm:justify-between">
+          <p className="max-w-[44ch] text-lg text-brand-white/80">Not sure which one fits? Contact us and we will suggest the right way to begin.</p>
+          <Button href="/contact">Contact us</Button>
+        </div>
       </section>
       <section className="container pb-[clamp(72px,14vw,200px)]">
-        <h2 className="mb-10">Fair questions.</h2>
+        <h2 className="mb-10">Questions people ask.</h2>
         <Accordion
           items={faqs.map((faq, index) => ({
             id: `faq-${index + 1}`,

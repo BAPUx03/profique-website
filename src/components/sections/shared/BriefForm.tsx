@@ -5,13 +5,13 @@ import { useRef, useState, type InputHTMLAttributes, type ReactNode, type Ref } 
 import { useForm } from "react-hook-form";
 import { Button } from "@/components/ui/Button";
 import { site } from "@/content/site";
-import { briefMessage, briefSchema, budgets, projectTypes, timelines, type Brief } from "@/lib/brief";
+import { briefMessage, briefSchema, projectTypes, timelines, type Brief } from "@/lib/brief";
 import { gsap, useGSAP } from "@/lib/gsap";
 
 const STEPS: { title: string; fields: (keyof Brief)[] }[] = [
   { title: "About you", fields: ["name", "email", "company"] },
   { title: "What do you need?", fields: ["types"] },
-  { title: "Budget and timing", fields: ["budget", "timeline"] },
+  { title: "Timeline", fields: ["timeline"] },
   { title: "Your project", fields: ["message"] },
 ];
 
@@ -194,30 +194,17 @@ export function BriefForm() {
           <FieldError id="types-error" message={errors.types?.message} />
         </fieldset>
 
-        <div hidden={step !== 2}>
-          <fieldset hidden={step !== 2} {...errorProps("budget")}>
-            <legend className="font-heading text-3xl font-bold">Budget</legend>
-            <div className="mt-6 flex flex-wrap gap-3">
-              {budgets.map((budget) => (
-                <Chip key={budget} type="radio" value={budget} {...register("budget")}>
-                  {budget}
-                </Chip>
-              ))}
-            </div>
-            <FieldError id="budget-error" message={errors.budget?.message} />
-          </fieldset>
-          <fieldset hidden={step !== 2} className="mt-10" {...errorProps("timeline")}>
-            <legend className="font-heading text-3xl font-bold">Timeline</legend>
-            <div className="mt-6 flex flex-wrap gap-3">
-              {timelines.map((timeline) => (
-                <Chip key={timeline} type="radio" value={timeline} {...register("timeline")}>
-                  {timeline}
-                </Chip>
-              ))}
-            </div>
-            <FieldError id="timeline-error" message={errors.timeline?.message} />
-          </fieldset>
-        </div>
+        <fieldset hidden={step !== 2} {...errorProps("timeline")}>
+          <legend className="font-heading text-3xl font-bold">Timeline</legend>
+          <div className="mt-6 flex flex-wrap gap-3">
+            {timelines.map((timeline) => (
+              <Chip key={timeline} type="radio" value={timeline} {...register("timeline")}>
+                {timeline}
+              </Chip>
+            ))}
+          </div>
+          <FieldError id="timeline-error" message={errors.timeline?.message} />
+        </fieldset>
 
         <fieldset hidden={step !== 3}>
           <legend className="font-heading text-3xl font-bold">Your project</legend>

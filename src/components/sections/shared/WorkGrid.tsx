@@ -2,19 +2,23 @@
 
 import { useRef, useState } from "react";
 import { BrandLink } from "@/components/sections/shared/BrandLink";
+import { PrCard } from "@/components/sections/shared/PrCard";
 import { ProjectScene } from "@/components/sections/shared/ProjectScene";
 import { FilterBar } from "@/components/ui/FilterBar";
+import { prGroups } from "@/content/pr";
 import type { Project, WorkCategory } from "@/content/types";
 import { Flip, gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 
-const FILTERS: ("All" | WorkCategory)[] = ["All", "Packaging", "Posters", "Logo design", "Films"];
+const PR = "PR & marketing";
+const FILTERS: ("All" | WorkCategory | typeof PR)[] = ["All", "Packaging", PR, "Posters", "Logo design", "Films"];
 
 export function WorkGrid({ projects }: { projects: Project[] }) {
   const gridRef = useRef<HTMLUListElement>(null);
   const flipState = useRef<Flip.FlipState | null>(null);
   const [filter, setFilter] = useState("All");
   const isShown = (project: Project) => filter === "All" || project.services.some((service) => service === filter);
-  const count = projects.filter(isShown).length;
+  const showPr = filter === "All" || filter === PR;
+  const count = projects.filter(isShown).length + (showPr ? prGroups.length : 0);
 
   const changeFilter = (next: string) => {
     if (gridRef.current) flipState.current = Flip.getState(gridRef.current.children);
@@ -65,6 +69,11 @@ export function WorkGrid({ projects }: { projects: Project[] }) {
               </div>
               <p className="mt-1 text-muted">{[project.services.join(", "), `${project.gallery.length} designs`].join(" · ")}</p>
             </BrandLink>
+          </li>
+        ))}
+        {prGroups.map((group) => (
+          <li key={group.name} data-flip-id={group.name} className={showPr ? "" : "hidden"}>
+            <PrCard group={group} />
           </li>
         ))}
       </ul>

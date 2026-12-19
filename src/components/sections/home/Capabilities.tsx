@@ -56,7 +56,7 @@ function CapabilityCard({ service }: { service: Service }) {
 export function Capabilities() {
   return (
     <section className="container py-[clamp(72px,14vw,200px)]">
-      <SplitReveal as="h2" by="words" text="Four disciplines. One standard." className="mb-10 md:mb-16" />
+      <SplitReveal as="h2" by="words" text="Everything your brand needs." className="mb-10 md:mb-16" />
       <StackCards>
         {services.map((service) => (
           <CapabilityCard key={service.slug} service={service} />

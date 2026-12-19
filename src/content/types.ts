@@ -52,20 +52,38 @@ export interface Film {
 export interface BrandStory {
   theme: { main: string; ink: string; paper: string; frame: "arch" | "card" };
   title: string;
-  tagline: string;
+  /** The client's own brand line. */
+  tagline?: string;
   intro: string;
   logo: SizedImage;
   /** Finished pack: the flat label is shown as it is and wrapped around a turning tub. */
   packaging?: { title: string; text: string; label: SizedImage; tubAlt: string; details: { name: string; text: string }[] };
   chapters: { title: string; text: string; line: string; image: SizedImage }[];
   /** How the logo is put together: part + part = mark. */
-  build?: { title: string; text: string; parts: { name: string; text: string; viewBox: string; shapes: { d: string; fill: string }[] }[] };
+  build?: { title: string; text: string; parts: { name: string; text: string; image?: SizedImage; viewBox?: string; shapes?: { d: string; fill: string }[] }[] };
+  /** Logo versions, colours and lettering. */
+  guide?: {
+    title: string;
+    text: string;
+    versions: { name: string; text: string; background: string; light?: boolean }[];
+    colours: { name: string; hex: string; text: string }[];
+    type: { name: string; text: string };
+  };
   /** Logo directions that were explored. */
-  options?: { title: string; text: string; items: { name: string; text: string; image: SizedImage; background: string }[] };
+  options?: { title: string; text: string; items: { name: string; text: string; image: SizedImage; background: string; /** The picture covers its whole tile. */ fill?: boolean }[] };
   mascot?: { title: string; text: string; poses: { name: string; text: string; image: SizedImage }[] };
   voice?: { title: string; lines: { name: string; quote: string; text: string }[] };
   /** Where the work stands today. */
   now?: { title: string; text: string };
+}
+
+/** One step of a project: a title, a few words and the pieces that belong together. */
+export interface FlowPart {
+  title: string;
+  text: string;
+  images: SizedImage[];
+  /** "grid" for pieces of one size, "wide" for landscape pages. */
+  layout: "grid" | "wide";
 }
 
 export interface Project {
@@ -86,8 +104,9 @@ export interface Project {
   posters?: SizedImage[];
   /** Set when the studio built the whole brand. It gets its own animated banner and a story section. */
   story?: BrandStory;
-  /** "portrait" flows posters in columns, "wide" stacks landscape pages two by two. */
-  galleryLayout: "portrait" | "wide";
+  /** Everything made for the brand, in order: packs and identity first, then posters. */
+  flow: FlowPart[];
+  /** All pieces of the flow in one list. */
   gallery: SizedImage[];
 }
 
@@ -95,8 +114,6 @@ export interface Pack extends SizedImage {
   name: string;
   brand: string;
   background: string;
-  /** Flat artwork fills its card, a cut-out pack floats in it. */
-  flat?: boolean;
 }
 
 export interface LogoEntry extends SizedImage {

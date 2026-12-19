@@ -74,7 +74,7 @@ export const brandNotes: Record<string, BrandNotes> = {
   },
   dhaasu: {
     about:
-      "Dhaasu is a snack brand from the La Gajjar Group, made for quick choices at the neighbourhood shop. Most packs cost ₹5, and many hide a small free gift.",
+      "Dhaasu is a snack brand from the La Gajjar Group, made for quick choices at the neighbourhood shop. Many packs hide a small free gift.",
     character: ["Loud", "Lucky", "Full of games"],
     colourNote: "Every flavour owns one strong colour, so a child can ask for a pack without reading its name.",
     colours: [
@@ -88,8 +88,8 @@ export const brandNotes: Record<string, BrandNotes> = {
     ideas: [
       { kind: "Poster", title: "Catch the luck", text: "Lucky Draw sits inside a claw machine. Everyone knows the feeling of almost winning." },
       { kind: "Poster", title: "Dive for the treasure", text: "Jalpari becomes an underwater maze with jewels along the way, because the gift inside is jewellery." },
-      { kind: "Pack", title: "Magic Gulak", text: "A clay piggy bank and a shower of coins. The pack tells a small story about saving up." },
-      { kind: "Pack", title: "Ketchup Katori", text: "The snack is shaped like a little bowl, so the front shows exactly what to do with the free ketchup." },
+      { kind: "Pack", title: "Jalpari FunRolls", text: "A mermaid on hot pink, because the surprise inside is jewellery. The picture tells you before the words do." },
+      { kind: "Pack", title: "Snack Sticks", text: "A whistle, a policeman and the line “Seeti bajake”. The free whistle becomes the whole idea of the pack." },
     ],
   },
   revolt: {
@@ -132,7 +132,7 @@ export const brandNotes: Record<string, BrandNotes> = {
     ],
   },
   "sky-choice": {
-    about: "Sky Choice International guides people who want to study, work or travel abroad, from the first question to the flight.",
+    about: "Sky Choice International is a visa consultancy that guides people who want to study, work or travel abroad. It also plans trips, books hotels and puts together holiday packages.",
     character: ["Trusted", "Forward", "Open"],
     colourNote: "Two blues, one for the sky and one for the uniform of people you can trust.",
     colours: [

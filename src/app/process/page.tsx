@@ -5,7 +5,7 @@ import { ProcessTrack } from "@/components/sections/shared/ProcessTrack";
 import { processPhases } from "@/content/process";
 import { pageMetadata } from "@/lib/metadata";
 
-const intro = "A clear path from first conversation to launch. You always know what is happening and what comes next.";
+const intro = "Four clear steps from the first conversation to the launch. You always know what is happening and what comes next.";
 export const metadata = pageMetadata("Process", intro, "/process");
 
 export default function ProcessPage() {

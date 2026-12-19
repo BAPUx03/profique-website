@@ -195,9 +195,7 @@
     [1600,1000,"Colour palette from the Indian kitchen"],
     [1600,1000,"Channel banner and Instagram card"]
   ],
-  "dhaasupack": [
-    [612,896,"Magic Gulak pack front"],
-    [632,896,"Ketchup Katori pack front"],
+  "dhaasupacks": [
     [900,1200,"Cornpuff pack front"],
     [900,1200,"Jalpari FunRolls pack front"],
     [900,1200,"Snack Sticks pack front"],

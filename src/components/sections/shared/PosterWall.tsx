@@ -17,9 +17,18 @@ export interface PosterGroup {
 
 interface PosterWallProps {
   groups: PosterGroup[];
-  layout?: "portrait" | "wide";
+  /** "portrait" flows mixed sizes in columns, "grid" lines up pieces of one size, "wide" is for landscape pages. */
+  layout?: "portrait" | "grid" | "wide";
   /** Inside a dialog the page does not scroll, so the images come in at once instead of on scroll. */
   inDialog?: boolean;
+}
+
+/** Columns on larger screens that leave no short last row. */
+function gridColumns(count: number) {
+  if (count % 3 === 0) return "md:grid-cols-3";
+  if (count % 4 === 0) return "md:grid-cols-4";
+  if (count % 5 === 0) return "md:grid-cols-5";
+  return "md:grid-cols-3";
 }
 
 /** Posters shown first on phones when the wall holds several brands. */
@@ -68,7 +77,11 @@ export function PosterWall({ groups, layout = "portrait", inDialog = false }: Po
       {note ? <p className="mt-8 max-w-[56ch] text-lg text-brand-white/80">{note}</p> : null}
       <ul
         key={selected}
-        className={`mt-10 ${layout === "portrait" ? "columns-2 gap-4 md:columns-3 md:gap-6 xl:columns-4" : "grid items-start gap-4 md:grid-cols-2 md:gap-6"}`}
+        className={`mt-10 ${
+          layout === "portrait"
+            ? "columns-2 gap-4 md:columns-3 md:gap-6 xl:columns-4"
+            : `grid items-start gap-4 md:gap-6 ${layout === "grid" ? `grid-cols-2 ${gridColumns(images.length)}` : images.length > 1 ? "md:grid-cols-2" : ""}`
+        }`}
       >
         {images.map((image, index) => (
           <li key={image.src} data-art className={`${layout === "portrait" ? "mb-4 break-inside-avoid md:mb-6" : ""} ${shortened && index >= PHONE_START ? "max-md:hidden" : ""}`}>
@@ -83,7 +96,7 @@ export function PosterWall({ groups, layout = "portrait", inDialog = false }: Po
                 alt={image.alt}
                 width={image.width}
                 height={image.height}
-                sizes={layout === "portrait" ? "(min-width: 1280px) 24vw, (min-width: 768px) 32vw, 48vw" : "(min-width: 768px) 48vw, 96vw"}
+                sizes={layout === "wide" ? `(min-width: 768px) ${images.length > 1 ? 48 : 92}vw, 96vw` : "(min-width: 1280px) 30vw, (min-width: 768px) 32vw, 48vw"}
                 className="h-auto w-full transition-[scale] duration-reveal ease-brand group-hover:scale-[1.04]"
               />
             </button>

@@ -6,7 +6,7 @@ import { TurningTub } from "@/components/sections/shared/TurningTub";
 import type { BrandStory, SizedImage } from "@/content/types";
 
 const PANEL = "overflow-hidden rounded-[24px] p-6 md:rounded-[36px] md:p-14";
-const TITLE = "text-[clamp(32px,4.6vw,72px)] leading-[1.02] tracking-[-0.035em]";
+const TITLE = "text-balance text-[clamp(32px,4.6vw,72px)] leading-[1.02] tracking-[-0.035em]";
 const TEXT = "text-lg leading-[1.6]";
 const MAIN = "bg-(--story-main) text-(--story-ink)";
 const PAPER = "bg-(--story-paper) text-(--story-ink)";
@@ -33,7 +33,7 @@ function Opening({ title, text }: { title: string; text: string }) {
  */
 export function BrandStorySection({ story }: { story: BrandStory }) {
   const rootRef = useRef<HTMLDivElement>(null);
-  const { theme, build, options, mascot, packaging, voice, now } = story;
+  const { theme, build, guide, options, mascot, packaging, voice, now } = story;
   const arch = theme.frame === "arch";
 
   useEffect(() => {
@@ -55,8 +55,8 @@ export function BrandStorySection({ story }: { story: BrandStory }) {
       <section className={`${PANEL} ${MAIN} grid items-center gap-10 md:grid-cols-2 ${arch ? "pb-0 md:pb-0" : ""}`}>
         <div className={`pf-appear ${arch ? "md:pb-14" : ""}`}>
           <h3 className="text-[clamp(44px,7vw,108px)] leading-[0.95] tracking-[-0.04em]">{story.title}</h3>
-          <p className="mt-6 font-heading text-[clamp(20px,2vw,30px)] font-bold">“{story.tagline}”</p>
-          <p className={`mt-4 max-w-[46ch] ${TEXT}`}>{story.intro}</p>
+          {story.tagline ? <p className="mt-6 font-heading text-[clamp(20px,2vw,30px)] font-bold">“{story.tagline}”</p> : null}
+          <p className={`mt-5 max-w-[46ch] ${TEXT}`}>{story.intro}</p>
         </div>
         <div
           className={`pf-appear mx-auto flex flex-col items-center justify-center bg-(--story-paper) px-[12%] ${
@@ -64,7 +64,7 @@ export function BrandStorySection({ story }: { story: BrandStory }) {
           }`}
         >
           <Picture image={story.logo} sizes="(min-width: 768px) 36vw, 70vw" className="h-auto w-full" />
-          <p className="mt-5 text-center font-semibold">{story.tagline}</p>
+          {story.tagline ? <p className="mt-5 text-center font-semibold">{story.tagline}</p> : null}
         </div>
       </section>
 
@@ -125,16 +125,57 @@ export function BrandStorySection({ story }: { story: BrandStory }) {
                     {index === build.parts.length - 1 ? "=" : "+"}
                   </span>
                 ) : null}
-                <svg viewBox={part.viewBox} role="img" aria-label={part.name} className="mx-auto h-44 w-full md:h-56">
-                  {part.shapes.map((shape) => (
-                    <path key={shape.d} d={shape.d} fill={shape.fill} />
-                  ))}
-                </svg>
+                {part.image ? (
+                  <Picture image={part.image} sizes="(min-width: 768px) 26vw, 80vw" className="h-44 w-full object-contain md:h-56" />
+                ) : (
+                  <svg viewBox={part.viewBox} role="img" aria-label={part.name} className="mx-auto h-44 w-full md:h-56">
+                    {part.shapes?.map((shape) => (
+                      <path key={shape.d} d={shape.d} fill={shape.fill} />
+                    ))}
+                  </svg>
+                )}
                 <h4 className="mt-6 font-heading text-2xl font-bold">{part.name}</h4>
                 <p className="mt-1 leading-[1.5]">{part.text}</p>
               </li>
             ))}
           </ol>
+        </section>
+      ) : null}
+
+      {guide ? (
+        <section className={`${PANEL} ${INK}`}>
+          <Opening title={guide.title} text={guide.text} />
+          <ul className="mt-10 grid gap-8 md:mt-14 md:grid-cols-3 md:gap-6">
+            {guide.versions.map((version) => (
+              <li key={version.name} className="pf-appear">
+                <div className="grid aspect-[4/3] place-items-center rounded-[20px] border border-(--story-paper)/25 px-[10%] md:rounded-[28px]" style={{ background: version.background }}>
+                  <Picture image={story.logo} sizes="(min-width: 768px) 24vw, 72vw" className={`h-auto w-full ${version.light ? "brightness-0 invert" : ""}`} />
+                </div>
+                <h4 className="mt-5 font-heading text-2xl font-bold">{version.name}</h4>
+                <p className="mt-1 leading-[1.5]">{version.text}</p>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-12 grid gap-10 md:mt-16 md:grid-cols-2 md:gap-12">
+            <ul className="pf-appear grid content-start gap-5">
+              {guide.colours.map((colour) => (
+                <li key={colour.name} className="flex items-center gap-5">
+                  <span aria-hidden="true" className="size-20 shrink-0 rounded-[18px] border border-(--story-paper)/40 md:size-24" style={{ background: colour.hex }} />
+                  <span>
+                    <span className="block font-heading text-xl font-bold">
+                      {colour.name} <span className="font-body text-[15px] font-normal tabular-nums opacity-80">{colour.hex}</span>
+                    </span>
+                    <span className="mt-1 block leading-[1.5]">{colour.text}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+            <div className="pf-appear border-t border-(--story-paper)/35 pt-5 md:border-l md:border-t-0 md:pl-12 md:pt-0">
+              <p className="font-semibold">Lettering</p>
+              <h4 className="mt-2 font-heading text-[clamp(30px,3.6vw,56px)] font-bold leading-[1.04] tracking-[-0.035em]">{guide.type.name}</h4>
+              <p className={`mt-4 max-w-[44ch] ${TEXT}`}>{guide.type.text}</p>
+            </div>
+          </div>
         </section>
       ) : null}
 
@@ -144,7 +185,7 @@ export function BrandStorySection({ story }: { story: BrandStory }) {
           <ul className="mt-10 grid gap-8 md:mt-14 md:grid-cols-3 md:gap-6">
             {options.items.map((item) => (
               <li key={item.name} className="pf-appear">
-                <div className="grid aspect-[4/3] place-items-center rounded-[20px] px-[12%] md:rounded-[28px]" style={{ background: item.background }}>
+                <div className={`grid aspect-[4/3] place-items-center overflow-hidden rounded-[20px] md:rounded-[28px] ${item.fill ? "" : "px-[12%]"}`} style={{ background: item.background }}>
                   <Picture image={item.image} sizes="(min-width: 768px) 24vw, 70vw" className="h-auto w-full" />
                 </div>
                 <h4 className="mt-5 font-heading text-2xl font-bold">{item.name}</h4>

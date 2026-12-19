@@ -5,7 +5,7 @@ import { perks, roles, type Role } from "@/content/company";
 import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 
-const intro = "We hire slowly and trust quickly. If you care about the details, we should talk.";
+const intro = "For designers, editors and writers who care about the details and want to see their work out in the world.";
 export const metadata = pageMetadata("Careers", intro, "/careers");
 
 function RoleDetail({ role }: { role: Role }) {
@@ -52,7 +52,7 @@ export default function CareersPage() {
         <h2 className="mb-10">Open roles.</h2>
         {roles.length === 0 ? (
           <p className="max-w-[48ch] text-lg text-brand-white/80">
-            No open roles right now. If your work is good, send it anyway to{" "}
+            There are no open roles right now, but we are always happy to see good work. Send your portfolio to{" "}
             <a href={`mailto:${site.email}?subject=Portfolio`} data-cursor="link">
               {site.email}
             </a>

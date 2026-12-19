@@ -14,6 +14,9 @@ import { site } from "@/content/site";
 
 export const metadata = { alternates: { canonical: "/" } };
 
+/** Films on the home page. All of them are on /work. */
+const HOME_FILMS = ["revolt-ad", "dhaasu-ad"];
+
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -35,7 +38,7 @@ export default function HomePage() {
       <Recognition />
       <Manifesto />
       <SelectedWork />
-      <FilmShowcase title="Ads that move." intro="Tap any film to watch it with sound." groups={[{ name: "All", films: films.filter((film) => film.format === "landscape") }]} />
+      <FilmShowcase title="Ads that move." intro="Tap any film to watch it with sound." groups={[{ name: "All", films: films.filter((film) => HOME_FILMS.includes(film.id)) }]} />
       <PosterMarquee />
       <ReelShowcase />
       <Capabilities />

@@ -1,6 +1,6 @@
 import type { NavItem, Social } from "./types";
 
-/* Site-wide settings. Contact details come from the studio's client portfolio PDF. */
+/* Site-wide settings. The phone number comes from the studio's client portfolio PDF. */
 
 export const site = {
   name: "PROFIQUE",
@@ -11,9 +11,9 @@ export const site = {
   /** The brand line, used in the hero, the home page title and the social image. */
   tagline: "Make it unmistakable.",
   description:
-    "PROFIQUE is a brand and creative studio in India. Packaging, posters, logos, films and websites for food, snack and drinks brands, and for anyone who wants to be noticed.",
+    "PROFIQUE is a brand and creative studio in India. We design logos, packaging, posters, films and websites for food, snack and drinks brands, and for anyone who wants to be noticed.",
   heroStatement: "Packaging, posters, logos and films for brands that want to be noticed, picked up and remembered.",
-  email: "pruthvirajsinh.biz@gmail.com",
+  email: "connect@profique.in",
   phone: "+91 70165 92727",
   whatsapp: "https://wa.me/917016592727",
   // TODO: replace with the full studio address
@@ -50,4 +50,4 @@ export const brands: string[] = [
 ];
 
 export const manifesto =
-  "We do not treat design as decoration. Every pack, poster and film is built around what people need to notice, understand and do next.";
+  "Good design is not decoration. Every pack, poster and film we make helps people notice a brand, understand it and choose it.";

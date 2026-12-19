@@ -18,10 +18,10 @@ export const metadata = pageMetadata("Work", intro, "/work");
 const CATEGORIES = [
   ["Brands", "brands"],
   ["Packaging", "packaging"],
+  ["PR & marketing", "pr-marketing"],
   ["Posters", "posters"],
   ["Logo design", "logo-design"],
   ["Films", "films"],
-  ["PR & marketing", "pr-marketing"],
   ["Reels", "reels"],
 ];
 
@@ -67,6 +67,11 @@ export default function WorkPage() {
         </p>
         <PackShelf packs={packs} />
       </section>
+      <section id="pr-marketing" className={SECTION}>
+        <SplitReveal as="h2" by="words" text="Seen, heard and talked about." />
+        <p className={INTRO}>PR and marketing for people, companies and public life. Choose a client to see the reels we made for them.</p>
+        <PrShowcase />
+      </section>
       <section id="posters" className={SECTION}>
         <SplitReveal as="h2" by="words" text="One idea at a time." />
         <p className={`${INTRO} mb-10`}>
@@ -80,11 +85,6 @@ export default function WorkPage() {
         <LogoWall logos={logos} />
       </section>
       <FilmShowcase id="films" title="Ads that move." intro="Launch films, brand films and festive greetings. Choose a brand, then tap a film to watch it with sound." groups={filmGroups} />
-      <section id="pr-marketing" className={SECTION}>
-        <SplitReveal as="h2" by="words" text="Seen, heard and talked about." />
-        <p className={INTRO}>PR and marketing for people, companies and public life. Choose a client to see the reels we made for them.</p>
-        <PrShowcase />
-      </section>
       <div id="reels" className="scroll-mt-20">
         <ReelShowcase />
       </div>
