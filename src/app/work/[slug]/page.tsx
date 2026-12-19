@@ -94,7 +94,7 @@ export default async function CaseStudyPage({ params }: CaseStudyProps) {
       {project.posters ? null : <BrandColours notes={notes} />}
       <BrandIdeas notes={notes} />
 
-      {projectFilms.length > 0 ? <FilmShowcase title="On screen." intro="Tap any film to watch it with sound." films={projectFilms} /> : null}
+      {projectFilms.length > 0 ? <FilmShowcase title="On screen." intro="Tap any film to watch it with sound." groups={[{ name: project.name, films: projectFilms }]} /> : null}
 
       <section aria-labelledby="gallery-title" className="container pb-[clamp(72px,14vw,200px)]">
         <h2 id="gallery-title">{project.posters ? "The posters." : "The work."}</h2>

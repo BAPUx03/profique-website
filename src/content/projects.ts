@@ -19,6 +19,35 @@ const pick = (name: Parameters<typeof folder>[0], label: string, numbers: number
 
 export const projects: Project[] = [
   {
+    slug: "pick-and-bite",
+    name: "Pick & Bite",
+    client: "Pick & Bite",
+    year: 2026,
+    industry: "Healthy snacks",
+    role: "Brand story, identity, packaging",
+    services: ["Logo design", "Packaging"],
+    summary: "A choosy bear, an orange door and a pantry full of favourites.",
+    challenge:
+      "Pick & Bite is for people who choose with care and eat with pleasure. It needed a face and a story that could carry makhana, khakhra and whatever comes next.",
+    approach:
+      "We wrote the story first. A bear who is hard to impress keeps an almost empty cupboard, then fills it with things worth coming back to. When visitors keep asking what he would pick, he paints his door orange and opens the pantry. Every brand element comes from that story: the bear, the doorway frame, the shelf pattern and the line “Goodness worth a bite”.",
+    made: "The character story, logo, colour and type system, mascot poses, five pack colour options, three ragi chips pack concepts and shelf signage.",
+    scene: {
+      background: "linear-gradient(115deg, #ff8a45 0%, #ff6a1c 100%)",
+      ink: "#4b2038",
+      pattern: "rings",
+      items: place([
+        ["pb-can-green", 12, 8, 66, -8, 0.8],
+        ["pb-pouch-blue", 27, 2, 76, -5, 1.2, 12],
+        ["pb-pouch-green", 73, 2, 76, 5, 1.2, 88],
+        ["pb-can-violet", 88, 8, 66, 8, 0.8],
+        ["pb-logo", 50, 20, 58, 0, 1.7, 50],
+      ]),
+    },
+    galleryLayout: "wide",
+    gallery: folder("pickbite", "Pick & Bite"),
+  },
+  {
     slug: "krinks",
     name: "Krinks Originals",
     client: "Krinks Originals",
@@ -100,7 +129,7 @@ export const projects: Project[] = [
       "Product-only promotion was hiding the strongest offer. What really catches attention is the free gift inside the pack.",
     approach:
       "We moved to gift-first communication with bright pop colour. Each flavour became a game: a claw machine for Lucky Draw, a treasure maze for Jalpari, a bowling lane for Cornpuff. Bolder portrait posters speak to older teens.",
-    made: "A poster system across the range, films for launch and festivals, and pack artwork for Magic Gulak and Ketchup Katori.",
+    made: "A poster system across the range, films for launch and festivals, and pack artwork for flavours from Cornpuff and Jalpari to Magic Gulak and Ketchup Katori.",
     scene: {
       background: "linear-gradient(115deg, #f7262d 0%, #c20f3a 100%)",
       ink: "#ffd400",
@@ -138,35 +167,6 @@ export const projects: Project[] = [
     galleryLayout: "portrait",
     posters: pick("revolt", "Revolt poster", [4, 2, 1, 3, 9]),
     gallery: folder("revolt", "Revolt poster"),
-  },
-  {
-    slug: "pick-and-bite",
-    name: "Pick & Bite",
-    client: "Pick & Bite",
-    year: 2026,
-    industry: "Healthy snacks",
-    role: "Brand story, identity, packaging",
-    services: ["Logo design", "Packaging"],
-    summary: "A choosy bear, an orange door and a pantry full of favourites.",
-    challenge:
-      "Pick & Bite is for people who choose with care and eat with pleasure. It needed a face and a story that could carry makhana, khakhra and whatever comes next.",
-    approach:
-      "We wrote the story first. A bear who is hard to impress keeps an almost empty cupboard, then fills it with things worth coming back to. When visitors keep asking what he would pick, he paints his door orange and opens the pantry. Every brand element comes from that story: the bear, the doorway frame, the shelf pattern and the line “Goodness worth a bite”.",
-    made: "The character story, logo, colour and type system, mascot poses, five pack colour options, three ragi chips pack concepts and shelf signage.",
-    scene: {
-      background: "linear-gradient(115deg, #ff8a45 0%, #ff6a1c 100%)",
-      ink: "#4b2038",
-      pattern: "rings",
-      items: place([
-        ["pb-can-green", 12, 8, 66, -8, 0.8],
-        ["pb-pouch-blue", 27, 2, 76, -5, 1.2, 12],
-        ["pb-pouch-green", 73, 2, 76, 5, 1.2, 88],
-        ["pb-can-violet", 88, 8, 66, 8, 0.8],
-        ["pb-logo", 50, 20, 58, 0, 1.7, 50],
-      ]),
-    },
-    galleryLayout: "wide",
-    gallery: folder("pickbite", "Pick & Bite"),
   },
   {
     slug: "sky-choice",

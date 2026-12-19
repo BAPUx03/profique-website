@@ -12,7 +12,7 @@ export default function ProcessPage() {
   return (
     <main>
       <PageHero title="Process" intro={intro} />
-      <ProcessTrack index="01" />
+      <ProcessTrack />
       <section className="container py-[clamp(72px,14vw,200px)]">
         <h2 className="mb-16">What happens in each phase.</h2>
         <PhaseTimeline phases={processPhases} />

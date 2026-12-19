@@ -7,7 +7,6 @@ import { PageHero } from "@/components/sections/shared/PageHero";
 import { PosterWall } from "@/components/sections/shared/PosterWall";
 import { ReelShowcase } from "@/components/sections/shared/ReelShowcase";
 import { WorkGrid } from "@/components/sections/shared/WorkGrid";
-import { SectionLabel } from "@/components/ui/SectionLabel";
 import { projects } from "@/content/projects";
 import { films, logos, packs } from "@/content/showcase";
 import { pageMetadata } from "@/lib/metadata";
@@ -27,6 +26,10 @@ const CATEGORIES = [
 const posterGroups = projects
   .filter((project) => project.services.includes("Posters"))
   .map((project) => ({ name: project.name, note: project.summary, images: project.gallery.filter((image) => image.alt.includes("poster")) }));
+
+const filmGroups = projects
+  .map((project) => ({ name: project.name, films: films.filter((film) => film.project === project.slug) }))
+  .filter((group) => group.films.length > 0);
 
 const SECTION = "container scroll-mt-20 py-[clamp(64px,11vw,160px)]";
 
@@ -56,30 +59,27 @@ export default function WorkPage() {
         <WorkGrid projects={projects} />
       </div>
       <section id="packaging" className={SECTION}>
-        <SectionLabel index="01">Packaging</SectionLabel>
-        <SplitReveal as="h2" by="words" text="Made to be picked up." className="mt-6" />
+        <SplitReveal as="h2" by="words" text="Made to be picked up." />
         <p className={INTRO}>
-          A pack has a few seconds on the shelf. We make the product clear, the flavour easy to find and the whole range feel like one family.
+          A pack has a few seconds on the shelf. We make the product clear, the flavour easy to find and the whole range feel like one family. Choose a brand to see its packs.
         </p>
         <PackShelf packs={packs} />
       </section>
       <section id="posters" className={SECTION}>
-        <SectionLabel index="02">Posters</SectionLabel>
-        <SplitReveal as="h2" by="words" text="One idea at a time." className="mt-6" />
+        <SplitReveal as="h2" by="words" text="One idea at a time." />
         <p className={`${INTRO} mb-10`}>
           Every poster starts with a single thought and one clear picture. Choose a brand to see how its campaign works as a set.
         </p>
         <PosterWall groups={posterGroups} />
       </section>
       <section id="logo-design" className={SECTION}>
-        <SectionLabel index="03">Logo design</SectionLabel>
-        <SplitReveal as="h2" by="words" text="Marks with a reason." className="mt-6" />
+        <SplitReveal as="h2" by="words" text="Marks with a reason." />
         <p className={INTRO}>A good logo can be explained in one sentence. Here is the thought behind each of these.</p>
         <LogoWall logos={logos} />
       </section>
-      <FilmShowcase id="films" index="04" title="Ads that move." intro="Launch films, brand films and festive greetings. Tap any one to watch it with sound." films={films} />
+      <FilmShowcase id="films" title="Ads that move." intro="Launch films, brand films and festive greetings. Choose a brand, then tap a film to watch it with sound." groups={filmGroups} />
       <div id="reels" className="scroll-mt-20">
-        <ReelShowcase index="05" />
+        <ReelShowcase />
       </div>
       <FinalCta />
     </main>

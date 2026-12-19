@@ -1,12 +1,13 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { RevealItems } from "@/components/motion/RevealItems";
 import { SplitReveal } from "@/components/motion/SplitReveal";
-import { SectionLabel } from "@/components/ui/SectionLabel";
+import { FilterBar } from "@/components/ui/FilterBar";
 import { LoopingVideo } from "@/components/ui/LoopingVideo";
 import { MediaDialog } from "@/components/ui/MediaDialog";
 import type { Film } from "@/content/types";
+import { ScrollTrigger, useGSAP } from "@/lib/gsap";
 
 const filmPath = (id: string, suffix: string) => `/work/films/${id}${suffix}`;
 
@@ -42,29 +43,44 @@ function FilmCard({ film, onOpen }: { film: Film; onOpen: () => void }) {
   );
 }
 
-interface FilmShowcaseProps {
+export interface FilmGroup {
+  name: string;
   films: Film[];
+}
+
+interface FilmShowcaseProps {
+  /** With several groups, a filter picks the brand. */
+  groups: FilmGroup[];
   title: string;
   intro?: string;
-  index?: string;
   id?: string;
 }
 
 /** Silent previews play by themselves. A tap opens the full film with sound. */
-export function FilmShowcase({ films, title, intro, index, id }: FilmShowcaseProps) {
+export function FilmShowcase({ groups, title, intro, id }: FilmShowcaseProps) {
+  const rootRef = useRef<HTMLElement>(null);
+  const [selected, setSelected] = useState(groups[0].name);
+  const { films } = groups.find((group) => group.name === selected) ?? groups[0];
   const [openIndex, setOpenIndex] = useState<number | null>(null);
   const open = openIndex === null ? null : films[openIndex];
   const landscape = films.filter((film) => film.format === "landscape");
   const portrait = films.filter((film) => film.format === "portrait");
   const card = (film: Film) => <FilmCard film={film} onOpen={() => setOpenIndex(films.indexOf(film))} />;
 
+  // Brands have different numbers of films, so everything below has to be measured again.
+  useGSAP(() => ScrollTrigger.refresh(), { scope: rootRef, dependencies: [selected] });
+
   return (
-    <section id={id} className="container scroll-mt-20 py-[clamp(64px,11vw,160px)]">
-      {index ? <SectionLabel index={index}>Films</SectionLabel> : null}
-      <SplitReveal as="h2" by="words" text={title} className={index ? "mt-6" : ""} />
+    <section ref={rootRef} id={id} className="container scroll-mt-20 py-[clamp(64px,11vw,160px)]">
+      <SplitReveal as="h2" by="words" text={title} />
       {intro ? <p className="mt-4 max-w-[48ch] text-brand-white/80">{intro}</p> : null}
+      {groups.length > 1 ? (
+        <div className="mt-10">
+          <FilterBar label="Choose a brand for films" options={groups.map((group) => group.name)} value={selected} onChange={setSelected} />
+        </div>
+      ) : null}
       {landscape.length > 0 ? (
-        <RevealItems className="mt-10 grid gap-x-6 gap-y-8 md:mt-12 md:grid-cols-2 md:gap-y-10">
+        <RevealItems key={`${selected}-wide`} className="mt-10 grid gap-x-6 gap-y-8 md:mt-12 md:grid-cols-2 md:gap-y-10">
           {landscape.map((film, position) => (
             <li key={film.id} className={position === 0 && landscape.length % 2 === 1 ? "md:col-span-2" : ""}>
               {card(film)}
@@ -73,7 +89,7 @@ export function FilmShowcase({ films, title, intro, index, id }: FilmShowcasePro
         </RevealItems>
       ) : null}
       {portrait.length > 0 ? (
-        <RevealItems className="pf-rail mt-10 md:grid md:grid-cols-3 md:gap-x-6 md:gap-y-10">
+        <RevealItems key={`${selected}-tall`} className="pf-rail mt-10 md:grid md:grid-cols-3 md:gap-x-6 md:gap-y-10">
           {portrait.map((film) => (
             <li key={film.id} className="max-md:w-[62vw]">
               {card(film)}

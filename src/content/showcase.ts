@@ -15,12 +15,20 @@ export const films: (Film & { project: string })[] = [
 const [gulak, ketchup] = folder("dhaasupack", "Dhaasu packaging");
 
 export const packs: Pack[] = [
-  { ...cut("pb-pouch-blue", "Pick & Bite makhana pouch in yellow and cobalt"), name: "Makhana pouch", brand: "Pick & Bite", background: "#1746c4" },
+  { ...cut("pb-pouch-blue", "Pick & Bite makhana pouch in yellow and cobalt"), name: "Makhana, cobalt", brand: "Pick & Bite", background: "#1746c4" },
+  { ...cut("pb-can-green", "Pick & Bite mini khakhra canister in yellow and teal"), name: "Mini khakhra, teal", brand: "Pick & Bite", background: "#0b5d55" },
+  { ...cut("pb-ragi", "Pick & Bite ragi chips pouch, concept one"), name: "Ragi chips", brand: "Pick & Bite", background: "#5b2bb0" },
+  { ...cut("pb-can-blue", "Pick & Bite mini khakhra canister in cobalt"), name: "Mini khakhra, cobalt", brand: "Pick & Bite", background: "#ffc21a" },
+  { ...cut("pb-pouch-green", "Pick & Bite makhana pouch in teal and yellow"), name: "Makhana, teal", brand: "Pick & Bite", background: "#ffe7b3" },
+  { ...cut("pb-pouch-violet", "Pick & Bite makhana pouch in mango and violet"), name: "Makhana, violet", brand: "Pick & Bite", background: "#2c1250" },
+  { ...cut("dhaasu-cornpuff", "Dhaasu Cornpuff pack"), name: "Cornpuff", brand: "Dhaasu", background: "#ffb53d" },
+  { ...cut("dhaasu-jalpari", "Dhaasu Jalpari FunRolls pack"), name: "Jalpari FunRolls", brand: "Dhaasu", background: "#ffd1e6" },
+  { ...cut("dhaasu-sticks", "Dhaasu Snack Sticks pack"), name: "Snack Sticks", brand: "Dhaasu", background: "#ffd400" },
+  { ...cut("dhaasu-tubes", "Dhaasu First Class Tubes pack"), name: "First Class Tubes", brand: "Dhaasu", background: "#2f6fd6" },
+  { ...cut("dhaasu-chilli", "Dhaasu Chilli Biscuit pack"), name: "Chilli Biscuit", brand: "Dhaasu", background: "#f0483e" },
+  { ...cut("dhaasu-pasta", "Dhaasu Pasta Ka Time pack"), name: "Pasta Ka Time", brand: "Dhaasu", background: "#1f9d63" },
   { ...gulak, name: "Magic Gulak", brand: "Dhaasu", background: "#ff5a00", flat: true },
-  { ...cut("pb-ragi", "Pick & Bite ragi chips pouch, concept one"), name: "Ragi chips, concept one", brand: "Pick & Bite", background: "#5b2bb0" },
-  { ...cut("pb-can-green", "Pick & Bite mini khakhra canister in yellow and teal"), name: "Mini khakhra canister", brand: "Pick & Bite", background: "#0b5d55" },
   { ...ketchup, name: "Ketchup Katori", brand: "Dhaasu", background: "#e0201b", flat: true },
-  { ...cut("pb-pouch-violet", "Pick & Bite makhana pouch in mango and violet"), name: "Makhana, violet option", brand: "Pick & Bite", background: "#2c1250" },
 ];
 
 export const logos: LogoEntry[] = [

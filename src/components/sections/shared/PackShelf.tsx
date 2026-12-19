@@ -1,13 +1,16 @@
 "use client";
 
 import Image from "next/image";
-import { useRef } from "react";
+import { useRef, useState } from "react";
+import { FilterBar } from "@/components/ui/FilterBar";
 import type { Pack } from "@/content/types";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 
-/** Packs on coloured cards. They rise in as a row and lean forward on hover. */
+/** Packs on coloured cards, one brand at a time. They rise in as a row and lean forward on hover. */
 export function PackShelf({ packs }: { packs: Pack[] }) {
-  const rootRef = useRef<HTMLUListElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const brands = [...new Set(packs.map((pack) => pack.brand))];
+  const [brand, setBrand] = useState(brands[0]);
 
   useGSAP(
     () => {
@@ -20,13 +23,17 @@ export function PackShelf({ packs }: { packs: Pack[] }) {
           onEnter: (items) => gsap.to(items, { opacity: 1, y: 0, rotate: 0, duration: 1, ease: "brand", stagger: 0.09 }),
         });
       });
+      // Brands have different numbers of packs, so everything below has to be measured again.
+      ScrollTrigger.refresh();
     },
-    { scope: rootRef },
+    { scope: rootRef, dependencies: [brand], revertOnUpdate: true },
   );
 
   return (
-    <ul ref={rootRef} className="mt-12 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 md:gap-x-6 md:gap-y-10">
-      {packs.map((pack) => (
+    <div ref={rootRef} className="mt-10">
+      <FilterBar label="Choose a brand for packaging" options={brands} value={brand} onChange={setBrand} />
+      <ul key={brand} className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-3 md:gap-x-6 md:gap-y-10">
+      {packs.filter((pack) => pack.brand === brand).map((pack) => (
         <li key={pack.src} data-pack className="group">
           <div className="relative aspect-[4/5] overflow-hidden rounded-[24px]" style={{ background: pack.background }}>
             <Image
@@ -44,5 +51,6 @@ export function PackShelf({ packs }: { packs: Pack[] }) {
         </li>
       ))}
     </ul>
+    </div>
   );
 }

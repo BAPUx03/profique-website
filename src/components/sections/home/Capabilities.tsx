@@ -3,7 +3,6 @@ import { SplitReveal } from "@/components/motion/SplitReveal";
 import { StackCards } from "@/components/motion/StackCards";
 import { TransitionLink } from "@/components/motion/TransitionLink";
 import { DisciplineShape } from "@/components/ui/DisciplineShape";
-import { SectionLabel } from "@/components/ui/SectionLabel";
 import { services } from "@/content/services";
 import type { Service } from "@/content/types";
 
@@ -57,8 +56,7 @@ function CapabilityCard({ service }: { service: Service }) {
 export function Capabilities() {
   return (
     <section className="container py-[clamp(72px,14vw,200px)]">
-      <SectionLabel index="05">What we do</SectionLabel>
-      <SplitReveal as="h2" by="words" text="Four disciplines. One standard." className="mb-10 mt-6 md:mb-16" />
+      <SplitReveal as="h2" by="words" text="Four disciplines. One standard." className="mb-10 md:mb-16" />
       <StackCards>
         {services.map((service) => (
           <CapabilityCard key={service.slug} service={service} />

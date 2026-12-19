@@ -1,17 +1,13 @@
 import { HorizontalPin } from "@/components/motion/HorizontalPin";
-import { SectionLabel } from "@/components/ui/SectionLabel";
 import { processPhases } from "@/content/process";
 
-export function ProcessTrack({ index = "04" }: { index?: string }) {
+export function ProcessTrack() {
   return (
     <section>
       <HorizontalPin
         label="Our process, four phases"
         header={
-          <>
-            <SectionLabel index={index}>How we work</SectionLabel>
-            <h2 className="mt-4">Four phases. No surprises.</h2>
-          </>
+          <h2>Four phases. No surprises.</h2>
         }
       >
         {processPhases.map((phase) => (

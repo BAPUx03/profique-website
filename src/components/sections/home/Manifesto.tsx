@@ -1,16 +1,12 @@
 import { ScrubText } from "@/components/motion/ScrubText";
 import { TiltIn } from "@/components/motion/TiltIn";
-import { SectionLabel } from "@/components/ui/SectionLabel";
 import { manifesto } from "@/content/site";
 
 export function Manifesto() {
   return (
     <section className="overflow-hidden bg-soft px-[var(--gutter)] py-[clamp(72px,14vw,200px)] text-brand-black">
       <div className="mx-auto max-w-[1280px]">
-        <SectionLabel index="01" tone="light">
-          Who we are
-        </SectionLabel>
-        <TiltIn className="mt-12">
+        <TiltIn>
           <ScrubText
             as="h2"
             text={manifesto}

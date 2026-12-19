@@ -35,11 +35,11 @@ export default function HomePage() {
       <Recognition />
       <Manifesto />
       <SelectedWork />
-      <FilmShowcase index="03" title="Ads that move." intro="Tap any film to watch it with sound." films={films.filter((film) => film.format === "landscape")} />
+      <FilmShowcase title="Ads that move." intro="Tap any film to watch it with sound." groups={[{ name: "All", films: films.filter((film) => film.format === "landscape") }]} />
       <PosterMarquee />
-      <ReelShowcase index="04" />
+      <ReelShowcase />
       <Capabilities />
-      <ProcessTrack index="06" />
+      <ProcessTrack />
       <JournalPreview />
       <FinalCta />
     </main>

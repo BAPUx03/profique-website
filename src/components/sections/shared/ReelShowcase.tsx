@@ -5,7 +5,6 @@ import { SplitReveal } from "@/components/motion/SplitReveal";
 import { ContentImage } from "@/components/ui/ContentImage";
 import { LoopingVideo } from "@/components/ui/LoopingVideo";
 import { MediaDialog, ROUND_BUTTON } from "@/components/ui/MediaDialog";
-import { SectionLabel } from "@/components/ui/SectionLabel";
 import { reels, type Reel } from "@/content/reels";
 import { gsap, useGSAP } from "@/lib/gsap";
 
@@ -97,7 +96,7 @@ const REST_AFTER_TOUCH_MS = 2500;
  * The list is rendered twice, and the rail jumps back by one full list when the second copy starts.
  * It rests while a card is hovered, focused, dragged or open, while off screen, and with reduced motion.
  */
-export function ReelShowcase({ index }: { index: string }) {
+export function ReelShowcase() {
   const rootRef = useRef<HTMLElement>(null);
   const railRef = useRef<HTMLUListElement>(null);
   const drag = useRef({ active: false, startX: 0, startLeft: 0, moved: false });
@@ -205,8 +204,7 @@ export function ReelShowcase({ index }: { index: string }) {
   return (
     <section ref={rootRef} className="overflow-hidden py-[clamp(72px,14vw,200px)]">
       <div className="container">
-        <SectionLabel index={index}>Reels</SectionLabel>
-        <div className="mt-6 flex flex-wrap items-end justify-between gap-6">
+        <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <SplitReveal as="h2" by="words" text="Stories that stop the scroll." />
             <p className="mt-4 max-w-[48ch] text-brand-white/80">
