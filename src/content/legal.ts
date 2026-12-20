@@ -1,19 +1,19 @@
 import type { TitledText } from "./company";
 
-/* Plain-language pages that describe how this site really works. Have them reviewed if the site starts storing data. */
+/* Plain-language pages that describe how this site really works. Keep them in step with src/app/api/lead. */
 
 export const privacy: TitledText[] = [
   {
     title: "What we collect",
-    text: "This site does not store what you type into the brief form. The form writes your answers into a WhatsApp message or an email, and you decide whether to send it.",
+    text: "When you send the brief form, we receive what you typed: your name, email, project details and, if you add them, your phone number and company. Nothing is sent before you press the button on the last step. If the form cannot reach us, it offers WhatsApp or email instead.",
   },
   {
     title: "How we use it",
-    text: "When you send us a message, we use your details to reply and to prepare for a possible project. We do not sell them.",
+    text: "We use your details to send you a confirmation, to reply and to prepare for a possible project. We do not sell them.",
   },
   {
     title: "Other services",
-    text: "Instagram reels load only after you tap one, and Instagram’s own privacy policy applies from that moment. WhatsApp and email work under the terms of their own providers.",
+    text: "Briefs are stored with Supabase, and our emails are sent through Brevo. Both process the details for us. Instagram reels load only after you tap one, and Instagram’s own privacy policy applies from that moment. WhatsApp and email work under the terms of their own providers.",
   },
   {
     title: "Your choices",

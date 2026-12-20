@@ -87,8 +87,8 @@ export default function WorkPage() {
         <LogoWall logos={logos} />
       </section>
       <section id="websites" className={SECTION}>
-        <SplitReveal as="h2" by="words" text="Pages that get to the point." />
-        <p className={INTRO}>A website has one job: help people find what they came for. These do it on every phone.</p>
+        <SplitReveal as="h2" by="words" text="Websites and apps that get to the point." />
+        <p className={INTRO}>A website or an app has one job: help people find what they came for. These do it on every phone.</p>
         <WebShelf />
       </section>
       <FilmShowcase id="films" title="Ads that move." intro="Launch films, brand films and festive greetings. Choose a brand, then tap a film to watch it with sound." groups={filmGroups} />

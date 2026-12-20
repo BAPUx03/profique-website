@@ -8,7 +8,7 @@ export interface BrandNotes {
   colourNote: string;
   colours: { name: string; hex: string }[];
   ideasTitle: string;
-  ideas: { kind: "Poster" | "Pack" | "Logo" | "Mascot" | "Story" | "Film" | "Website" | "Name"; title: string; text: string }[];
+  ideas: { kind: "Poster" | "Pack" | "Logo" | "Mascot" | "Story" | "Film" | "Website" | "App" | "Name"; title: string; text: string }[];
 }
 
 export const brandNotes: Record<string, BrandNotes> = {
@@ -207,6 +207,22 @@ export const brandNotes: Record<string, BrandNotes> = {
       { kind: "Logo", title: "Letters that bounce", text: "Thick, round and slightly out of line, like people laughing in a row." },
       { kind: "Mascot", title: "The three friends", text: "Yellow, pink and blue, always in the middle of a dance. They carry the party onto every bag and sign." },
       { kind: "Story", title: "Khul ke khilo", text: "Three short words that fit a wall, a pack and a T-shirt." },
+    ],
+  },
+  propshort: {
+    about: "PropShort is a property news app for India. It turns long reports into short stories and shows only the cities you follow.",
+    character: ["Fast", "Local", "Clear"],
+    colourNote: "A hot orange that moves, warm paper for reading and near-black for the night city.",
+    colours: [
+      { name: "Signal orange", hex: "#E8552B" },
+      { name: "Flame", hex: "#FF6A13" },
+      { name: "Warm paper", hex: "#FEF9F2" },
+      { name: "Night", hex: "#16100D" },
+    ],
+    ideasTitle: "Less reading, more knowing.",
+    ideas: [
+      { kind: "App", title: "One story, one screen", text: "Nothing to scroll inside a story. Read it, swipe, and the next one is already there." },
+      { kind: "Website", title: "The page builds a tower", text: "A crane lifts a building floor by floor while you read. By the last line the whole city stands." },
     ],
   },
   "jmj-logistics": {

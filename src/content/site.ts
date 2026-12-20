@@ -1,6 +1,8 @@
 import type { NavItem, Social } from "./types";
 
-/* Site-wide settings. The phone number comes from the studio's client portfolio PDF. */
+/* Site-wide settings. */
+
+const WHATSAPP = "https://wa.me/919328749659";
 
 export const site = {
   name: "PROFIQUE",
@@ -14,8 +16,11 @@ export const site = {
     "PROFIQUE is a brand and creative studio in India. We design logos, packaging, posters, films and websites for food, snack and drinks brands, and for anyone who wants to be noticed.",
   heroStatement: "Packaging, posters, logos and films for brands that want to be noticed, picked up and remembered.",
   email: "connect@profique.in",
-  phone: "+91 70165 92727",
-  whatsapp: "https://wa.me/917016592727",
+  phone: "+91 93287 49659",
+  /** For messages the visitor has written. Add ?text= with the message. */
+  whatsapp: WHATSAPP,
+  /** Opens a chat with a short first message, ready to send. */
+  whatsappHello: `${WHATSAPP}?text=${encodeURIComponent("Hi PROFIQUE! I have a project in mind. Can we talk?")}`,
   // TODO: replace with the full studio address
   address: "India",
   location: "Based in India",
@@ -33,8 +38,7 @@ export const navItems: NavItem[] = [
 ];
 
 export const socials: Social[] = [
-  { label: "Instagram", href: "https://www.instagram.com/pruthvirajsinh__makwana/" },
-  { label: "WhatsApp", href: site.whatsapp },
+  { label: "WhatsApp", href: site.whatsappHello },
 ];
 
 /** Names in the marquee under the hero. */
@@ -44,6 +48,7 @@ export const brands: string[] = [
   "Krinks Originals",
   "Gulaloo",
   "Revolt",
+  "PropShort",
   "Sky Choice International",
   "Frylo",
   "JMJ Logistics",

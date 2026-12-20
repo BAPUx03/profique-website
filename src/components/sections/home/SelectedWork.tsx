@@ -6,11 +6,11 @@ import { Button } from "@/components/ui/Button";
 import { projects } from "@/content/projects";
 
 /** Shown on the homepage, in this order. */
-const FEATURED = ["pick-and-bite", "dhaasu", "krinks", "gulaloo", "revolt", "sky-choice", "frylo-gol-mol", "jupi-food", "samrat-namkeen"];
+const FEATURED = ["pick-and-bite", "dhaasu", "krinks", "gulaloo", "propshort", "revolt", "sky-choice", "frylo-gol-mol", "jupi-food", "samrat-namkeen"];
 const featured = FEATURED.flatMap((slug) => projects.filter((project) => project.slug === slug));
 
 /** Alternating widths give the list its rhythm. */
-const LAYOUT = ["", "md:ml-auto md:w-4/5", "", "md:w-4/5", "", "md:ml-auto md:w-4/5", "", "md:w-4/5", ""];
+const LAYOUT = ["", "md:ml-auto md:w-4/5", "", "md:w-4/5", "", "md:ml-auto md:w-4/5", "", "md:w-4/5", "", "md:ml-auto md:w-4/5"];
 
 export function SelectedWork() {
   return (

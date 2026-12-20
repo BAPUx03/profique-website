@@ -339,6 +339,10 @@
     "dhaasu-mood": [
       806,
       1100
+    ],
+    "propshort-icon": [
+      600,
+      600
     ]
   },
   "krinks": [
@@ -1352,6 +1356,60 @@
       1080,
       1350,
       "Turn it up, five fruit drinks"
+    ]
+  ],
+  "web-propshort": [
+    [
+      1600,
+      1000,
+      "Home page"
+    ],
+    [
+      1600,
+      1000,
+      "The feed, next to a building that grows as you scroll"
+    ],
+    [
+      1600,
+      1000,
+      "Why it feels different"
+    ],
+    [
+      1600,
+      1000,
+      "Download section, with the finished city"
+    ]
+  ],
+  "propshort": [
+    [
+      1000,
+      1250,
+      "App icon"
+    ],
+    [
+      1000,
+      1250,
+      "My Feed, one story on one screen"
+    ],
+    [
+      1000,
+      1250,
+      "City news from Mumbai"
+    ],
+    [
+      1000,
+      1250,
+      "Home loan update"
+    ],
+    [
+      1000,
+      1250,
+      "Discover, search by city and locality"
+    ],
+    [
+      1000,
+      1250,
+      "City feed"
     ]
   ]
 }

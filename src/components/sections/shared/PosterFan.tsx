@@ -58,7 +58,7 @@ export function PosterFan({ scene, posters, label, eager = false }: { scene: Sce
                 src={poster.src}
                 alt=""
                 fill
-                sizes="(min-width: 768px) 30vw, 56vw"
+                sizes="(min-width: 768px) 30vw, 40vw"
                 loading={eager ? "eager" : "lazy"}
                 className="object-cover"
               />

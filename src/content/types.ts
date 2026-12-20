@@ -106,6 +106,8 @@ export interface WebShots {
   url?: string;
   background: string;
   note: string;
+  /** Set when the phone shows an app. Its icon opens the scene, and the page links to the stores. */
+  app?: { icon: string; ios: string; android: string };
 }
 
 export interface Project {

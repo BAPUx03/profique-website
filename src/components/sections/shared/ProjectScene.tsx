@@ -37,7 +37,7 @@ export function ProjectScene({ project, decorative = false, priority = false, in
   }
   const web = websites[project.slug];
   if (web) {
-    return <WebScene web={web} label={decorative ? "" : `${project.name} website on a desktop and a phone`} priority={priority} invite={invite ? "Open the website →" : undefined} />;
+    return <WebScene web={web} label={decorative ? "" : web.app ? `${project.name} website on a desktop and the app on a phone` : `${project.name} website on a desktop and a phone`} priority={priority} invite={invite ? web.app ? "See the app and website →" : "Open the website →" : undefined} />;
   }
   if (project.acts) {
     return <ActScene acts={project.acts} label={decorative ? "" : `${project.name}: ${project.acts.map((act) => act.name).join(", ")}`} priority={priority} invite={invite ? "See the work →" : undefined} />;

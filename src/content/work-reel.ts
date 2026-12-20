@@ -53,7 +53,7 @@ export const workReel: ReelShot[] = [
     href: "/work#websites",
     size: 13.5,
     framed: true,
-    pieces: [...from(folder("web-jmj", ""), [1]), ...from(folder("web-dhaasu", ""), [1]), ...from(folder("web-tattva", ""), [1, 2]), ...from(folder("web-modtech", ""), [1]), ...from(folder("web-jmj", ""), [2]), ...from(folder("web-dhaasu", ""), [2]), ...from(folder("web-tattva", ""), [3])],
+    pieces: [...from(folder("web-propshort", ""), [1]), ...from(folder("web-jmj", ""), [1]), ...from(folder("web-dhaasu", ""), [1]), ...from(folder("web-tattva", ""), [1, 2]), ...from(folder("web-modtech", ""), [1]), ...from(folder("web-jmj", ""), [2]), ...from(folder("web-dhaasu", ""), [2])],
   },
   {
     word: "PR",

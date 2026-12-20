@@ -379,6 +379,19 @@ a {
   animation-play-state: running;
 }
 
+/* These wheels are far bigger than the screen. Turning, each one is a picture of its own in the phone's memory, so there they stand still. */
+@media (max-width: 767px) {
+  .pf-rays,
+  .pf-rings {
+    animation: none;
+  }
+}
+
+/* Scenes have a fixed size, so the browser can skip the ones that are not on screen. */
+[class*="container-type:size"] {
+  content-visibility: auto;
+}
+
 .pf-rays {
   background: repeating-conic-gradient(currentColor 0deg 7.5deg, transparent 7.5deg 15deg);
 }
@@ -543,6 +556,16 @@ a {
   width: min(25cqw, 27cqh);
 }
 
+.pf-web-app {
+  width: min(34cqw, 31cqh);
+}
+
+.pf-web-icon {
+  top: 5cqh;
+  left: 5cqw;
+  width: min(15cqw, 13cqh);
+}
+
 .pf-web-up {
   translate: 0 -62%;
 }
@@ -565,6 +588,17 @@ a {
   .pf-web-phone {
     right: calc(50cqw - min(66cqw, 124cqh) * 0.6);
     width: min(14cqw, 31cqh);
+  }
+
+  .pf-web-app {
+    right: calc(50cqw - min(66cqw, 124cqh) * 0.64);
+    width: min(19cqw, 39cqh);
+  }
+
+  .pf-web-icon {
+    top: 7cqh;
+    left: calc(50cqw - min(66cqw, 124cqh) * 0.64);
+    width: min(9cqw, 17cqh);
   }
 }
 
@@ -611,8 +645,8 @@ a {
 
 .pf-dh-rider {
   bottom: 13cqh;
-  left: calc(50cqw - min(44cqh, 66cqw) * 0.46);
-  height: min(44cqh, 66cqw);
+  left: calc(50cqw - min(34cqh, 50cqw) * 0.46);
+  height: min(34cqh, 50cqw);
 }
 
 .pf-dh-packs {
@@ -620,7 +654,7 @@ a {
   bottom: 13cqh;
   left: 3cqw;
   justify-content: space-between;
-  height: min(30cqh, 42cqw);
+  height: min(30cqh, 37cqw);
 }
 
 .pf-dh-middle {

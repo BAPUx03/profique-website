@@ -81,9 +81,13 @@ export default async function CaseStudyPage({ params }: CaseStudyProps) {
           ))}
         </dl>
         {web?.url ? (
-          <a href={web.url} target="_blank" rel="noopener noreferrer" data-cursor="link" className="group mt-8 inline-block py-2 text-lg font-bold no-underline">
-            <span className="draw-underline">Visit {web.address} ↗</span>
-          </a>
+          <div className="mt-8 flex flex-wrap gap-x-8 gap-y-1">
+            {[[`Visit ${web.address}`, web.url], ...(web.app ? [["App Store", web.app.ios], ["Google Play", web.app.android]] : [])].map(([text, href]) => (
+              <a key={href} href={href} target="_blank" rel="noopener noreferrer" data-cursor="link" className="group inline-block py-2 text-lg font-bold no-underline">
+                <span className="draw-underline">{text} ↗</span>
+              </a>
+            ))}
+          </div>
         ) : null}
       </PageHero>
       <div className="relative h-[60svh] overflow-hidden md:h-[88svh]">

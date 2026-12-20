@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useRef, type CSSProperties } from "react";
 import art from "@/content/khakhra-art.json";
 import { gsap, useGSAP } from "@/lib/gsap";
-import { playInView } from "@/lib/play-in-view";
+import { playInView, whenNear } from "@/lib/play-in-view";
 
 type LayerName = keyof typeof art.layers;
 
@@ -60,8 +60,7 @@ export function KhakhraScene({ label, priority = false, invite = false }: Khakhr
     () => {
       const root = rootRef.current;
       if (!root) return;
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const build = () => {
         const layer = (name: string) => `[data-layer="${name}"]`;
         const spin = gsap.to("[data-spin]", { rotation: 360, duration: 7, ease: "none", repeat: -1, paused: true });
 
@@ -95,7 +94,8 @@ export function KhakhraScene({ label, priority = false, invite = false }: Khakhr
           .to("[data-record]", { xPercent: 60, opacity: 0, duration: 0.5, ease: "power2.in" }, "out+=0.15");
 
         return playInView(root, [loop, spin]);
-      });
+      };
+      gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => whenNear(root, build));
     },
     { scope: rootRef },
   );
@@ -113,7 +113,7 @@ export function KhakhraScene({ label, priority = false, invite = false }: Khakhr
         <div data-record className="absolute inset-0">
           <Layer name="disc" priority={priority} />
           <div className="absolute aspect-square" style={disc}>
-            <Image data-spin src="/work/khakhra/khakhra.webp" alt="" width={760} height={760} sizes="(min-width: 768px) 28vw, 56vw" priority={priority} className="h-full w-full" />
+            <Image data-spin src="/work/khakhra/khakhra.webp" alt="" width={760} height={760} sizes="(min-width: 768px) 28vw, 40vw" priority={priority} className="h-full w-full" />
           </div>
         </div>
         <Layer name="ribbon" />

@@ -3,7 +3,7 @@
 import { useId, useRef } from "react";
 import mark from "@/content/jupi-mark.json";
 import { gsap, useGSAP } from "@/lib/gsap";
-import { playInView } from "@/lib/play-in-view";
+import { playInView, whenNear } from "@/lib/play-in-view";
 
 const MANGO = "#ffb52e";
 const MULBERRY = "#551c46";
@@ -41,8 +41,7 @@ export function JupiScene({ label, tagline, invite = false }: { label: string; t
     () => {
       const root = rootRef.current;
       if (!root) return;
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const build = () => {
         const loop = gsap.timeline({ paused: true, repeat: -1, repeatDelay: 0.2 });
         const say = (index: number, at: number, until: number) => {
           loop
@@ -77,7 +76,8 @@ export function JupiScene({ label, tagline, invite = false }: { label: string; t
         say(1, 3.7, 5.4);
         say(2, 6.4, 10.4);
         return playInView(root, [loop]);
-      });
+      };
+      gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => whenNear(root, build));
     },
     { scope: rootRef },
   );

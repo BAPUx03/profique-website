@@ -5,7 +5,7 @@ import { useRef } from "react";
 import { InviteTag } from "@/components/sections/shared/InviteTag";
 import type { Act } from "@/content/types";
 import { gsap, useGSAP } from "@/lib/gsap";
-import { playInView } from "@/lib/play-in-view";
+import { playInView, whenNear } from "@/lib/play-in-view";
 
 /** Seconds one act stays on stage. */
 const ACT = 4;
@@ -21,8 +21,7 @@ export function ActScene({ acts, label, priority = false, invite }: { acts: Act[
     () => {
       const root = rootRef.current;
       if (!root) return;
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const build = () => {
         const layers = gsap.utils.toArray<HTMLElement>("[data-act]", root);
         const show = gsap.timeline({ paused: true, repeat: -1 });
         layers.forEach((layer, index) => {
@@ -48,7 +47,8 @@ export function ActScene({ acts, label, priority = false, invite }: { acts: Act[
         });
         show.set({}, {}, layers.length > 1 ? layers.length * ACT : ACT + 1.8);
         return playInView(root, [show]);
-      });
+      };
+      gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => whenNear(root, build));
     },
     { scope: rootRef },
   );
@@ -88,10 +88,10 @@ export function ActScene({ acts, label, priority = false, invite }: { acts: Act[
                 <div
                   key={item.src}
                   data-act-pack
-                  className="relative h-full shrink-0 drop-shadow-[0_2cqh_2cqh_rgba(0,0,0,0.28)]"
+                  className="relative h-full shrink-0"
                   style={{ aspectRatio: `${item.width} / ${item.height}`, marginLeft: place ? `max(${-(invite ? 47 : 55) * overlap}cqh, ${(-widest * overlap).toFixed(2)}cqw)` : 0 }}
                 >
-                  <Image src={item.src} alt="" fill sizes="(min-width: 768px) 30vw, 46vw" priority={priority && index === 0} className="object-contain" />
+                  <Image src={item.src} alt="" fill sizes={`(min-width: 768px) ${Math.ceil((30 * item.width) / item.height)}vw, ${Math.ceil((45 * item.width) / item.height)}vw`} priority={priority && index === 0} className="object-contain" />
                 </div>
               ))}
             </div>

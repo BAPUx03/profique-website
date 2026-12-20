@@ -5,12 +5,13 @@ const TILE = encodeURIComponent(
 /**
  * Film-grain overlay. A small feTurbulence tile, generated inline and repeated, so the browser
  * draws the noise once. Fixed, click-through, about 4% opacity and hidden from assistive tech.
+ * Phones skip it: nobody sees it there, but the phone would blend it over every frame.
  */
 export function FilmGrain() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-[65] opacity-[0.04]"
+      className="pointer-events-none fixed inset-0 z-[65] opacity-[0.04] max-md:hidden"
       style={{ backgroundImage: `url("data:image/svg+xml,${TILE}")` }}
     />
   );

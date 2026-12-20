@@ -5,7 +5,7 @@ import { useRef } from "react";
 import { cut } from "@/content/art";
 import { MAP_LINES, PLANE_LINES } from "@/content/sky-lines";
 import { gsap, useGSAP } from "@/lib/gsap";
-import { playInView } from "@/lib/play-in-view";
+import { playInView, whenNear } from "@/lib/play-in-view";
 
 const logo = cut("sky-logo");
 /** Where the plane ends and the name starts, as a share of the logo width. */
@@ -34,7 +34,7 @@ function LogoPart({ from, to, priority }: { from: number; to: number; priority: 
         alt=""
         width={logo.width}
         height={logo.height}
-        sizes="(min-width: 768px) 90vw, 200vw"
+        sizes="(min-width: 768px) 60vw, 100vw"
         priority={priority}
         className="absolute top-0 h-full max-w-none brightness-0 invert"
         style={{ width: `${100 / share}%`, left: `${(-from / share) * 100}%` }}
@@ -54,8 +54,7 @@ export function SkyScene({ label, priority = false, invite = false }: { label: s
     () => {
       const root = rootRef.current;
       if (!root) return;
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const build = () => {
         const pencil = root.querySelector<SVGGElement>("[data-sky-pencil]");
         const lines = gsap.utils.toArray<SVGPathElement>("[data-sky-line]", root);
         /** Keeps the tip of the pencil on the end of the line that is being drawn. */
@@ -116,7 +115,8 @@ export function SkyScene({ label, priority = false, invite = false }: { label: s
           sky.fromTo(cloud, { x: 0 }, { x: -Number(cloud.dataset.skyCloud), duration: 6, ease: "sine.inOut", yoyo: true, repeat: -1 }, 0);
         });
         return playInView(root, [flight, sky]);
-      });
+      };
+      gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => whenNear(root, build));
     },
     { scope: rootRef },
   );

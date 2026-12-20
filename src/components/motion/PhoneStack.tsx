@@ -21,7 +21,7 @@ export function PhoneStack({ children, className = "", itemClassNames = [] }: { 
               defaults: { ease: "none" },
               scrollTrigger: { trigger: items[index + 1], start: "top 90%", end: "top 80px", scrub: true },
             })
-            .fromTo(item.querySelector("[data-phone-body]"), { scale: 1, rotate: 0 }, { scale: 0.9, rotate: index % 2 ? 1.5 : -1.5 }, 0)
+            .fromTo(item.querySelector("[data-phone-body]"), { scale: 1 }, { scale: 0.9 }, 0)
             .fromTo(item.querySelector("[data-phone-shade]"), { opacity: 0 }, { opacity: 0.6 }, 0);
         });
       });

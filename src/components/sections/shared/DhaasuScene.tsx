@@ -5,7 +5,7 @@ import { useRef } from "react";
 import { cut } from "@/content/art";
 import { dhaasuLogo, skater } from "@/content/dhaasu";
 import { gsap, useGSAP } from "@/lib/gsap";
-import { playInView } from "@/lib/play-in-view";
+import { playInView, whenNear } from "@/lib/play-in-view";
 
 /** Two line-ups. They take turns, so six packs fit on one small stage. */
 const SETS = [
@@ -32,8 +32,7 @@ export function DhaasuScene({ label, priority = false, invite = false }: { label
     () => {
       const root = rootRef.current;
       if (!root) return;
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const build = () => {
         const JUMP = 1.3;
         const show = gsap.timeline({ paused: true, repeat: -1 });
         show
@@ -65,7 +64,8 @@ export function DhaasuScene({ label, priority = false, invite = false }: { label
           street.to(gift, { y: index % 2 ? 14 : -14, rotation: index % 2 ? 10 : -10, duration: 1.6 + index * 0.25, ease: "sine.inOut", yoyo: true, repeat: -1 }, 0);
         });
         return playInView(root, [show, street]);
-      });
+      };
+      gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => whenNear(root, build));
     },
     { scope: rootRef },
   );
@@ -105,7 +105,7 @@ export function DhaasuScene({ label, priority = false, invite = false }: { label
 
       <div className="pf-dh-logo absolute">
         <div data-dh-logo>
-          <Image src={dhaasuLogo.src} alt="" width={dhaasuLogo.width} height={dhaasuLogo.height} sizes="(min-width: 768px) 42vw, 74vw" priority={priority} className="h-auto w-full" />
+          <Image src={dhaasuLogo.src} alt="" width={dhaasuLogo.width} height={dhaasuLogo.height} sizes="(min-width: 768px) 42vw, 50vw" priority={priority} className="h-auto w-full" />
         </div>
       </div>
 
@@ -113,7 +113,7 @@ export function DhaasuScene({ label, priority = false, invite = false }: { label
         <div key={set} data-dh-set={set} className={`pf-dh-packs absolute flex items-end ${set ? "pf-dh-second" : ""}`}>
           {packs.map((pack, index) => (
             <div key={pack.src} data-dh-pack className={`h-full ${index === 1 ? "pf-dh-middle" : ""}`}>
-              <Image src={pack.src} alt="" width={pack.width} height={pack.height} sizes="(min-width: 768px) 16vw, 32vw" priority={priority && set === 0} className="h-full w-auto max-w-none" />
+              <Image src={pack.src} alt="" width={pack.width} height={pack.height} sizes="(min-width: 768px) 16vw, 24vw" priority={priority && set === 0} className="h-full w-auto max-w-none" />
             </div>
           ))}
         </div>
@@ -121,7 +121,7 @@ export function DhaasuScene({ label, priority = false, invite = false }: { label
 
       <div className="pf-dh-rider absolute">
         <div data-dh-rider className="h-full">
-          <Image src={skater.src} alt="" width={skater.width} height={skater.height} sizes="(min-width: 768px) 40vw, 64vw" priority={priority} className="h-full w-auto max-w-none" />
+          <Image src={skater.src} alt="" width={skater.width} height={skater.height} sizes="(min-width: 768px) 32vw, 40vw" priority={priority} className="h-full w-auto max-w-none" />
         </div>
       </div>
 

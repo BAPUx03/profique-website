@@ -6,8 +6,10 @@ import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { markIntroReady } from "@/lib/intro";
 
 const SESSION_KEY = "pf-preloaded";
-const MIN_SECONDS = 0.8;
-const MAX_SECONDS = 2;
+/** Counted from the start of the page load, so a slow phone does not wait twice. */
+const MIN_SECONDS = 0.6;
+const MAX_SECONDS = 1.6;
+const CLOSE_SECONDS = 0.2;
 
 function hasVisited() {
   try {
@@ -25,7 +27,7 @@ function rememberVisit() {
   }
 }
 
-/** First visit per session only. Progress finishes when fonts and eager images are ready (0.8s to 2s). */
+/** First visit per session only. Progress finishes when fonts and eager images are ready, or when the time is up. */
 export function Preloader() {
   const rootRef = useRef<HTMLDivElement>(null);
   const [done, setDone] = useState(false);
@@ -42,6 +44,8 @@ export function Preloader() {
       }
 
       let finished = false;
+      const spent = performance.now() / 1000;
+      const left = (seconds: number) => Math.max(0, seconds - CLOSE_SECONDS - spent);
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const counter = root.querySelector<HTMLElement>("[data-counter]");
       const progress = { value: 0 };
@@ -63,29 +67,29 @@ export function Preloader() {
           return;
         }
         timeline
-          .to("[data-content]", { opacity: 0, duration: 0.25 })
-          .to("[data-half='top']", { yPercent: -100, duration: 0.9, ease: "power3.inOut" })
-          .to("[data-half='bottom']", { yPercent: 100, duration: 0.9, ease: "power3.inOut" }, "<")
-          .call(markIntroReady, undefined, "<0.45");
+          .to("[data-content]", { opacity: 0, duration: 0.15 })
+          .to("[data-half='top']", { yPercent: -100, duration: 0.65, ease: "power3.inOut" })
+          .to("[data-half='bottom']", { yPercent: 100, duration: 0.65, ease: "power3.inOut" }, "<")
+          .call(markIntroReady, undefined, "<0.25");
       });
 
       const finish = contextSafe(() => {
         if (finished) return;
         finished = true;
         gsap.killTweensOf(progress);
-        gsap.to(progress, { value: 100, duration: 0.2, ease: "none", onUpdate: render, onComplete: close });
+        gsap.to(progress, { value: 100, duration: CLOSE_SECONDS, ease: "none", onUpdate: render, onComplete: close });
       });
 
       if (!reduceMotion) gsap.to("[data-ring]", { rotate: 360, duration: 1.2, ease: "none", repeat: -1 });
-      gsap.to(progress, { value: 90, duration: MAX_SECONDS - 0.2, ease: "power2.out", onUpdate: render });
+      gsap.to(progress, { value: 90, duration: Math.max(0.3, left(MAX_SECONDS)), ease: "power2.out", onUpdate: render });
 
       const eagerImages = Array.from(document.images).filter((image) => image.loading !== "lazy");
       const assets = Promise.all([
         document.fonts.ready,
         ...eagerImages.map((image) => image.decode().catch(() => undefined)),
       ]);
-      const minimum = new Promise((resolve) => setTimeout(resolve, (MIN_SECONDS - 0.2) * 1000));
-      const timeout = setTimeout(finish, (MAX_SECONDS - 0.2) * 1000);
+      const minimum = new Promise((resolve) => setTimeout(resolve, left(MIN_SECONDS) * 1000));
+      const timeout = setTimeout(finish, left(MAX_SECONDS) * 1000);
       let cancelled = false;
       void Promise.all([assets, minimum]).then(() => {
         if (!cancelled) finish();

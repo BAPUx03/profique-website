@@ -9,7 +9,7 @@ import { briefMessage, briefSchema, projectTypes, timelines, type Brief } from "
 import { gsap, useGSAP } from "@/lib/gsap";
 
 const STEPS: { title: string; fields: (keyof Brief)[] }[] = [
-  { title: "About you", fields: ["name", "email", "company"] },
+  { title: "About you", fields: ["name", "email", "phone", "company"] },
   { title: "What do you need?", fields: ["types"] },
   { title: "Timeline", fields: ["timeline"] },
   { title: "Your project", fields: ["message"] },
@@ -40,7 +40,8 @@ function Chip({ children, ref, ...input }: InputHTMLAttributes<HTMLInputElement>
 const LINK = "inline-flex min-h-12 items-center rounded-pill px-6 font-bold no-underline";
 const whatsappLink = (message: string) => `${site.whatsapp}?text=${encodeURIComponent(message)}`;
 
-function Success({ message }: { message: string }) {
+/** With `sent` the studio already has the brief. Otherwise the visitor sends it with one tap. */
+function Success({ message, sent, name }: { message: string; sent: boolean; name: string }) {
   const ref = useRef<HTMLDivElement>(null);
   useGSAP(
     () => {
@@ -67,21 +68,25 @@ function Success({ message }: { message: string }) {
           strokeLinejoin="round"
         />
       </svg>
-      <h3 className="mt-8">One last tap.</h3>
+      <h3 className="mt-8 break-words">{sent ? `Thank you, ${name}.` : "One last tap."}</h3>
       <p className="mt-3 max-w-[44ch] text-brand-white/80">
-        Your brief is written and waiting in WhatsApp. Press send there and it reaches us. Prefer email? That works too.
+        {sent
+          ? "Your brief is with us. We usually reply within 24 hours. Want to talk sooner? Your message is ready in WhatsApp."
+          : "Your brief is written. Open WhatsApp and press send there, and it reaches us. Prefer email? That works too."}
       </p>
       <div className="mt-8 flex flex-wrap gap-3">
         <a href={whatsappLink(message)} target="_blank" rel="noopener noreferrer" data-cursor="link" className={`${LINK} bg-brand-lime text-brand-black hover:bg-brand-lime-hover`}>
-          Open WhatsApp again
+          {sent ? "Chat on WhatsApp" : "Send on WhatsApp"}
         </a>
-        <a
-          href={`mailto:${site.email}?subject=${encodeURIComponent("New project brief")}&body=${encodeURIComponent(message)}`}
-          data-cursor="link"
-          className={`${LINK} border border-brand-white hover:bg-surface`}
-        >
-          Send by email
-        </a>
+        {sent ? null : (
+          <a
+            href={`mailto:${site.email}?subject=${encodeURIComponent("New project brief")}&body=${encodeURIComponent(message)}`}
+            data-cursor="link"
+            className={`${LINK} border border-brand-white hover:bg-surface`}
+          >
+            Send by email
+          </a>
+        )}
       </div>
     </div>
   );
@@ -92,7 +97,7 @@ export function BriefForm() {
   const direction = useRef(1);
   const moved = useRef(false);
   const [step, setStep] = useState(0);
-  const [message, setMessage] = useState("");
+  const [result, setResult] = useState<{ message: string; sent: boolean; name: string } | null>(null);
   const {
     register,
     trigger,
@@ -100,7 +105,7 @@ export function BriefForm() {
     formState: { errors, isSubmitting },
   } = useForm<Brief>({
     resolver: zodResolver(briefSchema),
-    defaultValues: { name: "", email: "", company: "", types: [], message: "" },
+    defaultValues: { name: "", email: "", phone: "", company: "", types: [], message: "" },
   });
   const isLast = step === STEPS.length - 1;
 
@@ -121,15 +126,20 @@ export function BriefForm() {
     setStep(next);
   };
 
-  const send = handleSubmit((brief) => {
-    const text = briefMessage(brief);
-    const opened = window.open(whatsappLink(text), "_blank");
-    // Cuts the link back to this page. If the browser blocked the tab, the buttons on the next screen still work.
-    if (opened) opened.opener = null;
-    setMessage(text);
-  });
+  const send = async (brief: Brief, extra: string) => {
+    const sent = await fetch("/api/lead", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ...brief, extra }),
+      signal: AbortSignal.timeout(20000),
+    }).then(
+      (response) => response.ok,
+      () => false,
+    );
+    setResult({ message: briefMessage(brief), sent, name: brief.name.split(/\s+/)[0] });
+  };
 
-  if (message) return <Success message={message} />;
+  if (result) return <Success {...result} />;
 
   const errorProps = (name: keyof Brief) => ({
     "aria-invalid": errors[name] ? true : undefined,
@@ -140,9 +150,15 @@ export function BriefForm() {
     <form
       ref={rootRef}
       noValidate
+      // A message leaves while the answer is being corrected. Doing that on blur would move the button away from the click.
+      onChange={({ target }) => {
+        const { name } = target as unknown as { name: keyof Brief };
+        if (errors[name]) void trigger(name);
+      }}
       onSubmit={async (event) => {
         event.preventDefault();
-        if (isLast) await send(event);
+        const extra = String(new FormData(event.currentTarget).get("pf-extra") ?? "");
+        if (isLast) await handleSubmit((brief) => send(brief, extra))(event);
         else if (await trigger(STEPS[step].fields, { shouldFocus: true })) goTo(step + 1);
       }}
     >
@@ -155,6 +171,11 @@ export function BriefForm() {
           className="h-full origin-left bg-brand-lime transition-transform duration-500 ease-brand"
           style={{ transform: `scaleX(${(step + 1) / STEPS.length})` }}
         />
+      </div>
+
+      {/* Only programs that fill in every field find this one. */}
+      <div aria-hidden="true" className="absolute -left-[9999px] size-px overflow-hidden">
+        <input name="pf-extra" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
       <div className="min-h-[340px]">
@@ -170,6 +191,13 @@ export function BriefForm() {
               <label htmlFor="email">Email</label>
               <input id="email" type="email" autoComplete="email" className={FIELD} {...register("email")} {...errorProps("email")} />
               <FieldError id="email-error" message={errors.email?.message} />
+            </div>
+            <div>
+              <label htmlFor="phone">
+                Phone or WhatsApp <span className="text-muted">(optional)</span>
+              </label>
+              <input id="phone" type="tel" autoComplete="tel" className={FIELD} {...register("phone")} {...errorProps("phone")} />
+              <FieldError id="phone-error" message={errors.phone?.message} />
             </div>
             <div>
               <label htmlFor="company">
@@ -223,7 +251,7 @@ export function BriefForm() {
           </Button>
         ) : null}
         <Button type="submit" disabled={isSubmitting}>
-          {isLast ? "Send on WhatsApp" : "Continue"}
+          {isSubmitting && isLast ? "Sending…" : isLast ? "Send my brief" : "Continue"}
         </Button>
       </div>
     </form>

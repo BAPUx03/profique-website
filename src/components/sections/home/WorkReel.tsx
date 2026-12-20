@@ -6,7 +6,7 @@ import { PfIcon } from "@/components/brand/PfIcon";
 import { TransitionLink } from "@/components/motion/TransitionLink";
 import { workReel } from "@/content/work-reel";
 import { gsap, useGSAP } from "@/lib/gsap";
-import { playInView } from "@/lib/play-in-view";
+import { playInView, whenNear } from "@/lib/play-in-view";
 
 /** Seconds for one kind of work. */
 const SHOT = 3.6;
@@ -36,8 +36,7 @@ export function WorkReel() {
     () => {
       const root = rootRef.current;
       if (!root) return;
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const build = () => {
         const stage = root.querySelector<HTMLElement>("[data-reel-stage]");
         if (!stage) return;
         const shots = gsap.utils.toArray<HTMLElement>("[data-shot]", root);
@@ -111,7 +110,8 @@ export function WorkReel() {
           resize.disconnect();
           timeline.current = null;
         };
-      });
+      };
+      gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => whenNear(root, build));
     },
     { scope: rootRef },
   );
@@ -139,8 +139,8 @@ export function WorkReel() {
                       alt=""
                       width={piece.width}
                       height={piece.height}
-                      sizes="(min-width: 768px) 20vw, 34vw"
-                      className={`pf-reel-piece h-auto ${shot.framed ? "rounded-[clamp(8px,1vw,16px)] shadow-[0_18px_40px_rgba(0,0,0,0.5)]" : "drop-shadow-[0_18px_22px_rgba(0,0,0,0.45)]"} ${shot.paper ? "bg-brand-white p-[8%]" : ""}`}
+                      sizes="(min-width: 768px) 20vw, 26vw"
+                      className={`pf-reel-piece h-auto ${shot.framed ? "rounded-[clamp(8px,1vw,16px)] shadow-[0_18px_40px_rgba(0,0,0,0.5)]" : ""} ${shot.paper ? "bg-brand-white p-[8%]" : ""}`}
                     />
                   </div>
                 </div>

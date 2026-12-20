@@ -10,14 +10,17 @@ interface ClipRevealProps {
   className?: string;
 }
 
-/** Expands from an inset rounded window to full size while the content settles from 1.2 to 1. */
+/**
+ * Grows from a smaller rounded window to full size while the content settles from 1.2 to 1.
+ * It only scales, because an animated clip-path is drawn again for every frame. In the phone stack the cards already move.
+ */
 export function ClipReveal({ children, className = "aspect-video" }: ClipRevealProps) {
   const rootRef = useRef<HTMLDivElement>(null);
 
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
         const timeline = gsap.timeline({
           defaults: { ease: "none" },
           scrollTrigger: { trigger: rootRef.current, start: "top 95%", end: "top 35%", scrub: true },
@@ -25,8 +28,8 @@ export function ClipReveal({ children, className = "aspect-video" }: ClipRevealP
         timeline
           .fromTo(
             "[data-clip]",
-            { clipPath: "inset(12% 15% 12% 15% round 24px)" },
-            { clipPath: "inset(0% 0% 0% 0% round 24px)" },
+            { scale: 0.8 },
+            { scale: 1 },
             0,
           )
           .fromTo("[data-zoom]", { scale: 1.2 }, { scale: 1 }, 0);

@@ -6,7 +6,7 @@ import { InviteTag } from "@/components/sections/shared/InviteTag";
 import { cut } from "@/content/art";
 import { GULALOO_BOX, GULALOO_LETTERS } from "@/content/gulaloo-letters";
 import { gsap, useGSAP } from "@/lib/gsap";
-import { playInView } from "@/lib/play-in-view";
+import { playInView, whenNear } from "@/lib/play-in-view";
 
 const group = cut("gulaloo-group");
 const COLOURS = ["#e01b6a", "#ff5fa2", "#ffffff", "#ff8a1f", "#3d7bff"];
@@ -28,8 +28,7 @@ export function GulalooScene({ label, invite }: { label: string; invite?: string
     () => {
       const root = rootRef.current;
       if (!root) return;
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
+      const build = () => {
         const show = gsap
           .timeline({ paused: true, repeat: -1 })
           .set("[data-gu-paper]", { autoAlpha: 1 }, 0)
@@ -52,7 +51,8 @@ export function GulalooScene({ label, invite }: { label: string; invite?: string
           .to("[data-gu-letter]", { y: -32, duration: 0.22, ease: "power2.out", yoyo: true, repeat: 1, stagger: 0.07 }, 6.4)
           .to("[data-gu-colour], [data-gu-friends], [data-gu-fill], [data-gu-say]", { opacity: 0, duration: 0.5 }, 8.2);
         return playInView(root, [show]);
-      });
+      };
+      gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", () => whenNear(root, build));
     },
     { scope: rootRef },
   );
@@ -82,7 +82,7 @@ export function GulalooScene({ label, invite }: { label: string; invite?: string
       </div>
       <div className={`pf-gu-friends absolute ${invite ? "pf-gu-friends-up" : ""}`}>
         <div data-gu-friends>
-          <Image src={group.src} alt="" width={group.width} height={group.height} sizes="(min-width: 768px) 36vw, 70vw" className="h-auto w-full" />
+          <Image src={group.src} alt="" width={group.width} height={group.height} sizes="(min-width: 768px) 36vw, 48vw" className="h-auto w-full" />
         </div>
       </div>
       {invite ? <InviteTag text={invite} className="bg-[#1b3fb5] text-brand-white" /> : null}

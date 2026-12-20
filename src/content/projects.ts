@@ -456,6 +456,42 @@ const entries: Omit<Project, "gallery">[] = [
     ],
   },
   {
+    slug: "propshort",
+    name: "PropShort",
+    client: "PropShort",
+    year: 2026,
+    industry: "Property news",
+    role: "Mobile app, website",
+    services: ["Websites"],
+    summary: "Property news you can finish before the lift arrives.",
+    challenge:
+      "Property news is long, scattered and mostly about somebody else’s city. A buyer, a broker and an investor all need the same thing: what changed near me, and what does it mean.",
+    approach:
+      "One story fills one screen and stays under 60 words. You swipe up for the next one, pick your own cities, and the original source is always one tap away. The website explains this without a lecture: a building goes up floor by floor while you scroll, and the app feed moves next to it.",
+    made: "The app for iPhone and Android, and the website that introduces it. The app covers more than 70 Indian cities and can be read in several languages.",
+    tale: [
+      "A new metro line is announced. Somewhere, a flat just became worth more.",
+      "Its owner finds out three weeks later, from a cousin.",
+      "So we put the whole market under one thumb. Your city, sixty words, swipe.",
+      "Now the cousin asks the owner.",
+    ],
+    scene: { background: "linear-gradient(115deg, #ff7a2b 0%, #d93a06 100%)", ink: "#ffffff", pattern: "rays" },
+    flow: [
+      {
+        title: "The app.",
+        text: "A picture, a headline and a few clear lines. The buttons stay under the thumb, and the orange only appears where you can do something.",
+        images: folder("propshort", "PropShort app"),
+        layout: "grid",
+      },
+      {
+        title: "The website.",
+        text: "It opens at night over the city. Then a tower grows behind the text, from the first floor to a finished skyline, as you scroll to the download buttons.",
+        images: folder("web-propshort", "PropShort website"),
+        layout: "wide",
+      },
+    ],
+  },
+  {
     slug: "jmj-logistics",
     name: "JMJ Logistics",
     client: "JMJ Logistics Services, London",
