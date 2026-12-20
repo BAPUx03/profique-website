@@ -7,12 +7,13 @@ import { asServer, env, sameOrigin, TIMEOUT_MS } from "@/lib/supabase";
  * All keys stay on the server. Without them it answers 503 and the form offers WhatsApp and email instead.
  */
 
-/** The mailbox that sends the mails and gets the leads, unless MAIL_FROM or LEAD_EMAILS name others. */
-const MAILBOX = "connect@pikorua.in";
-const SENDER = "TEAM PROFIQUE";
+/** Mails leave from here. Its domain must be authenticated in Brevo, or they end up as spam. */
+const SENDER = { name: "TEAM PROFIQUE", email: "connect@profique.in" };
+/** Gets every lead, and the replies to the thank-you mail. */
+const INBOX = { name: "TEAM PROFIQUE", email: "connect@pikorua.in" };
 
 /** Thank-you mails per hour: to one address, and altogether. Keeps strangers from using the form to send mail. */
-const PER_ADDRESS = 2;
+const PER_ADDRESS = 5;
 const PER_HOUR = 40;
 
 async function saveLead(brief: Brief): Promise<boolean> {
@@ -32,25 +33,26 @@ async function mayThank(email: string): Promise<boolean> {
   return recent.length <= PER_HOUR && recent.filter((lead) => lead.email.toLowerCase() === email.toLowerCase()).length <= PER_ADDRESS;
 }
 
-async function sendMail(to: { email: string; name?: string }[], mail: { subject: string; html: string; text: string }, replyTo: { email: string; name?: string }): Promise<boolean> {
+/** The status Brevo answers with, or 0 when nothing was sent. */
+async function sendMail(to: { email: string; name?: string }[], mail: { subject: string; html: string; text: string }, replyTo: { email: string; name?: string }): Promise<number> {
   const key = env("BREVO_API_KEY");
-  if (!key || to.length === 0) return false;
+  if (!key) return 0;
   const response = await fetch("https://api.brevo.com/v3/smtp/email", {
     method: "POST",
     cache: "no-store",
     signal: AbortSignal.timeout(TIMEOUT_MS),
     headers: { "api-key": key, "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify({ sender: { name: SENDER, email: env("MAIL_FROM") ?? MAILBOX }, to, replyTo, subject: mail.subject, htmlContent: mail.html, textContent: mail.text }),
+    body: JSON.stringify({ sender: SENDER, to, replyTo, subject: mail.subject, htmlContent: mail.html, textContent: mail.text }),
   });
   if (!response.ok) console.error("lead: Brevo answered", response.status, (await response.text()).slice(0, 300));
-  return response.ok;
+  return response.status;
 }
 
 /** A service that is down must not lose the lead, so a failure only counts as "no". */
-const attempt = (task: Promise<boolean>) =>
+const attempt = <T,>(task: Promise<T>) =>
   task.catch((error: unknown) => {
     console.error("lead:", error instanceof Error ? error.message : "unknown error");
-    return false;
+    return 0;
   });
 
 export async function POST(request: Request) {
@@ -62,11 +64,12 @@ export async function POST(request: Request) {
   // People cannot see this field. A program that fills it in is told that all went well.
   if (extra) return Response.json({ ok: true });
 
-  const saved = await attempt(saveLead(brief));
-  const studio = (env("LEAD_EMAILS") ?? MAILBOX).split(",").map((email) => ({ email: email.trim() })).filter(({ email }) => email);
-  const [told] = await Promise.all([
-    attempt(sendMail(studio, leadMail(brief, saved), { email: brief.email, name: brief.name })),
-    saved ? attempt(mayThank(brief.email).then((may) => may && sendMail([{ email: brief.email, name: firstName(brief.name) === "there" ? undefined : firstName(brief.name) }], thankYouMail(brief), { email: studio[0]?.email ?? MAILBOX, name: SENDER }))) : false,
-  ]);
-  return saved || told ? Response.json({ ok: true }) : Response.json({ ok: false }, { status: 503 });
+  const saved = Boolean(await attempt(saveLead(brief)));
+  const name = firstName(brief.name);
+  const client = { email: brief.email, name: name === "there" ? undefined : name };
+  const thank = async () => (saved && (await mayThank(brief.email)) ? sendMail([client], thankYouMail(brief), INBOX) : 0);
+  const [leadMailed, thanked] = await Promise.all([attempt(sendMail([INBOX], leadMail(brief, saved), { email: brief.email, name: brief.name })), attempt(thank())]);
+  const told = leadMailed >= 200 && leadMailed < 300;
+  // The numbers show which part failed without access to the server's log.
+  return Response.json({ ok: saved || told, saved, leadMailed, thanked }, { status: saved || told ? 200 : 503 });
 }
