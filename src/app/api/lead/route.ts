@@ -1,4 +1,3 @@
-import { site } from "@/content/site";
 import { leadSchema, type Brief } from "@/lib/brief";
 import { firstName, leadMail, thankYouMail } from "@/lib/lead-mail";
 import { asServer, env, sameOrigin, TIMEOUT_MS } from "@/lib/supabase";
@@ -7,6 +6,10 @@ import { asServer, env, sameOrigin, TIMEOUT_MS } from "@/lib/supabase";
  * Receives the brief form: saves the lead in Supabase, mails the studio and thanks the client through Brevo.
  * All keys stay on the server. Without them it answers 503 and the form offers WhatsApp and email instead.
  */
+
+/** The mailbox that sends the mails and gets the leads, unless MAIL_FROM or LEAD_EMAILS name others. */
+const MAILBOX = "connect@pikorua.in";
+const SENDER = "TEAM PROFIQUE";
 
 /** Thank-you mails per hour: to one address, and altogether. Keeps strangers from using the form to send mail. */
 const PER_ADDRESS = 2;
@@ -37,7 +40,7 @@ async function sendMail(to: { email: string; name?: string }[], mail: { subject:
     cache: "no-store",
     signal: AbortSignal.timeout(TIMEOUT_MS),
     headers: { "api-key": key, "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify({ sender: { name: site.name, email: env("MAIL_FROM") ?? site.email }, to, replyTo, subject: mail.subject, htmlContent: mail.html, textContent: mail.text }),
+    body: JSON.stringify({ sender: { name: SENDER, email: env("MAIL_FROM") ?? MAILBOX }, to, replyTo, subject: mail.subject, htmlContent: mail.html, textContent: mail.text }),
   });
   if (!response.ok) console.error("lead: Brevo answered", response.status, (await response.text()).slice(0, 300));
   return response.ok;
@@ -60,10 +63,10 @@ export async function POST(request: Request) {
   if (extra) return Response.json({ ok: true });
 
   const saved = await attempt(saveLead(brief));
-  const studio = (env("LEAD_EMAILS") ?? site.email).split(",").map((email) => ({ email: email.trim() })).filter(({ email }) => email);
+  const studio = (env("LEAD_EMAILS") ?? MAILBOX).split(",").map((email) => ({ email: email.trim() })).filter(({ email }) => email);
   const [told] = await Promise.all([
     attempt(sendMail(studio, leadMail(brief, saved), { email: brief.email, name: brief.name })),
-    saved ? attempt(mayThank(brief.email).then((may) => may && sendMail([{ email: brief.email, name: firstName(brief.name) === "there" ? undefined : firstName(brief.name) }], thankYouMail(brief), { email: site.email, name: site.name }))) : false,
+    saved ? attempt(mayThank(brief.email).then((may) => may && sendMail([{ email: brief.email, name: firstName(brief.name) === "there" ? undefined : firstName(brief.name) }], thankYouMail(brief), { email: studio[0]?.email ?? MAILBOX, name: SENDER }))) : false,
   ]);
   return saved || told ? Response.json({ ok: true }) : Response.json({ ok: false }, { status: 503 });
 }
