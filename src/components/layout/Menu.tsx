@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { usePageTransition } from "@/components/layout/PageTransition";
@@ -7,15 +8,26 @@ import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { useLenis } from "@/components/motion/SmoothScroll";
 import { useMenu } from "@/components/layout/MenuContext";
-import { Logo } from "@/components/ui/Logo";
 import { navItems, site, socials } from "@/content/site";
 
 const FOCUSABLE_SELECTOR = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
+/** What the menu shows for each page: a piece of real work on its own colour. "cover" fills the frame. */
+const SHOTS: Record<string, { background: string; src: string; cover?: boolean }> = {
+  "/work": { background: "#ffd21f", src: "/work/cut/dhaasu-gulak.webp" },
+  "/pr": { background: "#0b0b0b", src: "/work/films/profique-pr.webp", cover: true },
+  "/services": { background: "#ff7a32", src: "/work/cut/pb-tub.webp" },
+  "/process": { background: "#f7f5ee", src: "/work/cut/sky-mark-fold.webp" },
+  "/about": { background: "#d7ff00", src: "/brand/profique-mark-black.svg" },
+  "/journal": { background: "#5b1fb8", src: "/work/cut/krinks-korean.webp" },
+  "/careers": { background: "#ffcc3d", src: "/work/cut/gulaloo-group.webp" },
+  "/contact": { background: "#fff1d6", src: "/work/cut/pb-bear-enjoy.webp" },
+};
+
 /**
  * Full-screen navigation overlay.
- * Open: clip-path wipe, links rise from masks, footer and preview fade in last.
- * Close: the same timeline in reverse, 25% faster.
+ * Open: a lime dot grows out of the menu button, the menu follows inside it and the links rise from their masks.
+ * Close: the same timeline in reverse, faster. The lime dot beside the links marks the one under the pointer.
  */
 export function Menu() {
   const { isOpen, close } = useMenu();
@@ -24,11 +36,15 @@ export function Menu() {
   const { navigate } = usePageTransition();
 
   const overlayRef = useRef<HTMLDivElement>(null);
+  const floodRef = useRef<HTMLDivElement>(null);
   const timelineRef = useRef<gsap.core.Timeline | null>(null);
   const lenisRef = useRef(lenis);
   const navigateRef = useRef(navigate);
   const pendingHrefRef = useRef<string | null>(null);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  // The pictures are only loaded for people who open the menu.
+  const [wasOpened, setWasOpened] = useState(false);
+  if (isOpen && !wasOpened) setWasOpened(true);
 
   useEffect(() => {
     lenisRef.current = lenis;
@@ -38,7 +54,8 @@ export function Menu() {
   useGSAP(
     () => {
       const overlay = overlayRef.current;
-      if (!overlay) return;
+      const flood = floodRef.current;
+      if (!overlay || !flood) return;
 
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const s = reduceMotion ? 0.01 : 1;
@@ -47,19 +64,19 @@ export function Menu() {
       const preview = overlay.querySelector<HTMLElement>("[data-menu-preview]");
       const fadeIn = [footer, preview].filter((el): el is HTMLElement => el !== null);
 
-      gsap.set(overlay, { clipPath: "inset(0 0 100% 0)", visibility: "hidden" });
+      gsap.set([overlay, flood], { visibility: "hidden" });
       gsap.set(links, { yPercent: 110 });
       gsap.set(fadeIn, { opacity: 0 });
 
       const timeline = gsap.timeline({
         paused: true,
         onStart: () => {
-          gsap.set(overlay, { visibility: "visible" });
+          gsap.set([overlay, flood], { visibility: "visible" });
           lenisRef.current?.stop();
           document.body.style.overflow = "hidden";
         },
         onReverseComplete: () => {
-          gsap.set(overlay, { visibility: "hidden" });
+          gsap.set([overlay, flood], { visibility: "hidden" });
           lenisRef.current?.start();
           document.body.style.overflow = "";
 
@@ -72,8 +89,9 @@ export function Menu() {
       });
 
       timeline
-        .to(overlay, { clipPath: "inset(0 0 0 0)", duration: 0.7 * s, ease: "brand" }, 0)
-        .to(links, { yPercent: 0, duration: 0.8 * s, ease: "brand", stagger: 0.06 * s }, 0.2 * s)
+        .fromTo(flood, { "--open": 0 }, { "--open": 1, duration: 0.75 * s, ease: "power3.inOut" }, 0)
+        .fromTo(overlay, { "--open": 0 }, { "--open": 1, duration: 0.75 * s, ease: "power3.inOut" }, 0.13 * s)
+        .to(links, { yPercent: 0, duration: 0.8 * s, ease: "brand", stagger: 0.045 * s }, 0.42 * s)
         .to(fadeIn, { opacity: 1, duration: 0.6 * s, ease: "brand" }, `>-${0.2 * s}`);
 
       timelineRef.current = timeline;
@@ -87,9 +105,15 @@ export function Menu() {
     if (!timeline) return;
 
     if (isOpen) {
+      const button = document.querySelector('[aria-controls="site-menu"]')?.getBoundingClientRect();
+      for (const layer of [overlayRef.current, floodRef.current]) {
+        if (!button || !layer) continue;
+        layer.style.setProperty("--from-x", `${button.left + 28}px`);
+        layer.style.setProperty("--from-y", `${button.top + button.height / 2}px`);
+      }
       timeline.timeScale(1).play();
     } else if (timeline.progress() > 0) {
-      timeline.timeScale(1.25).reverse();
+      timeline.timeScale(1.5).reverse();
     }
   }, [isOpen]);
 
@@ -146,20 +170,32 @@ export function Menu() {
     close();
   };
 
-  const previewIndex = hoveredIndex;
+  const currentIndex = navItems.findIndex((item) => pathname === item.href || pathname.startsWith(`${item.href}/`));
+  const markedIndex = hoveredIndex ?? currentIndex;
+  const previewIndex = Math.max(markedIndex, 0);
 
   return (
+    <>
+    <div ref={floodRef} aria-hidden="true" className="pf-circle invisible fixed inset-0 z-[60] bg-brand-lime" />
     <div
       ref={overlayRef}
       id="site-menu"
       role="dialog"
       aria-modal="true"
       aria-label="Site menu"
-      className="invisible fixed inset-0 z-[60] overflow-y-auto bg-brand-black"
+      className="pf-circle invisible fixed inset-0 z-[60] overflow-y-auto overflow-x-hidden bg-brand-black"
     >
       <div className="mx-auto flex min-h-full w-full max-w-[1280px] flex-col justify-between gap-16 px-[clamp(20px,4vw,64px)] pb-10 pt-28">
         <div className="flex flex-1 flex-col gap-8 md:flex-row md:items-center md:justify-between md:gap-12">
-          <nav aria-label="Primary" className="w-full md:w-[60%]">
+          <nav aria-label="Primary" className="relative w-full md:w-[60%]">
+            {/* As tall as the list, so a step is a share of its own height. */}
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 left-0 transition-[translate,opacity] duration-500 ease-[cubic-bezier(.34,1.5,.64,1)]"
+              style={{ translate: `0 ${((Math.max(markedIndex, 0) + 0.5) / navItems.length) * 100}%`, opacity: markedIndex < 0 ? 0 : 1 }}
+            >
+              <span className="block size-3 -translate-y-1/2 rounded-full bg-brand-lime md:size-4" />
+            </span>
             <ul className="flex flex-col">
               {navItems.map((item, index) => {
                 const isCurrent = item.href === pathname;
@@ -171,7 +207,6 @@ export function Menu() {
                     <Link
                       href={item.href}
                       data-menu-link
-                      data-cursor="link"
                       aria-current={isCurrent ? "page" : undefined}
                       onClick={(event) => handleNavigate(event, item.href)}
                       onMouseEnter={() => setHoveredIndex(index)}
@@ -179,15 +214,12 @@ export function Menu() {
                       onFocus={() => setHoveredIndex(index)}
                       onBlur={() => setHoveredIndex(null)}
                       className={[
-                        "inline-flex items-center gap-4 font-heading font-bold leading-[1.08] tracking-[-0.035em]",
+                        "inline-flex items-center pl-7 font-heading font-bold md:pl-10 leading-[1.08] tracking-[-0.035em]",
                         "text-[clamp(36px,10vw,56px)] md:text-[clamp(40px,6vw,88px)]",
                         "transition-[opacity] duration-normal ease-brand",
                         isDimmed ? "opacity-35" : "opacity-100",
                       ].join(" ")}
                     >
-                      <span className="w-[2ch] font-body text-sm font-bold tabular-nums text-brand-lime">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
                       {/* The shift lives on the inner label: GSAP animates the link itself and writes an inline translate. */}
                       <span
                         className={[
@@ -198,9 +230,6 @@ export function Menu() {
                       >
                         {item.label}
                       </span>
-                      {isCurrent ? (
-                        <span aria-hidden="true" className="ml-1 inline-block size-2 rounded-full bg-brand-lime" />
-                      ) : null}
                     </Link>
                   </li>
                 );
@@ -216,17 +245,21 @@ export function Menu() {
             {navItems.map((item, index) => (
               <div
                 key={item.href}
-                className={[
-                  "absolute inset-0 flex flex-col justify-between rounded-lg border border-border p-8",
-                  "bg-linear-to-br from-surface via-charcoal to-brand-black",
-                  "transition-[opacity,transform] duration-normal ease-brand",
-                  previewIndex === index ? "scale-100 opacity-100" : "scale-[0.97] opacity-0",
-                ].join(" ")}
+                data-on={previewIndex === index}
+                className="pf-menu-shot absolute inset-0 overflow-hidden rounded-[32px]"
+                style={{ background: SHOTS[item.href].background }}
               >
-                <Logo variant="mark" color="lime" height={64} alt="" />
-                <span className="font-heading text-[clamp(28px,3vw,44px)] font-bold leading-[1.08] tracking-[-0.035em]">
-                  {item.label}
-                </span>
+                {wasOpened ? (
+                  <Image
+                    src={SHOTS[item.href].src}
+                    alt=""
+                    fill
+                    sizes="480px"
+                    loading="eager"
+                    unoptimized={SHOTS[item.href].src.endsWith(".svg")}
+                    className={`transition-[scale] duration-[900ms] ease-brand ${SHOTS[item.href].cover ? "object-cover" : "object-contain p-[14%]"} ${previewIndex === index ? "scale-100" : "scale-[1.18]"}`}
+                  />
+                ) : null}
               </div>
             ))}
           </div>
@@ -238,15 +271,14 @@ export function Menu() {
         >
           <a
             href={`mailto:${site.email}`}
-            data-cursor="link"
-            className="font-heading text-2xl font-bold tracking-[-0.02em] underline-offset-[0.22em] hover:text-brand-lime md:text-3xl"
+            className="py-1 font-heading text-2xl font-bold tracking-[-0.02em] underline-offset-[0.22em] hover:text-brand-lime md:text-3xl"
           >
             {site.email}
           </a>
           <ul className="flex flex-wrap gap-6 font-body text-base">
             {socials.map((social) => (
               <li key={social.label}>
-                <a href={social.href} data-cursor="link" className="underline-offset-[0.22em] hover:text-brand-lime">
+                <a href={social.href} className="inline-block py-2.5 underline-offset-[0.22em] hover:text-brand-lime">
                   {social.label}
                 </a>
               </li>
@@ -256,5 +288,6 @@ export function Menu() {
         </div>
       </div>
     </div>
+    </>
   );
 }

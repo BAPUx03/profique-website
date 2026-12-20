@@ -39,7 +39,7 @@ export default function HomePage() {
       <WorkReel />
       <PrStage />
       <PosterMarquee />
-      <section className="container py-[clamp(72px,14vw,200px)]">
+      <section className="container py-(--section-space)">
         <SplitReveal as="h2" by="words" text="Websites and apps people enjoy using." />
         <p className="mt-4 max-w-[52ch] text-lg text-brand-white/80">A property app for India, a courier in London, a foundry full of robots. Every screen gets to the point.</p>
         <WebShelf />

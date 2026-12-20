@@ -57,7 +57,6 @@ export function JournalList({ posts, headingLevel: Heading = "h3" }: JournalList
           <li key={post.slug} className="border-b border-border">
             <TransitionLink
               href={`/journal/${post.slug}`}
-              data-cursor="link"
               onPointerEnter={() => setActive(post.slug)}
               className="group flex items-center gap-4 py-6 no-underline md:gap-8 md:py-8"
             >

@@ -4,12 +4,12 @@ import { FilmGrain } from "@/components/ui/FilmGrain";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { MenuProvider } from "@/components/layout/MenuContext";
 import { PageTransition } from "@/components/layout/PageTransition";
+import { Chrome } from "@/components/layout/Chrome";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { LiveFavicon } from "@/components/layout/LiveFavicon";
 import { Preloader } from "@/components/layout/Preloader";
 import { Menu } from "@/components/layout/Menu";
-import { Cursor } from "@/components/ui/Cursor";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -54,31 +54,38 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en" className={`${rubik.variable} ${inter.variable} h-full antialiased`}>
       <body className="min-h-full flex flex-col bg-brand-black text-brand-white">
-        <noscript>
-          <style>{"[data-preloader]{display:none}"}</style>
-        </noscript>
-        <a
-          href="#content"
-          className="fixed left-4 top-4 z-[95] -translate-y-24 rounded-pill bg-brand-lime px-6 py-3 font-bold text-brand-black focus:translate-y-0"
+        <Chrome
+          site={
+            <>
+              <noscript>
+                <style>{"[data-preloader]{display:none}"}</style>
+              </noscript>
+              <a
+                href="#content"
+                className="fixed left-4 top-4 z-[95] -translate-y-24 rounded-pill bg-brand-lime px-6 py-3 font-bold text-brand-black focus:translate-y-0"
+              >
+                Skip to content
+              </a>
+              <Preloader />
+              <SmoothScroll>
+                <PageTransition>
+                  <MenuProvider>
+                    <Header />
+                    <Menu />
+                    <div id="content" tabIndex={-1} className="flex-1 overflow-x-clip outline-none">
+                      {children}
+                    </div>
+                    <Footer />
+                  </MenuProvider>
+                </PageTransition>
+              </SmoothScroll>
+              <FilmGrain />
+              <LiveFavicon />
+            </>
+          }
         >
-          Skip to content
-        </a>
-        <Preloader />
-        <SmoothScroll>
-          <PageTransition>
-            <MenuProvider>
-              <Header />
-              <Menu />
-              <div id="content" tabIndex={-1} className="flex-1 overflow-x-clip outline-none">
-                {children}
-              </div>
-              <Footer />
-              <Cursor />
-            </MenuProvider>
-          </PageTransition>
-        </SmoothScroll>
-        <FilmGrain />
-        <LiveFavicon />
+          {children}
+        </Chrome>
       </body>
     </html>
   );

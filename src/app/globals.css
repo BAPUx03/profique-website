@@ -38,7 +38,8 @@
 
   --container: 1280px;
   --gutter: clamp(20px, 4vw, 64px);
-  --section-space: clamp(48px, 8vw, 112px);
+  /* Above and below every section. Two sections together give twice this. */
+  --section-space: clamp(48px, 6vw, 104px);
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --motion-fast: 150ms;
@@ -76,25 +77,6 @@ html {
   color-scheme: dark;
 }
 
-/* Custom cursor: native cursor hidden only when the custom one is active (fine pointer, no reduced motion). */
-html.pf-custom-cursor,
-html.pf-custom-cursor * {
-  cursor: none !important;
-}
-
-html.pf-custom-cursor input,
-html.pf-custom-cursor textarea,
-html.pf-custom-cursor select,
-html.pf-custom-cursor [contenteditable="true"] {
-  cursor: text !important;
-}
-
-/* A modal sits above the custom cursor, so the native one comes back inside it. */
-html.pf-custom-cursor dialog,
-html.pf-custom-cursor dialog * {
-  cursor: auto !important;
-}
-
 .media-dialog::backdrop {
   background: rgba(11, 11, 11, 0.88);
 }
@@ -119,87 +101,6 @@ html.pf-custom-cursor dialog * {
   from {
     opacity: 0;
   }
-}
-
-.pf-cursor {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  pointer-events: none;
-  mix-blend-mode: difference;
-  opacity: 0;
-  transition: opacity var(--motion-fast) var(--ease);
-}
-
-.pf-cursor-dot,
-.pf-cursor-ring {
-  position: absolute;
-  top: 0;
-  left: 0;
-  border-radius: 999px;
-  transition:
-    width var(--motion-normal) var(--ease),
-    height var(--motion-normal) var(--ease),
-    background-color var(--motion-normal) var(--ease),
-    border-color var(--motion-normal) var(--ease),
-    opacity var(--motion-normal) var(--ease);
-}
-
-.pf-cursor-dot {
-  width: 8px;
-  height: 8px;
-  background: var(--brand-white);
-}
-
-.pf-cursor-ring {
-  width: 36px;
-  height: 36px;
-  border: 1px solid var(--brand-white);
-  display: grid;
-  place-items: center;
-}
-
-.pf-cursor-label {
-  opacity: 0;
-  font-family: var(--font-body);
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--brand-black);
-  transition: opacity var(--motion-normal) var(--ease);
-}
-
-.pf-cursor[data-state="view"] {
-  mix-blend-mode: normal;
-}
-
-.pf-cursor[data-state="link"] .pf-cursor-ring {
-  width: 56px;
-  height: 56px;
-}
-
-.pf-cursor[data-state="link"] .pf-cursor-dot {
-  opacity: 0;
-}
-
-.pf-cursor[data-state="view"] .pf-cursor-ring {
-  width: 88px;
-  height: 88px;
-  background: var(--brand-lime);
-  border-color: transparent;
-  mix-blend-mode: normal;
-}
-
-.pf-cursor[data-state="view"] .pf-cursor-dot {
-  opacity: 0;
-}
-
-.pf-cursor[data-state="view"] .pf-cursor-label {
-  opacity: 1;
-}
-
-.pf-cursor[data-state="text"] .pf-cursor-dot,
-.pf-cursor[data-state="text"] .pf-cursor-ring {
-  opacity: 0;
 }
 
 .container {
@@ -301,26 +202,300 @@ a {
   transform-origin: left;
 }
 
-/* Button fill that rises from the bottom edge. */
-.fill-up {
+/* The studio's full stop. It ends headings, fills buttons and opens the menu. Sized by the text it follows. */
+.pf-dot {
+  display: inline-block;
+  width: 0.17em;
+  height: 0.17em;
+  margin-left: 0.07em;
+  border-radius: 999px;
+  background: var(--brand-lime);
+}
+
+/* The dot of the hero can be picked up and thrown. The invisible ring makes it easy to catch with a finger. */
+.pf-dot[data-loose] {
+  position: relative;
+  z-index: 5;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.pf-dot[data-loose]::after {
+  content: "";
+  position: absolute;
+  inset: -18px;
+  border-radius: 999px;
+}
+
+.pf-dot[data-held] {
+  cursor: grabbing;
+}
+
+.pf-btn {
   position: relative;
   isolation: isolate;
   overflow: hidden;
 }
 
-.fill-up::before {
+.pf-btn-dot {
+  position: relative;
+  flex: none;
+  width: 8px;
+  height: 8px;
+}
+
+.pf-btn-dot::before,
+.pf-btn-menu::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--dot);
+  transition: scale 550ms var(--ease);
+}
+
+/* The menu button has its plus sign there, so the dot waits behind it. */
+.pf-btn-menu::before {
+  left: 24px;
+  top: calc(50% - 4px);
+  scale: 0;
+}
+
+.pf-btn-dot svg {
+  position: absolute;
+  inset: -3px;
+  width: 14px;
+  height: 14px;
+  scale: 0;
+  transition: scale var(--motion-normal) var(--ease);
+}
+
+.pf-btn:is(:focus-visible, :active):not(:disabled) {
+  color: var(--on);
+  border-color: var(--edge, var(--dot));
+}
+
+.pf-btn:is(:focus-visible, :active):not(:disabled) .pf-btn-dot::before,
+.pf-btn-menu:is(:focus-visible, :active)::before {
+  scale: 110;
+}
+
+.pf-btn:is(:focus-visible, :active):not(:disabled) .pf-btn-dot svg {
+  scale: 1;
+}
+
+@media (hover: hover) {
+  .pf-btn:hover:not(:disabled) {
+    color: var(--on);
+    border-color: var(--edge, var(--dot));
+  }
+
+  .pf-btn:hover:not(:disabled) .pf-btn-dot::before,
+  .pf-btn-menu:hover::before {
+    scale: 110;
+  }
+
+  .pf-btn:hover:not(:disabled) .pf-btn-dot svg {
+    scale: 1;
+    transition-delay: 120ms;
+  }
+}
+
+/* It worked: the dot stays open and shows a tick. */
+.pf-btn[data-done] {
+  color: var(--on);
+  border-color: var(--edge, var(--dot));
+}
+
+.pf-btn[data-done] .pf-btn-dot::before {
+  scale: 110;
+}
+
+.pf-btn[data-done] .pf-btn-dot svg {
+  scale: 1;
+}
+
+/* On its way: the dot beats. */
+.pf-btn[data-busy]:disabled {
+  opacity: 1;
+  cursor: progress;
+}
+
+.pf-btn[data-busy] .pf-btn-dot::before {
+  animation: pf-beat 700ms ease-in-out infinite alternate;
+}
+
+@keyframes pf-beat {
+  from {
+    scale: 0.6;
+  }
+  to {
+    scale: 2;
+  }
+}
+
+/* Answers in the brief form. The chosen one is filled by its dot, like a button. */
+.pf-chip {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.pf-chip::before {
+  content: "";
+  flex: none;
+  z-index: -1;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--brand-charcoal);
+  transition: scale 550ms var(--ease), background-color var(--motion-normal) var(--ease);
+}
+
+.peer:checked + .pf-chip::before {
+  background: var(--brand-lime);
+  scale: 80;
+}
+
+.pf-chip::after {
+  content: "";
+  position: absolute;
+  left: 20px;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--brand-black);
+  scale: 0;
+  transition: scale var(--motion-normal) var(--ease);
+}
+
+.peer:checked + .pf-chip::after {
+  scale: 1;
+  transition-delay: 150ms;
+}
+
+/* Numbers and answers in the admin panel. Like a button, the dot fills the chosen one. --dot is the colour of the status. */
+.pf-tile {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.pf-tile-dot {
+  position: relative;
+  flex: none;
+  width: 10px;
+  height: 10px;
+}
+
+.pf-tile-dot::before,
+.pf-tile-dot::after {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: -1;
-  background: var(--brand-lime);
-  transform: scaleY(0);
-  transform-origin: bottom;
-  transition: transform 400ms var(--ease);
+  border-radius: 999px;
+  background: var(--dot);
+  transition: scale 550ms var(--ease);
 }
 
-.fill-up:hover::before {
-  transform: scaleY(1);
+.pf-tile-dot::before {
+  z-index: -1;
+}
+
+.pf-tile-dot::after {
+  background: var(--brand-black);
+  scale: 0;
+}
+
+.pf-tile:is([aria-pressed="true"], [aria-checked="true"]) .pf-tile-dot::before {
+  scale: 90;
+}
+
+.pf-tile:is([aria-pressed="true"], [aria-checked="true"]) .pf-tile-dot::after {
+  scale: 0.8;
+}
+
+/* The ring of the header logo draws itself, and again under the pointer. */
+.pf-lockup [data-icon-ring] {
+  stroke-dasharray: 1;
+  animation: pf-ring 1100ms var(--ease) 200ms both;
+}
+
+.pf-lockup [data-icon-disc] {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: scale 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes pf-ring {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* The same drawing under another name, so that it starts again. */
+@keyframes pf-ring-again {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (hover: hover) {
+  .group:hover .pf-lockup [data-icon-ring] {
+    animation: pf-ring-again 900ms var(--ease) both;
+  }
+
+  .group:hover .pf-lockup [data-icon-disc] {
+    scale: 1.06;
+  }
+}
+
+/* The visiting card on the contact page. Its light follows the pointer. */
+.pf-card {
+  perspective: 1100px;
+  container-type: inline-size;
+}
+
+.pf-card-shine::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--shine-x, 30%) var(--shine-y, 0%), rgb(255 255 255 / 0.55), transparent 55%);
+  opacity: 0;
+  transition: opacity 400ms var(--ease);
+}
+
+@media (hover: hover) {
+  .pf-card:hover .pf-card-shine::before {
+    opacity: 1;
+  }
+}
+
+/* Circles that open from a point: the menu and the change of page. --open goes from 0 to 1. */
+.pf-circle {
+  --open: 0;
+  clip-path: circle(calc(var(--open) * 150vmax) at var(--from-x, 50%) var(--from-y, 50%));
+}
+
+/* Pictures in the menu. The new one opens over the old one, which leaves when it is covered. */
+.pf-menu-shot {
+  clip-path: circle(0% at 0% 100%);
+  transition: clip-path 0s 600ms;
+}
+
+.pf-menu-shot[data-on="true"] {
+  z-index: 1;
+  clip-path: circle(150% at 0% 100%);
+  transition: clip-path 600ms var(--ease);
 }
 
 /* Static logo reveal: clip-path wipe, used by <Logo animated />. */
@@ -387,9 +562,11 @@ a {
   }
 }
 
-/* Scenes have a fixed size, so the browser can skip the ones that are not on screen. */
-[class*="container-type:size"] {
-  content-visibility: auto;
+/* Scenes have a fixed size, so the browser can skip the ones that are not on screen. loadAhead() in play-in-view.ts fetches their pictures. */
+@media (prefers-reduced-motion: no-preference) {
+  [class*="container-type:size"] {
+    content-visibility: auto;
+  }
 }
 
 .pf-rays {
@@ -461,6 +638,11 @@ a {
   gap: 5cqh;
 }
 
+/* Leaves room for the line and the button below the logo. */
+.pf-sky-invite {
+  height: 78%;
+}
+
 .pf-sky-plane {
   width: min(56cqw, 60cqh);
 }
@@ -470,6 +652,10 @@ a {
 }
 
 @container (min-aspect-ratio: 8/5) {
+  .pf-sky-invite {
+    height: 90%;
+  }
+
   .pf-sky-logo {
     --logo: min(80cqw, 240cqh);
     flex-direction: row;

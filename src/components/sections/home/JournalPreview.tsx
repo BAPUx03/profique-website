@@ -1,13 +1,14 @@
+import { SplitReveal } from "@/components/motion/SplitReveal";
 import { TransitionLink } from "@/components/motion/TransitionLink";
 import { JournalList } from "@/components/sections/shared/JournalList";
 import { journal } from "@/content/journal";
 
 export function JournalPreview() {
   return (
-    <section className="container py-[clamp(72px,14vw,200px)]">
+    <section className="container py-(--section-space)">
       <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
-        <h2>Notes from the studio.</h2>
-        <TransitionLink href="/journal" data-cursor="link" className="group py-2 font-bold no-underline">
+        <SplitReveal as="h2" by="words" text="Notes from the studio." />
+        <TransitionLink href="/journal" className="group py-2 font-bold no-underline">
           <span className="draw-underline">View all notes</span>
         </TransitionLink>
       </div>

@@ -29,7 +29,7 @@ export function LogoWall({ logos }: { logos: LogoEntry[] }) {
       {logos.map((logo) => (
         <li key={logo.name} className="max-md:w-[76vw] max-md:max-w-[360px]">
           {logo.href ? (
-            <TransitionLink href={logo.href} data-cursor="view" className="group block no-underline">
+            <TransitionLink href={logo.href} className="group block no-underline">
               <LogoCard logo={logo} />
             </TransitionLink>
           ) : (

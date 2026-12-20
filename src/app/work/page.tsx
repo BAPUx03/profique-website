@@ -35,7 +35,7 @@ const filmGroups = projects
   .map((project) => ({ name: project.name, films: films.filter((film) => film.project === project.slug) }))
   .filter((group) => group.films.length > 0);
 
-const SECTION = "container scroll-mt-20 py-[clamp(64px,11vw,160px)]";
+const SECTION = "container scroll-mt-20 py-(--section-space)";
 
 const INTRO = "mt-4 max-w-[56ch] text-lg text-brand-white/80";
 
@@ -49,7 +49,6 @@ export default function WorkPage() {
               <li key={id}>
                 <a
                   href={`#${id}`}
-                  data-cursor="link"
                   className="inline-flex min-h-11 items-center whitespace-nowrap rounded-pill border border-border px-5 font-semibold no-underline transition-colors duration-normal hover:border-brand-white"
                 >
                   {label}

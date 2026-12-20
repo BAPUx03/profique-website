@@ -7,7 +7,7 @@ import { projects } from "@/content/projects";
 import { navItems, site, socials } from "@/content/site";
 import type { NavItem } from "@/content/types";
 
-const LINK = "group inline-block py-1 no-underline";
+const LINK = "group inline-block py-1 no-underline pointer-coarse:py-2.5";
 const LABEL = "text-[13px] font-semibold uppercase tracking-[0.08em] text-muted";
 
 const workLinks: NavItem[] = [
@@ -28,7 +28,7 @@ function LinkColumn({ title, links, className = "" }: { title: string; links: Na
       <ul className="mt-4">
         {links.map((item) => (
           <li key={item.href}>
-            <TransitionLink href={item.href} data-cursor="link" className={LINK}>
+            <TransitionLink href={item.href} className={LINK}>
               <span className="draw-underline">{item.label}</span>
             </TransitionLink>
           </li>
@@ -40,7 +40,7 @@ function LinkColumn({ title, links, className = "" }: { title: string; links: Na
 
 function ContactRow({ label, children }: { label: string; children: ReactNode }) {
   return (
-    <div className="grid gap-1 border-b border-border py-5 sm:grid-cols-[120px_1fr] sm:items-center sm:gap-4">
+    <div className="grid gap-1 border-b border-border py-5 pointer-coarse:py-3 sm:grid-cols-[120px_1fr] sm:items-center sm:gap-4">
       <dt className={LABEL}>{label}</dt>
       <dd className="min-w-0 text-[clamp(17px,1.5vw,21px)] font-semibold">{children}</dd>
     </div>
@@ -49,7 +49,7 @@ function ContactRow({ label, children }: { label: string; children: ReactNode })
 
 export function Footer() {
   return (
-    <footer className="overflow-hidden bg-brand-black pt-[clamp(72px,9vw,136px)]">
+    <footer className="overflow-hidden bg-brand-black pt-(--section-space)">
       <div className="container">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-6">
           <div className="lg:col-span-6">
@@ -66,7 +66,7 @@ export function Footer() {
               <CopyEmail email={site.email} />
             </ContactRow>
             <ContactRow label="Phone">
-              <a href={`tel:${site.phone.replaceAll(" ", "")}`} data-cursor="link" className={LINK}>
+              <a href={`tel:${site.phone.replaceAll(" ", "")}`} className={LINK}>
                 <span className="draw-underline">{site.phone}</span>
               </a>
             </ContactRow>
@@ -74,7 +74,7 @@ export function Footer() {
               <ul className="flex flex-wrap gap-x-8 gap-y-1">
                 {socials.map((social) => (
                   <li key={social.label}>
-                    <a href={social.href} target="_blank" rel="noopener noreferrer" data-cursor="link" className={LINK}>
+                    <a href={social.href} target="_blank" rel="noopener noreferrer" className={LINK}>
                       <span className="draw-underline">{social.label}</span>
                       <span aria-hidden="true"> ↗</span>
                     </a>
@@ -86,7 +86,7 @@ export function Footer() {
           </dl>
         </div>
 
-        <div className="mt-[clamp(64px,8vw,112px)] grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-12">
+        <div className="mt-(--section-space) grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-12">
           <LinkColumn title="Explore" links={navItems} className="lg:col-span-3" />
           <LinkColumn title="Our work" links={workLinks} className="lg:col-span-3" />
           <nav aria-label="Brands" className="col-span-2 lg:col-span-6">
@@ -94,7 +94,7 @@ export function Footer() {
             <ul className="mt-4 columns-2 gap-x-6">
               {brandLinks.map((item) => (
                 <li key={item.href} className="break-inside-avoid">
-                  <TransitionLink href={item.href} data-cursor="link" className={LINK}>
+                  <TransitionLink href={item.href} className={LINK}>
                     <span className="draw-underline">{item.label}</span>
                   </TransitionLink>
                 </li>
@@ -105,10 +105,10 @@ export function Footer() {
 
         <div className="mt-16 flex flex-wrap items-center gap-x-8 gap-y-2 border-t border-border pt-6 text-[15px] text-muted">
           <p>© 2026 {site.name}</p>
-          <TransitionLink href="/privacy" data-cursor="link" className={LINK}>
+          <TransitionLink href="/privacy" className={LINK}>
             <span className="draw-underline">Privacy</span>
           </TransitionLink>
-          <TransitionLink href="/terms" data-cursor="link" className={LINK}>
+          <TransitionLink href="/terms" className={LINK}>
             <span className="draw-underline">Terms</span>
           </TransitionLink>
           <div className="sm:ml-auto">

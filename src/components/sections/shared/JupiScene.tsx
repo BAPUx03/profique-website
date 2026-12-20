@@ -122,6 +122,7 @@ export function JupiScene({ label, tagline, invite = false }: { label: string; t
       </svg>
       {invite ? (
         <span
+          data-sign
           aria-hidden="true"
           className="absolute bottom-[4cqh] left-1/2 inline-flex min-h-10 -translate-x-1/2 items-center whitespace-nowrap rounded-pill px-5 text-[15px] font-bold transition-[scale] duration-normal ease-brand group-hover:scale-105"
           style={{ background: MULBERRY, color: "#fff0d2" }}

@@ -1,3 +1,4 @@
+import { tintOf } from "@/lib/tint";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SplitReveal } from "@/components/motion/SplitReveal";
@@ -66,7 +67,7 @@ export default async function CaseStudyPage({ params }: CaseStudyProps) {
   };
 
   return (
-    <main>
+    <main data-tint={tintOf(project)}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
@@ -83,7 +84,7 @@ export default async function CaseStudyPage({ params }: CaseStudyProps) {
         {web?.url ? (
           <div className="mt-8 flex flex-wrap gap-x-8 gap-y-1">
             {[[`Visit ${web.address}`, web.url], ...(web.app ? [["App Store", web.app.ios], ["Google Play", web.app.android]] : [])].map(([text, href]) => (
-              <a key={href} href={href} target="_blank" rel="noopener noreferrer" data-cursor="link" className="group inline-block py-2 text-lg font-bold no-underline">
+              <a key={href} href={href} target="_blank" rel="noopener noreferrer" className="group inline-block py-2 text-lg font-bold no-underline">
                 <span className="draw-underline">{text} ↗</span>
               </a>
             ))}
@@ -96,7 +97,7 @@ export default async function CaseStudyPage({ params }: CaseStudyProps) {
 
       <BrandTale lines={project.tale} name={project.name} />
 
-      <div className="container flex flex-col gap-[clamp(48px,9vw,128px)] pb-[clamp(72px,14vw,200px)]">
+      <div className="container flex flex-col gap-(--section-space) pb-(--section-space)">
         {chapters.map(([title, text]) => (
           <section key={title} className="grid gap-6 md:grid-cols-12">
             <SplitReveal as="h2" text={title} className="md:col-span-5" />
@@ -106,12 +107,12 @@ export default async function CaseStudyPage({ params }: CaseStudyProps) {
       </div>
 
       {project.story ? (
-        <div className="container pb-[clamp(72px,14vw,200px)]">
+        <div className="container pb-(--section-space)">
           <BrandStorySection story={project.story} />
         </div>
       ) : null}
 
-      <div className="container pb-[clamp(72px,14vw,200px)]">
+      <div className="container pb-(--section-space)">
         <BrandFlow project={project} />
       </div>
 
@@ -123,13 +124,12 @@ export default async function CaseStudyPage({ params }: CaseStudyProps) {
 
       <TransitionLink
         href={`/work/${next.slug}`}
-        data-cursor="view"
         className="group relative block overflow-hidden border-t border-border no-underline"
       >
         <span className="absolute inset-0 scale-105 opacity-0 transition-[opacity,scale] duration-reveal ease-brand group-hover:scale-100 group-hover:opacity-45 group-focus-visible:opacity-45 [@media(hover:none)]:opacity-35">
           <ProjectScene project={next} decorative />
         </span>
-        <span className="container relative block py-[clamp(72px,14vw,200px)]">
+        <span className="container relative block py-(--section-space)">
           <span className="block text-muted">Next project</span>
           <span className="mt-4 block font-heading text-[clamp(40px,9vw,136px)] font-bold leading-none tracking-[-0.035em]">
             {next.name}

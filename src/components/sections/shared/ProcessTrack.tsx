@@ -1,3 +1,4 @@
+import { SplitReveal } from "@/components/motion/SplitReveal";
 import { HorizontalPin } from "@/components/motion/HorizontalPin";
 import { processPhases } from "@/content/process";
 
@@ -7,7 +8,7 @@ export function ProcessTrack() {
       <HorizontalPin
         label="Our process, four phases"
         header={
-          <h2>Four phases. No surprises.</h2>
+          <SplitReveal as="h2" by="words" text="Four phases. No surprises." />
         }
       >
         {processPhases.map((phase) => (

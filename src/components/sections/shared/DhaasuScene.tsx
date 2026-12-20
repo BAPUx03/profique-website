@@ -127,6 +127,7 @@ export function DhaasuScene({ label, priority = false, invite = false }: { label
 
       {invite ? (
         <span
+          data-sign
           aria-hidden="true"
           className="absolute bottom-[3cqh] left-1/2 inline-flex min-h-10 -translate-x-1/2 items-center whitespace-nowrap rounded-pill bg-[#ffd400] px-5 text-[15px] font-bold text-[#1d2f66] transition-[scale] duration-normal ease-brand group-hover:scale-105"
         >

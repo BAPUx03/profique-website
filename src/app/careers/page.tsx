@@ -1,3 +1,4 @@
+import { SplitReveal } from "@/components/motion/SplitReveal";
 import { FinalCta } from "@/components/sections/shared/FinalCta";
 import { PageHero } from "@/components/sections/shared/PageHero";
 import { Accordion } from "@/components/ui/Accordion";
@@ -23,7 +24,6 @@ function RoleDetail({ role }: { role: Role }) {
         </ul>
         <a
           href={`mailto:${site.email}?subject=${subject}`}
-          data-cursor="link"
           className="mt-6 inline-flex min-h-12 items-center rounded-pill bg-brand-lime px-6 font-bold text-brand-black no-underline hover:bg-brand-lime-hover"
         >
           Apply by email
@@ -38,7 +38,7 @@ export default function CareersPage() {
     <main>
       <PageHero title="Careers" intro={intro} />
       <section className="container">
-        <h2>What you can expect.</h2>
+        <SplitReveal as="h2" by="words" text="What you can expect." />
         <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {perks.map((perk) => (
             <div key={perk.title} className="border-t border-border pt-6">
@@ -48,12 +48,12 @@ export default function CareersPage() {
           ))}
         </div>
       </section>
-      <section className="container py-[clamp(72px,14vw,200px)]">
-        <h2 className="mb-10">Open roles.</h2>
+      <section className="container py-(--section-space)">
+        <SplitReveal as="h2" by="words" text="Open roles." className="mb-10" />
         {roles.length === 0 ? (
           <p className="max-w-[48ch] text-lg text-brand-white/80">
             There are no open roles right now, but we are always happy to see good work. Send your portfolio to{" "}
-            <a href={`mailto:${site.email}?subject=Portfolio`} data-cursor="link">
+            <a href={`mailto:${site.email}?subject=Portfolio`}>
               {site.email}
             </a>
             .

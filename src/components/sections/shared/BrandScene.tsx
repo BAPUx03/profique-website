@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useRef, type CSSProperties } from "react";
 import type { Scene } from "@/content/types";
 import { gsap, useGSAP } from "@/lib/gsap";
+import { loadAhead } from "@/lib/play-in-view";
 
 /**
  * Animated landscape made from a client's own packs. It fills its positioned parent.
@@ -37,7 +38,11 @@ export function BrandScene({ scene, label, priority = false }: { scene: Scene; l
         // The float only runs while the scene can be seen.
         const observer = new IntersectionObserver(([entry]) => root.classList.toggle("pf-scene-on", entry.isIntersecting));
         observer.observe(root);
-        return () => observer.disconnect();
+        const stopLoading = loadAhead(root);
+        return () => {
+          observer.disconnect();
+          stopLoading();
+        };
       });
 
       mm.add("(pointer: fine) and (prefers-reduced-motion: no-preference)", () => {

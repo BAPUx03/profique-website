@@ -2,7 +2,7 @@
 
 import { TransitionLink } from "@/components/motion/TransitionLink";
 import { useEffect, useState } from "react";
-import { Logo } from "@/components/ui/Logo";
+import { BrandLockup } from "@/components/brand/BrandLockup";
 import { Button, RollingLabel } from "@/components/ui/Button";
 import { useMenu } from "@/components/layout/MenuContext";
 
@@ -60,8 +60,8 @@ export function Header() {
     >
       <span aria-hidden="true" className="pf-read-line absolute inset-x-0 -bottom-px h-0.5 bg-brand-lime" />
       <div className="container flex h-full items-center justify-between">
-        <TransitionLink href="/" data-cursor="link" className="inline-flex">
-          <Logo variant="wordmark" color="white" height={27} priority />
+        <TransitionLink href="/" className="group inline-flex py-1">
+          <BrandLockup />
         </TransitionLink>
 
         <div className="flex items-center gap-3">
@@ -74,8 +74,7 @@ export function Header() {
             onClick={toggle}
             aria-expanded={isOpen}
             aria-controls="site-menu"
-            data-cursor="link"
-            className="group inline-flex min-h-12 cursor-pointer items-center gap-3 rounded-pill border border-brand-white bg-transparent px-5 py-3 font-body text-[15px] font-bold leading-[1.25] text-brand-white transition-[background-color] duration-fast ease-brand hover:bg-surface active:scale-[0.98]"
+            className="pf-btn pf-btn-menu group inline-flex min-h-12 cursor-pointer items-center gap-3 rounded-pill border border-brand-white bg-transparent px-5 py-3 font-body text-[15px] font-bold leading-[1.25] text-brand-white transition-[color,border-color,scale] duration-normal ease-brand [--dot:var(--brand-lime)] [--on:var(--brand-black)] active:scale-[0.98]"
           >
             <span aria-hidden="true" className={`relative block size-4 transition-transform duration-normal ease-brand ${isOpen ? "rotate-45" : "rotate-0"}`}>
               <span className="absolute left-0 top-1/2 h-[1.5px] w-4 -translate-y-1/2 bg-current" />

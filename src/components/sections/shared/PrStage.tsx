@@ -87,9 +87,9 @@ export function PrStage({ page = false }: { page?: boolean }) {
 
   return (
     <section ref={rootRef} id="pr" data-pr-stage aria-labelledby="pr-title" className="relative min-h-svh overflow-clip bg-brand-black">
-      <div data-pr-body className={`container relative py-[clamp(72px,9vw,128px)] ${page ? "pt-[clamp(120px,12vw,180px)]" : ""}`}>
+      <div data-pr-body className={`container relative py-(--section-space) ${page ? "pt-[clamp(120px,12vw,180px)]" : ""}`}>
         <div className="grid items-end gap-8 md:grid-cols-12 md:gap-12">
-          <div className="md:col-span-8">
+          <div className="md:col-span-7 lg:col-span-8">
             <Title id="pr-title" data-pr-rise className="text-[clamp(46px,9vw,136px)] leading-[0.94]">
               Good work deserves to be <span className="text-brand-lime">seen.</span>
             </Title>
@@ -97,8 +97,8 @@ export function PrStage({ page = false }: { page?: boolean }) {
               PR and marketing for public figures, companies and local businesses. We find the story, film it, write it in the language people speak and keep it in front of them week after week.
             </p>
           </div>
-          <div data-pr-rise className="md:col-span-4">
-            <button type="button" aria-haspopup="dialog" onClick={() => setFilm(true)} data-cursor="view" data-cursor-label="Play" className="group flex w-full cursor-pointer items-center gap-5 rounded-[24px] bg-brand-lime p-4 text-left text-brand-black" data-focus="dark">
+          <div data-pr-rise className="md:col-span-5 lg:col-span-4">
+            <button type="button" aria-haspopup="dialog" onClick={() => setFilm(true)} className="group flex w-full cursor-pointer items-center gap-5 rounded-[24px] bg-brand-lime p-4 text-left text-brand-black" data-focus="dark">
               <span className="relative block aspect-[9/16] w-[38%] max-w-[150px] shrink-0 overflow-hidden rounded-[16px] bg-brand-black">
                 <LoopingVideo src={`${FILM}-loop.mp4`} poster={`${FILM}.webp`} />
               </span>
@@ -128,7 +128,7 @@ export function PrStage({ page = false }: { page?: boolean }) {
           <PrShowcase heading={page ? "h2" : "h3"} />
         </div>
         {page ? null : (
-          <TransitionLink href="/pr" data-cursor="link" className="group mt-12 inline-block py-2 text-lg font-bold no-underline">
+          <TransitionLink href="/pr" className="group mt-12 inline-block py-2 text-lg font-bold no-underline">
             <span className="draw-underline">More about our PR work →</span>
           </TransitionLink>
         )}

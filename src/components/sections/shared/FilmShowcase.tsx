@@ -17,8 +17,6 @@ function FilmCard({ film, onOpen }: { film: Film; onOpen: () => void }) {
     <button
       type="button"
       onClick={onOpen}
-      data-cursor="view"
-      data-cursor-label="Play"
       className="group block w-full cursor-pointer text-left"
     >
       <span className={`relative block overflow-hidden rounded-[24px] bg-surface ${landscape ? "aspect-video" : "aspect-[9/16]"}`}>
@@ -71,7 +69,7 @@ export function FilmShowcase({ groups, title, intro, id }: FilmShowcaseProps) {
   useGSAP(() => ScrollTrigger.refresh(), { scope: rootRef, dependencies: [selected] });
 
   return (
-    <section ref={rootRef} id={id} className="container scroll-mt-20 py-[clamp(64px,11vw,160px)]">
+    <section ref={rootRef} id={id} className="container scroll-mt-20 py-(--section-space)">
       <SplitReveal as="h2" by="words" text={title} />
       {intro ? <p className="mt-4 max-w-[48ch] text-brand-white/80">{intro}</p> : null}
       {groups.length > 1 ? (

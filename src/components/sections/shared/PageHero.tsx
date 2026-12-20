@@ -3,19 +3,17 @@ import { SplitReveal } from "@/components/motion/SplitReveal";
 
 interface PageHeroProps {
   title: string;
-  accent?: string;
   intro?: string;
   /** "long" wraps by word at a smaller size, for article and project titles. */
   size?: "giant" | "long";
   children?: ReactNode;
 }
 
-export function PageHero({ title, accent = ".", intro, size = "giant", children }: PageHeroProps) {
+export function PageHero({ title, intro, size = "giant", children }: PageHeroProps) {
   return (
-    <header className="container pb-[clamp(48px,7vw,96px)] pt-[clamp(140px,18vw,240px)]">
+    <header className="container pb-[clamp(32px,4vw,56px)] pt-[clamp(116px,13vw,176px)]">
       <SplitReveal
-        text={title}
-        accent={accent}
+        text={`${title}.`}
         by={size === "giant" ? "chars" : "words"}
         className={
           size === "giant"

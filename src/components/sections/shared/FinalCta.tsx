@@ -1,11 +1,13 @@
+import { DotOpen } from "@/components/motion/DotOpen";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { SlideLines } from "@/components/motion/SlideLines";
 import { Button } from "@/components/ui/Button";
 
 export function FinalCta() {
   return (
-    <section data-focus="dark" className="overflow-hidden bg-brand-lime text-brand-black">
-      <div className="container py-[clamp(72px,14vw,200px)]">
+    <section data-focus="dark" className="overflow-hidden text-brand-black">
+      <DotOpen className="bg-brand-lime">
+      <div className="container py-[calc(var(--section-space)*1.4)]">
         <SlideLines
           lines={["Have an idea?", "Let’s make it real."]}
           className="text-[clamp(36px,9.5vw,136px)] leading-none"
@@ -24,6 +26,7 @@ export function FinalCta() {
         </div>
         <p className="mt-8 font-semibold">We usually reply within 24 hours.</p>
       </div>
+      </DotOpen>
     </section>
   );
 }

@@ -127,6 +127,7 @@ export function KhakhraScene({ label, priority = false, invite = false }: Khakhr
       </div>
       {invite ? (
         <span
+          data-sign
           aria-hidden="true"
           className="pf-khakhra-invite absolute inline-flex min-h-10 items-center whitespace-nowrap rounded-pill bg-[#ffbc22] px-5 text-[15px] font-bold text-[#460232] transition-[scale] duration-normal ease-brand group-hover:scale-105"
         >

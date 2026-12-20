@@ -1,5 +1,6 @@
 import { site } from "@/content/site";
 import type { Brief } from "@/lib/brief";
+import { phoneDigits, whatsappReply } from "@/lib/reply";
 
 /** Each kind of work has its own colour, so the mail a client gets looks like their project. First match wins. */
 const COLOURS: Record<Brief["types"][number], { main: string; ink: string; line: string }> = {
@@ -23,59 +24,88 @@ export function firstName(name: string): string {
   return /^[\p{L}\p{M}'’-]{2,24}$/u.test(first) ? first : "there";
 }
 
-function frame(main: string, body: string) {
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="color-scheme" content="light only"></head>
-<body style="margin:0;background:#efefec;font-family:Arial,Helvetica,sans-serif;color:#0b0b0b">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#efefec"><tr><td align="center" style="padding:24px 12px">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:24px;overflow:hidden">
-<tr><td style="background:#0b0b0b;padding:26px 32px"><img src="${site.url}/brand/profique-wordmark-white.png" width="150" alt="PROFIQUE" style="display:block;border:0;color:#ffffff;font-size:24px;font-weight:bold"></td></tr>
-<tr><td style="height:8px;background:${main};font-size:0;line-height:0">&nbsp;</td></tr>
+const PAPER = "#efefec";
+const MUTED = "#66665f";
+const LINE = "#e2e2dd";
+
+/** Mail programs know only old HTML: tables, inline styles and no web fonts. `preview` is the line shown beside the subject. */
+function frame({ preview, hero, body }: { preview: string; hero: string; body: string }) {
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light only"></head>
+<body style="margin:0;padding:0;background:${PAPER};font-family:Arial,Helvetica,sans-serif;color:#0b0b0b;-webkit-text-size-adjust:100%">
+<div style="display:none;max-height:0;overflow:hidden;font-size:1px;line-height:1px;color:${PAPER}">${preview}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${PAPER}"><tr><td align="center" style="padding:28px 12px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;background:#ffffff;border-radius:28px;overflow:hidden">
+<tr><td style="background:#0b0b0b;padding:24px 32px"><a href="${site.url}" style="color:#ffffff;text-decoration:none"><img src="${site.url}/brand/profique-lockup-mail.png" width="168" height="46" alt="PROFIQUE" style="display:block;border:0;color:#ffffff;font-size:24px;font-weight:bold"></a></td></tr>
+${hero}
 ${body}
-<tr><td style="background:#0b0b0b;color:#ffffff;padding:26px 32px;font-size:14px;line-height:1.7"><b>PROFIQUE</b><br><a href="tel:${site.phone.replaceAll(" ", "")}" style="color:#ffffff">${site.phone}</a> &nbsp;·&nbsp; <a href="mailto:${site.email}" style="color:#ffffff">${site.email}</a><br><a href="${site.url}" style="color:#ffffff">${site.url.replace(/^https?:\/\//, "")}</a></td></tr>
+<tr><td style="background:#0b0b0b;color:#ffffff;padding:32px;font-size:15px;line-height:1.8"><span style="font-size:22px;font-weight:bold;letter-spacing:-0.5px">Make it unmistakable<span style="color:#d7ff00">.</span></span><br><a href="tel:${site.phone.replaceAll(" ", "")}" style="color:#ffffff;text-decoration:none">${site.phone}</a><br><a href="mailto:${site.email}" style="color:#ffffff;text-decoration:none">${site.email}</a><br><a href="${site.url}" style="color:#ffffff;text-decoration:none">${site.url.replace(/^https?:\/\//, "")}</a></td></tr>
 </table></td></tr></table></body></html>`;
 }
 
-const button = (href: string, text: string, main: string, ink: string) =>
-  `<a href="${escape(href)}" style="display:inline-block;background:${main};color:${ink};font-weight:bold;font-size:16px;text-decoration:none;padding:15px 26px;border-radius:999px">${text}</a>`;
+const hero = ({ main, ink }: { main: string; ink: string }, heading: string, line: string) =>
+  `<tr><td style="background:${main};color:${ink};padding:44px 32px 46px"><h1 style="margin:0;font-size:44px;line-height:1.04;letter-spacing:-1.5px;word-break:break-word">${heading}</h1><p style="margin:16px 0 0;font-size:19px;line-height:1.5">${line}</p></td></tr>`;
+
+const PILL = "display:inline-block;font-weight:bold;font-size:16px;line-height:20px;text-decoration:none;padding:14px 24px;border-radius:999px;margin:0 8px 10px 0";
+const button = (href: string, text: string, { main, ink }: { main: string; ink: string }) =>
+  `<a href="${escape(href)}" style="${PILL};background:${main};color:${ink};border:2px solid ${main}">${text}</a>`;
+const quietButton = (href: string, text: string) => `<a href="${escape(href)}" style="${PILL};color:#0b0b0b;border:2px solid #0b0b0b">${text}</a>`;
+
+const heading = (text: string) => `<h2 style="margin:0 0 14px;font-size:22px;line-height:1.2;letter-spacing:-0.5px">${text}</h2>`;
 
 const row = (label: string, html: string) =>
-  `<tr><td style="padding:11px 0;border-top:1px solid #e2e2dd;color:#66665f;font-size:14px;width:110px;vertical-align:top">${label}</td><td style="padding:11px 0;border-top:1px solid #e2e2dd;font-size:16px;font-weight:bold">${html}</td></tr>`;
+  `<tr><td style="padding:13px 12px 13px 0;border-top:1px solid ${LINE};color:${MUTED};font-size:14px;line-height:22px;width:92px;vertical-align:top">${label}</td><td style="padding:13px 0;border-top:1px solid ${LINE};font-size:16px;line-height:22px;font-weight:bold;word-break:break-word">${html}</td></tr>`;
+
+const table = (rows: string) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${rows}</table>`;
+
+/** A step with a dot in the colour of the mail. */
+const step = (main: string, title: string, text: string) =>
+  `<tr><td style="width:32px;padding:5px 0 18px;vertical-align:top"><div style="width:14px;height:14px;border-radius:14px;background:${main};font-size:0;line-height:0">&nbsp;</div></td><td style="padding:0 0 18px;font-size:16px;line-height:1.55"><b>${title}</b><br>${text}</td></tr>`;
 
 /** The thank-you mail. */
 export function thankYouMail(brief: Brief) {
   const name = firstName(brief.name);
-  const { main, ink, line } = COLOURS[brief.types[0]];
+  const colour = COLOURS[brief.types[0]];
   const chat = `${site.whatsapp}?text=${encodeURIComponent(`Hi PROFIQUE! I just sent you a brief about ${brief.types.join(", ")}. Can we talk?`)}`;
+  const thanks = name === "there" ? "Thank you." : `Thank you, ${name}.`;
   return {
-    subject: name === "there" ? "Thank you. Your brief is with us." : `Thank you, ${name}. Your brief is with us.`,
-    html: frame(
-      main,
-      `<tr><td style="background:${main};color:${ink};padding:28px 32px 36px"><h1 style="margin:0;font-size:38px;line-height:1.08;letter-spacing:-1px">${name === "there" ? "Thank you." : `Thank you, ${escape(name)}.`}</h1><p style="margin:14px 0 0;font-size:18px;line-height:1.5">${line}</p></td></tr>
-<tr><td style="padding:32px"><p style="margin:0 0 22px;font-size:16px;line-height:1.65">We have your brief and a person from the studio will read it. We usually reply within 24 hours.</p>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${row("You need", brief.types.map(escape).join("<br>"))}${row("Timeline", escape(brief.timeline))}</table>
-<p style="margin:28px 0 18px;font-size:16px;line-height:1.65">Want to talk sooner? Your message is ready, just press send.</p>${button(chat, "Chat on WhatsApp", main, ink)}
-<p style="margin:28px 0 0;font-size:13px;line-height:1.6;color:#66665f">You get this mail because this address was entered in the brief form on our website. If that was not you, you can ignore it.</p></td></tr>`,
-    ),
-    text: `${name === "there" ? "Thank you." : `Thank you, ${name}.`}\n\nWe have your brief and usually reply within 24 hours.\n\nYou need: ${brief.types.join(", ")}\nTimeline: ${brief.timeline}\n\nTalk sooner on WhatsApp: ${chat}\n\nPROFIQUE\n${site.phone}\n${site.email}`,
+    subject: `${thanks} Your brief is with us.`,
+    html: frame({
+      preview: "We usually reply within 24 hours. Here is what happens next.",
+      hero: hero(colour, escape(thanks), colour.line),
+      body: `<tr><td style="padding:38px 32px 14px">${heading("What happens next")}${table(
+        step(colour.main, "We read it.", "A person from the studio goes through your brief.") +
+          step(colour.main, "We reply.", "Usually within 24 hours, by email or phone.") +
+          step(colour.main, "We talk.", "A short call to agree on the idea, the scope and the timing."),
+      )}</td></tr>
+<tr><td style="padding:14px 32px 10px">${heading("Your brief")}${table(row("You need", brief.types.map(escape).join("<br>")) + row("Timeline", escape(brief.timeline)))}</td></tr>
+<tr><td style="padding:22px 32px 10px;font-size:16px;line-height:1.6"><p style="margin:0 0 18px">Want to talk sooner? Your WhatsApp message is already written. Just press send.</p>${button(chat, "Chat on WhatsApp", colour)}${quietButton(`${site.url}/work`, "See our work")}</td></tr>
+<tr><td style="padding:14px 32px 34px;font-size:13px;line-height:1.6;color:${MUTED}">Reply to this mail to add something to your brief. You get it because this address was entered in the form on our website. If that was not you, you can ignore it.</td></tr>`,
+    }),
+    text: `${thanks}\n\n${colour.line}\n\nWhat happens next\n- We read your brief.\n- We reply, usually within 24 hours.\n- We talk: a short call about the idea, the scope and the timing.\n\nYou need: ${brief.types.join(", ")}\nTimeline: ${brief.timeline}\n\nTalk sooner on WhatsApp: ${chat}\nSee our work: ${site.url}/work\n\nPROFIQUE\n${site.phone}\n${site.email}`,
   };
 }
 
-/** The mail to the studio, with everything the client wrote. */
+/** The mail to the studio, with everything the client wrote. The ways to answer come first. */
 export function leadMail(brief: Brief, saved: boolean) {
-  const { main, ink } = COLOURS[brief.types[0]];
-  const digits = brief.phone.replace(/\D/g, "");
-  const number = digits.length === 10 ? `91${digits}` : digits;
-  const reply = `Hi ${brief.name.trim()}, this is PROFIQUE. Thank you for your brief.`;
+  const colour = COLOURS[brief.types[0]];
+  const chat = whatsappReply(brief.phone, brief.name);
+  const name = brief.name.replace(/\s+/g, " ").trim();
+  const company = brief.company.replace(/\s+/g, " ").trim();
+  const panel = `${site.url}/admin`;
   return {
-    subject: `New lead: ${brief.name.replace(/\s+/g, " ").trim()}${brief.company ? `, ${brief.company.replace(/\s+/g, " ")}` : ""} (${brief.types.join(", ")})`,
-    html: frame(
-      main,
-      `<tr><td style="padding:32px"><h1 style="margin:0 0 20px;font-size:30px;line-height:1.15">New lead: ${escape(brief.name)}</h1>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${row("Email", `<a href="mailto:${escape(brief.email)}" style="color:#0b0b0b">${escape(brief.email)}</a>`)}${brief.phone ? row("Phone", `<a href="tel:+${number}" style="color:#0b0b0b">${escape(brief.phone)}</a>`) : ""}${brief.company ? row("Company", escape(brief.company)) : ""}${row("Needs", brief.types.map(escape).join("<br>"))}${row("Timeline", escape(brief.timeline))}</table>
-<p style="margin:22px 0;padding:20px;background:#f5f5f1;border-radius:16px;font-size:16px;line-height:1.65;white-space:pre-wrap">${escape(brief.message)}</p>
-${number.length >= 11 ? button(`https://wa.me/${number}?text=${encodeURIComponent(reply)}`, "Reply on WhatsApp", main, ink) : ""}
-<p style="margin:22px 0 0;font-size:13px;color:#66665f">Press Reply to answer by email.${saved ? " This lead is also saved in Supabase." : " This lead could not be saved in the database, so keep this mail."}</p></td></tr>`,
-    ),
-    text: `New lead\n\nName: ${brief.name}\nEmail: ${brief.email}\nPhone: ${brief.phone || "-"}\nCompany: ${brief.company || "-"}\nNeeds: ${brief.types.join(", ")}\nTimeline: ${brief.timeline}\n\n${brief.message}`,
+    subject: `New lead: ${name}${company ? `, ${company}` : ""} (${brief.types.join(", ")})`,
+    html: frame({
+      preview: `${escape(brief.types.join(", "))}. ${escape(brief.timeline)}.`,
+      hero: hero(colour, escape(name), `${company ? `${escape(company)}<br>` : ""}New lead from the website`),
+      body: `<tr><td style="padding:32px 32px 12px">${chat ? button(chat, "Reply on WhatsApp", colour) : ""}${quietButton(`mailto:${brief.email}?subject=${encodeURIComponent("Your brief for PROFIQUE")}`, "Reply by email")}${saved ? quietButton(panel, "Open the admin panel") : ""}</td></tr>
+<tr><td style="padding:12px 32px 8px">${heading("The message")}<p style="margin:0;padding:22px;background:#f5f5f1;border-radius:18px;font-size:17px;line-height:1.6;white-space:pre-wrap;word-break:break-word">${escape(brief.message)}</p></td></tr>
+<tr><td style="padding:26px 32px 34px">${table(
+        row("Needs", brief.types.map(escape).join("<br>")) +
+          row("Timeline", escape(brief.timeline)) +
+          row("Email", `<a href="mailto:${escape(brief.email)}" style="color:#0b0b0b">${escape(brief.email)}</a>`) +
+          (brief.phone ? row("Phone", `<a href="tel:+${phoneDigits(brief.phone)}" style="color:#0b0b0b">${escape(brief.phone)}</a>`) : ""),
+      )}${saved ? "" : `<p style="margin:18px 0 0;padding:16px 18px;background:#ffe3df;border-radius:14px;font-size:15px;line-height:1.5"><b>Keep this mail.</b> This lead could not be saved in the database.</p>`}</td></tr>`,
+    }),
+    text: `New lead\n\nName: ${brief.name}\nEmail: ${brief.email}\nPhone: ${brief.phone || "-"}\nCompany: ${brief.company || "-"}\nNeeds: ${brief.types.join(", ")}\nTimeline: ${brief.timeline}\n\n${brief.message}\n\n${saved ? `Admin panel: ${panel}` : "This lead could not be saved in the database, so keep this mail."}`,
   };
 }

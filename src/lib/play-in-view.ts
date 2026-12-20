@@ -51,6 +51,26 @@ export function playInView(root: HTMLElement, animations: { play: () => void; pa
   };
 }
 
+/**
+ * The browser skips scenes that are off screen, and their lazy pictures with them (content-visibility in globals.css).
+ * This loads the pictures a screen and a half ahead, so a scene is complete when the reader gets there.
+ */
+export function loadAhead(root: HTMLElement): () => void {
+  const observer = new IntersectionObserver(
+    ([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      root.querySelectorAll<HTMLImageElement>("img[loading='lazy']").forEach((image) => {
+        // Pictures that this screen size does not show have no box.
+        if (image.getClientRects().length) image.loading = "eager";
+      });
+    },
+    { rootMargin: "150% 0px" },
+  );
+  observer.observe(root);
+  return () => observer.disconnect();
+}
+
 /** Scenes that still have to be built. They are built one at a time while the browser has nothing else to do. */
 const waiting = new Set<() => void>();
 let idle = false;
@@ -83,6 +103,7 @@ export function whenNear(root: HTMLElement, build: () => void | (() => void)): (
     observer?.disconnect();
     context = gsap.context(build, root);
   };
+  const stopLoading = loadAhead(root);
   const box = root.getBoundingClientRect();
   if (box.top < window.innerHeight && box.bottom > 0) {
     start();
@@ -98,6 +119,7 @@ export function whenNear(root: HTMLElement, build: () => void | (() => void)): (
   });
   return () => {
     unsubscribe();
+    stopLoading();
     waiting.delete(start);
     observer?.disconnect();
     context?.revert();

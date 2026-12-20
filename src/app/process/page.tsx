@@ -1,3 +1,4 @@
+import { SplitReveal } from "@/components/motion/SplitReveal";
 import { FinalCta } from "@/components/sections/shared/FinalCta";
 import { PageHero } from "@/components/sections/shared/PageHero";
 import { PhaseTimeline } from "@/components/sections/shared/PhaseTimeline";
@@ -13,8 +14,8 @@ export default function ProcessPage() {
     <main>
       <PageHero title="Process" intro={intro} />
       <ProcessTrack />
-      <section className="container py-[clamp(72px,14vw,200px)]">
-        <h2 className="mb-16">What happens in each phase.</h2>
+      <section className="container py-(--section-space)">
+        <SplitReveal as="h2" by="words" text="What happens in each phase." className="mb-10 md:mb-16" />
         <PhaseTimeline phases={processPhases} />
       </section>
       <FinalCta />

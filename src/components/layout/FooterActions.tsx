@@ -26,9 +26,8 @@ export function CopyEmail({ email }: { email: string }) {
       <button
         type="button"
         onClick={copy}
-        data-cursor="link"
         aria-label={`Copy email address ${email}`}
-        className="group min-w-0 cursor-pointer py-1 text-left"
+        className="group min-w-0 cursor-pointer py-1 text-left pointer-coarse:py-2.5"
       >
         <span className="draw-underline [overflow-wrap:anywhere]">{email}</span>
       </button>
@@ -46,7 +45,7 @@ export function BackToTop() {
     else window.scrollTo({ top: 0 });
   };
   return (
-    <button type="button" onClick={toTop} data-cursor="link" className="group cursor-pointer py-2">
+    <button type="button" onClick={toTop} className="group cursor-pointer py-2">
       <span className="draw-underline">Back to top ↑</span>
     </button>
   );

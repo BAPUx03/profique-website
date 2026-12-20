@@ -34,8 +34,7 @@ function CapabilityCard({ service }: { service: Service }) {
         </ul>
         <TransitionLink
           href={`/services#${service.slug}`}
-          data-cursor="link"
-          className="group mt-5 self-start py-1 font-bold no-underline"
+          className="group mt-5 self-start py-1 pointer-coarse:py-2.5 font-bold no-underline"
         >
           <span className="draw-underline">
             Explore<span className="sr-only"> {service.title}</span> →
@@ -55,7 +54,7 @@ function CapabilityCard({ service }: { service: Service }) {
 
 export function Capabilities() {
   return (
-    <section className="container py-[clamp(72px,14vw,200px)]">
+    <section className="container py-(--section-space)">
       <SplitReveal as="h2" by="words" text="Everything your brand needs." className="mb-10 md:mb-16" />
       <StackCards>
         {services.map((service) => (

@@ -29,7 +29,7 @@ export function BrandTale({ lines, name }: { lines: string[]; name: string }) {
   );
 
   return (
-    <section ref={rootRef} data-brand-tale aria-label={`The story of ${name}`} className="container grid gap-8 py-[clamp(72px,12vw,180px)] md:grid-cols-12">
+    <section ref={rootRef} data-brand-tale aria-label={`The story of ${name}`} className="container grid gap-8 py-(--section-space) md:grid-cols-12">
       <div className="md:col-span-3">
         <div className="w-24 md:sticky md:top-32 md:w-[min(14vw,190px)]">
           <div data-tale-icon>

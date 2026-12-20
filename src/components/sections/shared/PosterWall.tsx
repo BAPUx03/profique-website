@@ -88,7 +88,6 @@ export function PosterWall({ groups, layout = "portrait", inDialog = false }: Po
             <button
               type="button"
               onClick={() => setOpenIndex(index)}
-              data-cursor="view"
               className="group block w-full cursor-pointer overflow-hidden rounded-[16px] bg-surface md:rounded-[24px]"
             >
               <Image
@@ -105,7 +104,7 @@ export function PosterWall({ groups, layout = "portrait", inDialog = false }: Po
       </ul>
       {shortened ? (
         <div className="mt-4 md:hidden">
-          <Button variant="secondary" className="w-full" onClick={() => setShowAll(true)}>
+          <Button variant="secondary" arrow="down" className="w-full" onClick={() => setShowAll(true)}>
             Show all {images.length} posters
           </Button>
         </div>

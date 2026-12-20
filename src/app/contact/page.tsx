@@ -1,5 +1,8 @@
+import { SplitReveal } from "@/components/motion/SplitReveal";
+import { VisitingCard } from "@/components/sections/contact/VisitingCard";
 import { BriefForm } from "@/components/sections/shared/BriefForm";
 import { PageHero } from "@/components/sections/shared/PageHero";
+import { Button } from "@/components/ui/Button";
 import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 
@@ -11,25 +14,21 @@ export default function ContactPage() {
   return (
     <main>
       <PageHero title="Contact" intro={intro} />
-      <div className="container grid items-start gap-6 pb-[clamp(64px,9vw,128px)] lg:grid-cols-12">
+      <div className="container grid items-start gap-6 pb-(--section-space) lg:grid-cols-12">
         <section id="call" className="scroll-mt-28 rounded-[24px] border border-border p-6 md:p-10 lg:col-span-5">
-          <h2>Book a call.</h2>
+          <SplitReveal as="h2" by="words" text="Book a call." />
           <p className="mt-4 text-brand-white/80">
             A 30-minute talk about your project. Send us two or three times that suit you and we will confirm one.
           </p>
           {/* TODO: replace with the scheduling link or embed */}
-          <a
-            href={`mailto:${site.email}?subject=${callSubject}`}
-            data-cursor="link"
-            className="mt-8 inline-flex min-h-12 items-center rounded-pill border border-brand-white px-6 font-bold no-underline hover:bg-surface"
-          >
+          <Button variant="secondary" href={`mailto:${site.email}?subject=${callSubject}`} className="mt-8">
             Suggest a time
-          </a>
+          </Button>
           <dl className="mt-12 flex flex-col gap-5 border-t border-border pt-8">
             <div>
               <dt className="text-muted">Email</dt>
               <dd>
-                <a href={`mailto:${site.email}`} data-cursor="link">
+                <a href={`mailto:${site.email}`}>
                   {site.email}
                 </a>
               </dd>
@@ -37,7 +36,7 @@ export default function ContactPage() {
             <div>
               <dt className="text-muted">Phone and WhatsApp</dt>
               <dd>
-                <a href={site.whatsappHello} target="_blank" rel="noopener noreferrer" data-cursor="link">
+                <a href={site.whatsappHello} target="_blank" rel="noopener noreferrer">
                   {site.phone}
                 </a>
               </dd>
@@ -47,9 +46,12 @@ export default function ContactPage() {
               <dd>{site.address}</dd>
             </div>
           </dl>
+          <div className="mt-10">
+            <VisitingCard />
+          </div>
         </section>
         <section id="brief" className="scroll-mt-28 rounded-[24px] border border-border p-6 md:p-10 lg:col-span-7">
-          <h2 className="mb-8">Send a brief.</h2>
+          <SplitReveal as="h2" by="words" text="Send a brief." className="mb-8" />
           <BriefForm />
         </section>
       </div>

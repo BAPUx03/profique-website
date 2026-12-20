@@ -1,3 +1,4 @@
+import { SplitReveal } from "@/components/motion/SplitReveal";
 import { FinalCta } from "@/components/sections/shared/FinalCta";
 import { PageHero } from "@/components/sections/shared/PageHero";
 import { TransitionLink } from "@/components/motion/TransitionLink";
@@ -32,7 +33,7 @@ function ServiceDetail({ service }: { service: Service }) {
         <ul className="mt-3">
           {related.map((project) => (
             <li key={project.slug}>
-              <TransitionLink href={`/work/${project.slug}`} data-cursor="link" className="group inline-block py-1.5 no-underline">
+              <TransitionLink href={`/work/${project.slug}`} className="group inline-block py-1.5 no-underline pointer-coarse:py-2.5">
                 <span className="draw-underline">{project.name}</span>
               </TransitionLink>
             </li>
@@ -59,8 +60,8 @@ export default function ServicesPage() {
           }))}
         />
       </section>
-      <section className="container py-[clamp(72px,14vw,200px)]">
-        <h2>Three ways to work with us.</h2>
+      <section className="container py-(--section-space)">
+        <SplitReveal as="h2" by="words" text="Three ways to work with us." />
         <div className="mt-12 grid gap-10 md:grid-cols-3">
           {waysToWork.map((item) => (
             <div key={item.title} className="border-t border-border pt-6">
@@ -74,8 +75,8 @@ export default function ServicesPage() {
           <Button href="/contact">Contact us</Button>
         </div>
       </section>
-      <section className="container pb-[clamp(72px,14vw,200px)]">
-        <h2 className="mb-10">Questions people ask.</h2>
+      <section className="container pb-(--section-space)">
+        <SplitReveal as="h2" by="words" text="Questions people ask." className="mb-10" />
         <Accordion
           items={faqs.map((faq, index) => ({
             id: `faq-${index + 1}`,

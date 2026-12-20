@@ -149,7 +149,7 @@ export function SkyScene({ label, priority = false, invite = false }: { label: s
         <path data-sky-route d="M-4 96C20 99 60 98 80 91S98 76 104 60" stroke="#fff" strokeOpacity="0.28" strokeWidth="2" strokeDasharray="2 10" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
       </svg>
       </div>
-      <div className={`pf-sky-logo absolute inset-x-0 top-0 ${invite ? "h-[90%]" : "h-full"}`}>
+      <div className={`pf-sky-logo absolute inset-x-0 top-0 ${invite ? "pf-sky-invite" : "h-full"}`}>
         <div data-sky-plane className="pf-sky-plane relative z-10">
           <div data-sky-plane-art>
             <LogoPart from={0} to={PLANE} priority={priority} />
@@ -196,6 +196,7 @@ export function SkyScene({ label, priority = false, invite = false }: { label: s
       ))}
       {invite ? (
         <span
+          data-sign
           aria-hidden="true"
           className="absolute bottom-[4cqh] left-1/2 inline-flex min-h-10 -translate-x-1/2 items-center whitespace-nowrap rounded-pill bg-brand-white px-5 text-[15px] font-bold text-[#0b2867] transition-[scale] duration-normal ease-brand group-hover:scale-105"
         >

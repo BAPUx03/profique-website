@@ -7,6 +7,7 @@ import { Logo } from "@/components/ui/Logo";
 import { site } from "@/content/site";
 import { gsap, SplitText, useGSAP } from "@/lib/gsap";
 import { onIntroReady } from "@/lib/intro";
+import { throwDot } from "@/lib/throw-dot";
 
 interface HeroProps {
   /** "wordmark" swaps the headline for the full-width logo. */
@@ -29,9 +30,23 @@ export function Hero({ display = "headline" }: HeroProps) {
           .map((line) => SplitText.create(line, { type: "chars", mask: "chars", charsClass: "pf-split", aria: "none" }));
         const chars = splits.flatMap((split) => split.chars);
 
-        const intro = gsap.timeline({ paused: true });
+        const thrownDot = root.querySelector<HTMLElement>("[data-hero-dot]");
+        let letGo: (() => void) | undefined;
+        // Once the sentence stands, the dot can be picked up.
+        const intro = gsap.timeline({ paused: true, onComplete: () => void (letGo = thrownDot ? throwDot(thrownDot, root) : undefined) });
         if (chars.length > 0) {
           intro.from(chars, { yPercent: 110, duration: 1.2, ease: "brand", stagger: 0.03 });
+          // The dot falls in, lands and makes the letters jump, nearest first.
+          const dot = root.querySelector("[data-hero-dot]");
+          const letters = (splits.at(-1)?.masks ?? []).toReversed();
+          intro
+            .from(dot, { y: () => -0.7 * window.innerHeight, duration: 0.5, ease: "power2.in" }, 0.85)
+            .set(dot, { transformOrigin: "50% 100%" })
+            .to(dot, { scaleX: 1.5, scaleY: 0.5, duration: 0.07 }, 1.35)
+            .to(letters, { yPercent: -9, duration: 0.14, ease: "power2.out", stagger: 0.022, yoyo: true, repeat: 1 }, 1.37)
+            .to(dot, { scaleX: 1, scaleY: 1, yPercent: -130, duration: 0.22, ease: "power2.out" }, 1.42)
+            .to(dot, { yPercent: 0, duration: 0.2, ease: "power2.in" }, 1.64)
+            .to(dot, { scaleX: 1.2, scaleY: 0.8, duration: 0.06, yoyo: true, repeat: 1 }, 1.84);
         }
         intro.from("[data-hero-fade]", { y: 24, opacity: 0, duration: 0.8, ease: "brand", stagger: 0.08 }, 0.6);
         const unsubscribe = onIntroReady(() => intro.play());
@@ -53,6 +68,7 @@ export function Hero({ display = "headline" }: HeroProps) {
 
         return () => {
           unsubscribe();
+          letGo?.();
           splits.forEach((split) => split.revert());
         };
       });
@@ -109,9 +125,7 @@ export function Hero({ display = "headline" }: HeroProps) {
               </span>
               <span aria-hidden="true" className="block whitespace-nowrap">
                 <span data-hero-line>unmistakable</span>
-                <span data-hero-line className="text-brand-lime">
-                  .
-                </span>
+                <span data-hero-dot className="pf-dot" />
               </span>
             </h1>
           )}
@@ -123,8 +137,8 @@ export function Hero({ display = "headline" }: HeroProps) {
           </p>
           <div data-hero-fade className="flex flex-wrap items-center gap-3">
             <Button href="/contact">Start a project</Button>
-            <Button href="/work" variant="secondary">
-              View work ↓
+            <Button href="/work" variant="secondary" arrow="down">
+              View work
             </Button>
             <span aria-hidden="true" className="ml-6 hidden items-center gap-3 text-[13px] text-muted lg:flex">
               Scroll

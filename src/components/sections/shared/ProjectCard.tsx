@@ -15,15 +15,15 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
         <span className="font-semibold tabular-nums text-brand-lime md:col-span-1">
           {String(index + 1).padStart(2, "0")}
         </span>
-        <h3 className="text-[clamp(28px,3vw,44px)] md:col-span-4 md:px-6">
+        <h3 className="text-[clamp(28px,3vw,44px)] md:col-span-4 md:px-4 lg:px-6">
           <span className="draw-underline">{project.name}</span>
         </h3>
-        <div className="flex flex-wrap content-start gap-2 md:col-span-3 md:px-6">
+        <div className="flex flex-wrap content-start gap-2 md:col-span-3 md:px-4 lg:px-6">
           {project.services.map((service) => (
             <Tag key={service}>{service}</Tag>
           ))}
         </div>
-        <p className="max-w-[50ch] text-muted md:col-span-4 md:pl-6">{project.summary}</p>
+        <p className="max-w-[50ch] text-muted md:col-span-4 md:pl-4 lg:pl-6">{project.summary}</p>
       </div>
     </BrandLink>
   );

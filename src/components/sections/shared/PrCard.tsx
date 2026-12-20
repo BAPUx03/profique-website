@@ -83,8 +83,6 @@ export function PrCard({ group }: { group: PrGroup }) {
         type="button"
         aria-haspopup="dialog"
         onClick={() => setOpen(true)}
-        data-cursor="view"
-        data-cursor-label="Open"
         className="group block w-full cursor-pointer text-left"
       >
         <span className="relative block aspect-square overflow-hidden rounded-[24px] md:aspect-[4/3]" style={{ background: group.background }}>

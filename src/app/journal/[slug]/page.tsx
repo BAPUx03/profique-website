@@ -1,3 +1,4 @@
+import { SplitReveal } from "@/components/motion/SplitReveal";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ClipReveal } from "@/components/motion/ClipReveal";
@@ -72,14 +73,14 @@ export default async function ArticlePage({ params }: ArticleProps) {
             <ContentImage src={post.cover.src} alt={post.cover.alt} sizes="(min-width: 1400px) 1280px, 100vw" />
           </ClipReveal>
         </div>
-        <div className="mx-auto flex max-w-[calc(68ch+2*var(--gutter))] flex-col gap-6 px-[var(--gutter)] py-[clamp(64px,9vw,128px)] text-lg leading-[1.7]">
+        <div className="mx-auto flex max-w-[calc(68ch+2*var(--gutter))] flex-col gap-6 px-[var(--gutter)] py-(--section-space) text-lg leading-[1.7]">
           {post.body.map((block, index) => (
             <Block key={index} block={block} />
           ))}
         </div>
       </article>
-      <section className="container pb-[clamp(72px,14vw,200px)]">
-        <h2 className="mb-10">More notes.</h2>
+      <section className="container pb-(--section-space)">
+        <SplitReveal as="h2" by="words" text="More notes." className="mb-10" />
         <JournalList posts={more} />
       </section>
       <FinalCta />

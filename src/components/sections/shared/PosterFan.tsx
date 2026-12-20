@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useRef, type CSSProperties } from "react";
 import type { Scene, SizedImage } from "@/content/types";
 import { gsap, useGSAP } from "@/lib/gsap";
+import { loadAhead } from "@/lib/play-in-view";
 
 /**
  * Picture for a poster campaign: the real posters, held like a hand of cards. It fills its positioned parent.
@@ -27,7 +28,11 @@ export function PosterFan({ scene, posters, label, eager = false }: { scene: Sce
         // The pattern only turns while the scene can be seen.
         const observer = new IntersectionObserver(([entry]) => root.classList.toggle("pf-scene-on", entry.isIntersecting));
         observer.observe(root);
-        return () => observer.disconnect();
+        const stopLoading = loadAhead(root);
+        return () => {
+          observer.disconnect();
+          stopLoading();
+        };
       });
     },
     { scope: rootRef },

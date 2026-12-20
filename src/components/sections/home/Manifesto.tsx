@@ -4,7 +4,7 @@ import { manifesto } from "@/content/site";
 
 export function Manifesto() {
   return (
-    <section className="overflow-hidden bg-soft px-[var(--gutter)] py-[clamp(72px,14vw,200px)] text-brand-black">
+    <section className="overflow-hidden bg-soft px-[var(--gutter)] py-(--section-space) text-brand-black">
       <div className="mx-auto max-w-[1280px]">
         <TiltIn>
           <ScrubText

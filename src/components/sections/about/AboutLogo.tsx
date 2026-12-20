@@ -1,5 +1,6 @@
 "use client";
 
+import { SplitReveal } from "@/components/motion/SplitReveal";
 import { useId, useRef } from "react";
 import { RevealItems } from "@/components/motion/RevealItems";
 import { Logo } from "@/components/ui/Logo";
@@ -40,7 +41,7 @@ export function AboutLogo() {
 
   return (
     <section ref={rootRef} aria-labelledby="about-logo" className="overflow-hidden bg-surface">
-      <div className="container grid items-center gap-10 py-[clamp(72px,10vw,144px)] md:grid-cols-2 md:gap-12 lg:gap-20">
+      <div className="container grid items-center gap-10 py-(--section-space) md:grid-cols-2 md:gap-12 lg:gap-20">
         <div data-logo-stage className="relative aspect-square w-full overflow-hidden rounded-[24px] bg-brand-black md:rounded-[32px]">
           <svg viewBox="-46 -60.5 240 240" fill="none" role="img" aria-label="The PROFIQUE logo, built from the letters p and F" className="absolute inset-0 size-full">
             <defs>
@@ -65,7 +66,7 @@ export function AboutLogo() {
         </div>
 
         <div>
-          <h2 id="about-logo">Our logo follows our own rules.</h2>
+          <SplitReveal as="h2" by="words" id="about-logo" text="Our logo follows our own rules." />
           <RevealItems className="mt-8 border-t border-border md:mt-10">
             {logoNotes.map((note) => (
               <li key={note.title} className="border-b border-border py-5">

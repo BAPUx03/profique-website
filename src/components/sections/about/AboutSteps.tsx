@@ -1,5 +1,6 @@
 "use client";
 
+import { SplitReveal } from "@/components/motion/SplitReveal";
 import { useRef } from "react";
 import { TransitionLink } from "@/components/motion/TransitionLink";
 import { processPhases } from "@/content/process";
@@ -30,10 +31,10 @@ export function AboutSteps() {
   );
 
   return (
-    <section className="container py-[clamp(72px,10vw,144px)]">
+    <section className="container py-(--section-space)">
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-        <h2 className="max-w-[16ch]">From first call to finished files.</h2>
-        <TransitionLink href="/process" data-cursor="link" className="group self-start py-2 font-bold no-underline md:self-auto">
+        <SplitReveal as="h2" by="words" text="From first call to finished files." className="max-w-[16ch]" />
+        <TransitionLink href="/process" className="group self-start py-2 font-bold no-underline md:self-auto">
           <span className="draw-underline">See the full process →</span>
         </TransitionLink>
       </div>

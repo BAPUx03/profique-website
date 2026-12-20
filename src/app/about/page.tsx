@@ -6,6 +6,7 @@ import { SplitReveal } from "@/components/motion/SplitReveal";
 import { TransitionLink } from "@/components/motion/TransitionLink";
 import { AboutLogo } from "@/components/sections/about/AboutLogo";
 import { AboutSteps } from "@/components/sections/about/AboutSteps";
+import { VisitingCard } from "@/components/sections/contact/VisitingCard";
 import { HeroMark } from "@/components/sections/home/HeroMark";
 import { Recognition } from "@/components/sections/home/Recognition";
 import { FinalCta } from "@/components/sections/shared/FinalCta";
@@ -18,7 +19,7 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata("About", aboutIntro, "/about");
 
-const SPACE = "py-[clamp(72px,10vw,144px)]";
+const SPACE = "py-(--section-space)";
 
 function AboutHero() {
   return (
@@ -27,8 +28,7 @@ function AboutHero() {
         <HeroMark everywhere className="md:order-2 md:col-span-5 md:h-[clamp(320px,42vw,560px)]" />
         <div className="md:order-1 md:col-span-7">
           <SplitReveal
-            text="We make brands hard to miss"
-            accent="."
+            text="We make brands hard to miss."
             by="words"
             className="max-w-[12ch] text-[clamp(44px,7vw,104px)] leading-[0.98]"
           />
@@ -47,7 +47,7 @@ function AboutHero() {
 
 function OfferCard({ offer }: { offer: Offer }) {
   return (
-    <TransitionLink href={offer.href} data-cursor="view" className="group block no-underline">
+    <TransitionLink href={offer.href} className="group block no-underline">
       <div className="relative aspect-[4/3] overflow-hidden rounded-[24px]" style={{ background: offer.background }}>
         {offer.image ? (
           <Image
@@ -99,7 +99,7 @@ export default function AboutPage() {
       </section>
 
       <section className={`container ${SPACE}`}>
-        <h2 className="max-w-[18ch]">Everything a brand needs to be seen.</h2>
+        <SplitReveal as="h2" by="words" text="Everything a brand needs to be seen." className="max-w-[18ch]" />
         <RevealItems className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 md:mt-14 md:gap-y-16">
           {offers.map((offer) => (
             <li key={offer.title}>
@@ -112,8 +112,8 @@ export default function AboutPage() {
       <AboutLogo />
       <AboutSteps />
 
-      <section className="container pb-[clamp(72px,10vw,144px)]">
-        <h2>What we hold to.</h2>
+      <section className="container pb-(--section-space)">
+        <SplitReveal as="h2" by="words" text="What we hold to." />
         <RevealItems className="mt-10 border-t border-border md:mt-14">
           {values.map((value) => (
             <li
@@ -127,6 +127,17 @@ export default function AboutPage() {
             </li>
           ))}
         </RevealItems>
+      </section>
+
+      <section className="overflow-hidden bg-surface">
+        <div className={`container ${SPACE}`}>
+          <VisitingCard>
+            <SplitReveal as="h2" by="words" text="Keep our card." className="max-w-[12ch]" />
+            <p className="mt-5 max-w-[42ch] text-brand-white/80 md:text-lg">
+              One tap puts our number and email in your phone, ready for the day your brand needs us.
+            </p>
+          </VisitingCard>
+        </div>
       </section>
 
       <PosterMarquee />

@@ -5,7 +5,7 @@ import type { BrandNotes } from "@/content/brand-notes";
 /** The look of the brand: character words and its colours. */
 export function BrandColours({ notes }: { notes: BrandNotes }) {
   return (
-    <section aria-labelledby="look-title" className="container pb-[clamp(72px,14vw,200px)]">
+    <section aria-labelledby="look-title" className="container pb-(--section-space)">
       <div className="grid gap-6 md:grid-cols-12">
         <h2 id="look-title" className="md:col-span-5">
           The look.
@@ -33,7 +33,7 @@ export function BrandColours({ notes }: { notes: BrandNotes }) {
 /** Short notes on the thinking behind single posters, packs and marks. */
 export function BrandIdeas({ notes }: { notes: BrandNotes }) {
   return (
-    <section aria-labelledby="ideas-title" className="container pb-[clamp(72px,14vw,200px)]">
+    <section aria-labelledby="ideas-title" className="container pb-(--section-space)">
       <h2 id="ideas-title">{notes.ideasTitle}</h2>
       <RevealItems className="pf-rail mt-10 md:mt-12 md:grid md:grid-cols-2 md:gap-6">
         {notes.ideas.map((idea) => (

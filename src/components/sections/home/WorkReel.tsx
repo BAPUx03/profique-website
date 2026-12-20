@@ -117,7 +117,7 @@ export function WorkReel() {
   );
 
   return (
-    <section ref={rootRef} data-work-reel aria-labelledby="reel-title" className="py-[clamp(48px,7vw,96px)]">
+    <section ref={rootRef} data-work-reel aria-labelledby="reel-title" className="py-(--section-space)">
       <h2 id="reel-title" className="sr-only">
         Our work in short
       </h2>
@@ -169,7 +169,6 @@ export function WorkReel() {
           <li key={shot.word}>
             <TransitionLink
               href={shot.href}
-              data-cursor="link"
               onMouseEnter={() => timeline.current?.time(index * SHOT)}
               className={`inline-flex min-h-11 items-center rounded-pill border px-5 font-semibold no-underline transition-colors duration-normal ${
                 active === index ? "border-brand-lime bg-brand-lime text-brand-black" : "border-border hover:border-brand-white"

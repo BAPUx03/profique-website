@@ -50,7 +50,6 @@ export function FilterBar({ label, options, value, onChange }: FilterBarProps) {
           type="button"
           aria-pressed={option === value}
           onClick={() => onChange(option)}
-          data-cursor="link"
           className={`min-h-11 cursor-pointer whitespace-nowrap py-2 max-md:mr-2 font-semibold transition-colors duration-normal hover:text-brand-white ${
             option === value ? "text-brand-white" : "text-muted"
           }`}

@@ -11,7 +11,7 @@ export function JournalBrowser({ posts }: { posts: JournalPost[] }) {
   const shown = category === "All" ? posts : posts.filter((post) => post.category === category);
 
   return (
-    <section aria-label="Articles" className="container pb-[clamp(72px,14vw,200px)]">
+    <section aria-label="Articles" className="container pb-(--section-space)">
       <FilterBar label="Filter articles by category" options={categories} value={category} onChange={setCategory} />
       <p role="status" className="sr-only">
         {shown.length} {shown.length === 1 ? "article" : "articles"} shown

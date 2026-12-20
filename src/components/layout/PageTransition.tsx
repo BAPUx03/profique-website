@@ -3,9 +3,10 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, type ReactNode } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { gsap } from "@/lib/gsap";
+import { MARK } from "@/lib/mark";
 
 interface PageTransitionValue {
-  /** Wipes the lime panel up, changes the route, then wipes it off the top. */
+  /** Grows the lime dot from the place that was pressed, changes the route, then lifts the lime off the new page. */
   navigate: (href: string) => void;
 }
 
@@ -22,8 +23,8 @@ export function usePageTransition(): PageTransitionValue {
 const PANEL_DURATION = 0.5;
 
 /**
- * Lime panel that covers the page on internal navigation.
- * Enter: wipes up from the bottom (0.5s), then the route changes.
+ * Lime dot that grows over the page on internal navigation, with the mark in the middle.
+ * Enter: opens from the place that was pressed (0.5s), then the route changes.
  * Exit: once the new route renders, the panel continues off the top (0.5s).
  * Under prefers-reduced-motion the route changes immediately.
  */
@@ -33,14 +34,26 @@ export function PageTransition({ children }: { children: ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
 
-  // Park the panel below the viewport and make it visible. GSAP owns the transform from here
-  // (no Tailwind translate class, so the offset is not doubled).
+  // The dot grows from the last place that was pressed. With the keyboard that is the focused link.
   useEffect(() => {
     const panel = panelRef.current;
     if (!panel) return;
-    gsap.set(panel, { yPercent: 100, visibility: "visible" });
+    const from = (x: number, y: number) => {
+      panel.style.setProperty("--from-x", `${x}px`);
+      panel.style.setProperty("--from-y", `${y}px`);
+    };
+    const onPress = (event: PointerEvent) => from(event.clientX, event.clientY);
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Enter" || !document.activeElement) return;
+      const box = document.activeElement.getBoundingClientRect();
+      from(box.left + box.width / 2, box.top + box.height / 2);
+    };
+    window.addEventListener("pointerdown", onPress, { passive: true, capture: true });
+    window.addEventListener("keydown", onKey, { capture: true });
     return () => {
-      gsap.killTweensOf(panel);
+      window.removeEventListener("pointerdown", onPress, { capture: true });
+      window.removeEventListener("keydown", onKey, { capture: true });
+      gsap.killTweensOf([panel, panel.firstElementChild]);
     };
   }, []);
 
@@ -58,7 +71,7 @@ export function PageTransition({ children }: { children: ReactNode }) {
         duration: PANEL_DURATION,
         ease: "brand",
         onComplete: () => {
-          gsap.set(panel, { yPercent: 100 });
+          gsap.set(panel, { yPercent: 0, visibility: "hidden", "--open": 0 });
         },
       },
     );
@@ -76,13 +89,16 @@ export function PageTransition({ children }: { children: ReactNode }) {
       if (busyRef.current) return;
 
       busyRef.current = true;
+      gsap.killTweensOf(panel);
+      gsap.set(panel, { yPercent: 0, visibility: "visible" });
+      gsap.fromTo(panel.firstElementChild, { scale: 0.4, rotation: -20 }, { scale: 1, rotation: 0, duration: 0.55, ease: "back.out(1.8)", delay: 0.1 });
       gsap.fromTo(
         panel,
-        { yPercent: 100 },
+        { "--open": 0 },
         {
-          yPercent: 0,
+          "--open": 1,
           duration: PANEL_DURATION,
-          ease: "brand",
+          ease: "power2.inOut",
           onComplete: () => {
             router.push(href);
           },
@@ -100,8 +116,12 @@ export function PageTransition({ children }: { children: ReactNode }) {
       <div
         ref={panelRef}
         aria-hidden="true"
-        className="pointer-events-none invisible fixed inset-0 z-[80] bg-brand-lime"
-      />
+        className="pf-circle pointer-events-none invisible fixed inset-0 z-[80] grid place-items-center bg-brand-lime"
+      >
+        <svg viewBox="0 0 150 120" className="w-28 md:w-40">
+          <path d={MARK} fill="var(--brand-black)" fillRule="evenodd" />
+        </svg>
+      </div>
     </PageTransitionContext.Provider>
   );
 }

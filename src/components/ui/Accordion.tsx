@@ -85,7 +85,6 @@ function AccordionRow({ item, size, headingLevel: Heading, open, onToggle }: Row
           aria-expanded={open}
           aria-controls={panelId}
           onClick={onToggle}
-          data-cursor="link"
           className="group flex w-full cursor-pointer items-center gap-6 py-6 text-left md:py-8"
         >
           <span className="flex-1 transition-[translate,color] duration-normal ease-brand group-hover:translate-x-3 group-hover:text-brand-lime">

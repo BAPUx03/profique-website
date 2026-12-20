@@ -38,16 +38,16 @@ export function ReelCard({ reel, clone = false, onOpen }: { reel: Reel; clone?: 
     <>
       <ReelCover reel={reel} />
       <span className="mt-4 block font-semibold leading-[1.35]">{reel.title}</span>
-      <span className="block truncate text-[15px] text-muted">@{reel.handle}</span>
+      <span className="block text-[15px] text-muted [overflow-wrap:anywhere]">@{reel.handle}</span>
     </>
   );
   return reel.instagramOnly ? (
-    <a href={reelUrl(reel)} tabIndex={clone ? -1 : undefined} target="_blank" rel="noopener noreferrer" draggable={false} data-cursor="view" data-cursor-label="Open" className={className}>
+    <a href={reelUrl(reel)} tabIndex={clone ? -1 : undefined} target="_blank" rel="noopener noreferrer" draggable={false} className={className}>
       {body}
       <span className="sr-only">Opens on Instagram in a new tab</span>
     </a>
   ) : (
-    <button type="button" tabIndex={clone ? -1 : undefined} onClick={onOpen} data-cursor="view" data-cursor-label="Play" className={className}>
+    <button type="button" tabIndex={clone ? -1 : undefined} onClick={onOpen} className={className}>
       <span className="sr-only">Play reel: </span>
       {body}
     </button>
@@ -201,7 +201,7 @@ export function ReelShowcase() {
   };
 
   return (
-    <section ref={rootRef} className="overflow-hidden py-[clamp(72px,14vw,200px)]">
+    <section ref={rootRef} className="overflow-hidden py-(--section-space)">
       <div className="container">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
@@ -211,21 +211,20 @@ export function ReelShowcase() {
             </p>
           </div>
           <div className="flex gap-3">
-            <button type="button" onClick={() => step(-1)} aria-label="Previous reel card" data-cursor="link" className={ROUND_BUTTON}>
+            <button type="button" onClick={() => step(-1)} aria-label="Previous reel card" className={ROUND_BUTTON}>
               ←
             </button>
             <button
               type="button"
               onClick={() => setPlaying((value) => !value)}
               aria-label={playing ? "Pause auto scroll" : "Start auto scroll"}
-              data-cursor="link"
               className={`${ROUND_BUTTON} motion-reduce:hidden`}
             >
               <svg viewBox="0 0 24 24" aria-hidden="true" className="size-5" fill="currentColor">
                 <path d={playing ? "M7 5h3.500v14H7ZM13.500 5H17v14h-3.500Z" : "M8 5v14l11-7Z"} />
               </svg>
             </button>
-            <button type="button" onClick={() => step(1)} aria-label="Next reel card" data-cursor="link" className={ROUND_BUTTON}>
+            <button type="button" onClick={() => step(1)} aria-label="Next reel card" className={ROUND_BUTTON}>
               →
             </button>
           </div>
