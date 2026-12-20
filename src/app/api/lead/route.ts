@@ -1,3 +1,4 @@
+import { site } from "@/content/site";
 import { leadSchema, type Brief } from "@/lib/brief";
 import { firstName, leadMail, thankYouMail } from "@/lib/lead-mail";
 import { asServer, env, sameOrigin, TIMEOUT_MS } from "@/lib/supabase";
@@ -7,10 +8,8 @@ import { asServer, env, sameOrigin, TIMEOUT_MS } from "@/lib/supabase";
  * All keys stay on the server. Without them it answers 503 and the form offers WhatsApp and email instead.
  */
 
-/** Mails leave from here. Its domain must be authenticated in Brevo, or they end up as spam. */
-const SENDER = { name: "TEAM PROFIQUE", email: "connect@profique.in" };
-/** Gets every lead, and the replies to the thank-you mail. */
-const INBOX = { name: "TEAM PROFIQUE", email: "connect@pikorua.in" };
+/** Sends every mail and gets every lead and reply. Its domain must be authenticated in Brevo, or the mails end up as spam. */
+const MAILBOX = { name: "TEAM PROFIQUE", email: site.email };
 
 /** Thank-you mails per hour: to one address, and altogether. Keeps strangers from using the form to send mail. */
 const PER_ADDRESS = 5;
@@ -52,7 +51,7 @@ async function sendMail(to: { email: string; name?: string }[], mail: { subject:
     cache: "no-store",
     signal: AbortSignal.timeout(TIMEOUT_MS),
     headers: { "api-key": key, "Content-Type": "application/json", Accept: "application/json" },
-    body: JSON.stringify({ sender: SENDER, to, replyTo, subject: mail.subject, htmlContent: mail.html, textContent: mail.text }),
+    body: JSON.stringify({ sender: MAILBOX, to, replyTo, subject: mail.subject, htmlContent: mail.html, textContent: mail.text }),
   });
   if (!response.ok) console.error("lead: Brevo answered", response.status, (await response.text()).slice(0, 300));
   return response.status;
@@ -79,8 +78,8 @@ export async function POST(request: Request) {
   const saved = worked(savedStatus);
   const name = firstName(brief.name);
   const client = { email: brief.email, name: name === "there" ? undefined : name };
-  const thank = async () => ((await mayThank(brief.email, saved)) ? sendMail([client], thankYouMail(brief), INBOX) : 0);
-  const [leadMailed, thanked] = await Promise.all([attempt(sendMail([INBOX], leadMail(brief, saved), { email: brief.email, name: brief.name })), attempt(thank())]);
+  const thank = async () => ((await mayThank(brief.email, saved)) ? sendMail([client], thankYouMail(brief), MAILBOX) : 0);
+  const [leadMailed, thanked] = await Promise.all([attempt(sendMail([MAILBOX], leadMail(brief, saved), { email: brief.email, name: brief.name })), attempt(thank())]);
   const ok = saved || worked(leadMailed);
   // The numbers show which part failed without access to the server's log.
   return Response.json({ ok, saved: savedStatus, leadMailed, thanked }, { status: ok ? 200 : 503 });
