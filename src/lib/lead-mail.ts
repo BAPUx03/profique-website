@@ -57,31 +57,31 @@ const row = (label: string, html: string) =>
 
 const table = (rows: string) => `<table role="presentation" width="100%" cellpadding="0" cellspacing="0">${rows}</table>`;
 
-/** A step with a dot in the colour of the mail. */
-const step = (main: string, title: string, text: string) =>
-  `<tr><td style="width:32px;padding:5px 0 18px;vertical-align:top"><div style="width:14px;height:14px;border-radius:14px;background:${main};font-size:0;line-height:0">&nbsp;</div></td><td style="padding:0 0 18px;font-size:16px;line-height:1.55"><b>${title}</b><br>${text}</td></tr>`;
-
-/** The thank-you mail. */
+/** The thank-you mail: short, with the animated logo, and the studio's number to call. */
 export function thankYouMail(brief: Brief) {
   const name = firstName(brief.name);
-  const colour = COLOURS[brief.types[0]];
-  const chat = `${site.whatsapp}?text=${encodeURIComponent(`Hi PROFIQUE! I just sent you a brief about ${brief.types.join(", ")}. Can we talk?`)}`;
-  const thanks = name === "there" ? "Thank you." : `Thank you, ${name}.`;
+  const thanks = name === "there" ? "Thank you" : `Thank you, ${name}`;
+  const call = `tel:${site.phone.replace(/[^\d+]/g, "")}`;
+  const chat = `${site.whatsapp}?text=${encodeURIComponent(`Hi PROFIQUE! I just sent a brief about ${brief.types.join(", ")}.`)}`;
+  const asked = [...brief.types, brief.timeline].map(escape).join(" &nbsp;·&nbsp; ");
+  const pill = "display:inline-block;padding:14px 22px;border-radius:999px;font-size:15px;line-height:20px;font-weight:bold;text-decoration:none;margin:0 6px 10px 0";
   return {
-    subject: `${thanks} Your brief is with us.`,
-    html: frame({
-      preview: "We usually reply within 24 hours. Here is what happens next.",
-      hero: hero(colour, escape(thanks), colour.line),
-      body: `<tr><td style="padding:38px 32px 14px">${heading("What happens next")}${table(
-        step(colour.main, "We read it.", "A person from the studio goes through your brief.") +
-          step(colour.main, "We reply.", "Usually within 24 hours, by email or phone.") +
-          step(colour.main, "We talk.", "A short call to agree on the idea, the scope and the timing."),
-      )}</td></tr>
-<tr><td style="padding:14px 32px 10px">${heading("Your brief")}${table(row("You need", brief.types.map(escape).join("<br>")) + row("Timeline", escape(brief.timeline)))}</td></tr>
-<tr><td style="padding:22px 32px 10px;font-size:16px;line-height:1.6"><p style="margin:0 0 18px">Want to talk sooner? Your WhatsApp message is already written. Just press send.</p>${button(chat, "Chat on WhatsApp", colour)}${quietButton(`${site.url}/work`, "See our work")}</td></tr>
-<tr><td style="padding:14px 32px 34px;font-size:13px;line-height:1.6;color:${MUTED}">Reply to this mail to add something to your brief. You get it because this address was entered in the form on our website. If that was not you, you can ignore it.</td></tr>`,
-    }),
-    text: `${thanks}\n\n${colour.line}\n\nWhat happens next\n- We read your brief.\n- We reply, usually within 24 hours.\n- We talk: a short call about the idea, the scope and the timing.\n\nYou need: ${brief.types.join(", ")}\nTimeline: ${brief.timeline}\n\nTalk sooner on WhatsApp: ${chat}\nSee our work: ${site.url}/work\n\nPROFIQUE\n${site.phone}\n${site.email}`,
+    subject: `${thanks}. Your brief is with us.`,
+    html: `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light only"><meta name="supported-color-schemes" content="light only"></head>
+<body style="margin:0;padding:0;background:${PAPER};font-family:Arial,Helvetica,sans-serif;color:#0b0b0b;-webkit-text-size-adjust:100%">
+<div style="display:none;max-height:0;overflow:hidden;font-size:1px;line-height:1px;color:${PAPER}">We will reply within 24 hours. Or call us now.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${PAPER}"><tr><td align="center" style="padding:24px 12px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border-radius:24px;overflow:hidden">
+<tr><td align="center" style="background:#0b0b0b;padding:22px 24px 18px"><a href="${site.url}" style="text-decoration:none"><img src="${site.url}/brand/profique-mail-logo.gif" width="320" height="100" alt="PROFIQUE" style="display:block;width:320px;max-width:100%;height:auto;border:0;color:#ffffff;font-size:26px;font-weight:bold"></a></td></tr>
+<tr><td style="padding:34px 30px 6px"><div style="width:44px;height:6px;border-radius:6px;background:#d7ff00;font-size:0;line-height:0">&nbsp;</div>
+<h1 style="margin:18px 0 0;font-size:32px;line-height:1.1;letter-spacing:-1px;word-break:break-word">${escape(thanks)}.</h1>
+<p style="margin:12px 0 0;font-size:17px;line-height:1.55">Your brief is with us. We will reply within 24 hours.</p>
+<p style="margin:14px 0 0;font-size:14px;line-height:1.5;color:${MUTED}">${asked}</p></td></tr>
+<tr><td style="padding:24px 30px 8px"><a href="${call}" style="${pill};background:#d7ff00;color:#0b0b0b;border:2px solid #d7ff00">Call ${escape(site.phone)}</a><a href="${escape(chat)}" style="${pill};color:#0b0b0b;border:2px solid #0b0b0b">WhatsApp us</a></td></tr>
+<tr><td style="padding:8px 30px 28px;font-size:12px;line-height:1.5;color:${MUTED}">You get this because your address was entered in the form on our website. Not you? Just ignore it.</td></tr>
+<tr><td style="background:#0b0b0b;color:#ffffff;padding:20px 30px;font-size:14px;line-height:1.6"><b>Make it unmistakable<span style="color:#d7ff00">.</span></b><br><a href="${site.url}" style="color:#ffffff;text-decoration:none">${site.url.replace(/^https?:\/\//, "")}</a> &nbsp;·&nbsp; <a href="mailto:${site.email}" style="color:#ffffff;text-decoration:none">${site.email}</a></td></tr>
+</table></td></tr></table></body></html>`,
+    text: `${thanks}.\n\nYour brief is with us. We will reply within 24 hours.\n${[...brief.types, brief.timeline].join(" · ")}\n\nCall us: ${site.phone}\nWhatsApp: ${chat}\n\nPROFIQUE, make it unmistakable.\n${site.url}`,
   };
 }
 
