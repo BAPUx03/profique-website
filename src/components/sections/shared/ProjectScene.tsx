@@ -1,10 +1,12 @@
 import { ActScene } from "@/components/sections/shared/ActScene";
 import { BrandScene } from "@/components/sections/shared/BrandScene";
 import { DhaasuScene } from "@/components/sections/shared/DhaasuScene";
+import { FryloScene } from "@/components/sections/shared/FryloScene";
 import { GulalooScene } from "@/components/sections/shared/GulalooScene";
 import { JupiScene } from "@/components/sections/shared/JupiScene";
 import { KhakhraScene } from "@/components/sections/shared/KhakhraScene";
 import { PosterFan } from "@/components/sections/shared/PosterFan";
+import { SamratScene } from "@/components/sections/shared/SamratScene";
 import { SkyScene } from "@/components/sections/shared/SkyScene";
 import { WebScene } from "@/components/sections/shared/WebScene";
 import type { Project } from "@/content/types";
@@ -34,6 +36,12 @@ export function ProjectScene({ project, decorative = false, priority = false, in
   }
   if (project.slug === "gulaloo") {
     return <GulalooScene label={decorative ? "" : "Gulaloo: the name in bouncing pink letters and three dancing friends"} invite={invite ? "Hear how it got its name →" : undefined} />;
+  }
+  if (project.slug === "frylo-gol-mol") {
+    return <FryloScene label={decorative ? "" : "Frylo Gol Mol: the golden papad ball counts down, flies to the moon and lands beside the packs"} priority={priority} invite={invite ? "See the space mission →" : undefined} />;
+  }
+  if (project.slug === "samrat-namkeen" && project.posters) {
+    return <SamratScene posters={project.posters} label={decorative ? "" : "Samrat Namkeen posters in a cinema: the curtain opens and each poster takes the spotlight"} priority={priority} invite={invite ? "See all twenty posters →" : undefined} />;
   }
   const web = websites[project.slug];
   if (web) {
