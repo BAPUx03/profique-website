@@ -85,6 +85,9 @@ export function thankYouMail(brief: Brief) {
   };
 }
 
+/** When the lead came in, in India time, e.g. "21 Dec, 1:51 am". */
+const received = () => new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }).format(new Date());
+
 /** The mail to the studio, with everything the client wrote. The ways to answer come first. */
 export function leadMail(brief: Brief, saved: boolean) {
   const colour = COLOURS[brief.types[0]];
@@ -93,7 +96,8 @@ export function leadMail(brief: Brief, saved: boolean) {
   const company = brief.company.replace(/\s+/g, " ").trim();
   const panel = `${site.url}/admin`;
   return {
-    subject: `New lead: ${name}${company ? `, ${company}` : ""} (${brief.types.join(", ")})`,
+    // The time keeps each lead its own mail. Mail apps join mails with the same subject into one thread.
+    subject: `New lead: ${name}${company ? `, ${company}` : ""} (${brief.types.join(", ")}) · ${received()}`,
     html: frame({
       preview: `${escape(brief.types.join(", "))}. ${escape(brief.timeline)}.`,
       hero: hero(colour, escape(name), `${company ? `${escape(company)}<br>` : ""}New lead from the website`),
