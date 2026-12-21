@@ -3,8 +3,7 @@
 import { SplitReveal } from "@/components/motion/SplitReveal";
 import { useId, useRef } from "react";
 import { RevealItems } from "@/components/motion/RevealItems";
-import { Logo } from "@/components/ui/Logo";
-import { logoNotes, logoSizes } from "@/content/about";
+import { logoNotes } from "@/content/about";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { MARK } from "@/lib/mark";
 
@@ -72,18 +71,6 @@ export function AboutLogo() {
               <li key={note.title} className="border-b border-border py-5">
                 <h3>{note.title}</h3>
                 <p className="mt-1.5 text-brand-white/80">{note.text}</p>
-              </li>
-            ))}
-          </RevealItems>
-        </div>
-
-        <div className="rounded-[24px] bg-brand-lime p-6 text-brand-black md:col-span-2 md:rounded-[32px] md:p-10">
-          <h3>Clear at every size</h3>
-          <RevealItems className="mt-8 grid grid-cols-2 items-end gap-x-4 gap-y-8 sm:grid-cols-4">
-            {logoSizes.map((size) => (
-              <li key={size.label}>
-                <Logo variant="mark" color="black" height={size.height} alt="" />
-                <p className="mt-4 text-[15px] font-semibold">{size.label}</p>
               </li>
             ))}
           </RevealItems>

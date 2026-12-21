@@ -6,15 +6,20 @@ import { SplitReveal } from "@/components/motion/SplitReveal";
 import { TransitionLink } from "@/components/motion/TransitionLink";
 import { AboutLogo } from "@/components/sections/about/AboutLogo";
 import { AboutSteps } from "@/components/sections/about/AboutSteps";
+import { BrandIndex } from "@/components/sections/about/BrandIndex";
 import { VisitingCard } from "@/components/sections/contact/VisitingCard";
 import { HeroMark } from "@/components/sections/home/HeroMark";
 import { Recognition } from "@/components/sections/home/Recognition";
 import { FinalCta } from "@/components/sections/shared/FinalCta";
+import { LogoWall } from "@/components/sections/shared/LogoWall";
 import { PosterMarquee } from "@/components/sections/shared/PosterMarquee";
 import { Button } from "@/components/ui/Button";
 import { DisciplineShape } from "@/components/ui/DisciplineShape";
-import { aboutIntro, aboutNumbers, aboutStatement, offers, type Offer } from "@/content/about";
+import { aboutIntro, aboutNumbers, aboutStatement, offers, studioFacts, type Offer } from "@/content/about";
 import { values } from "@/content/company";
+import { projects } from "@/content/projects";
+import { logos } from "@/content/showcase";
+import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata("About", aboutIntro, "/about");
@@ -98,6 +103,31 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <section aria-labelledby="about-brands" className={`container ${SPACE}`}>
+        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <SplitReveal as="h2" by="words" id="about-brands" text="The brands we have built." className="max-w-[14ch]" />
+          <p className="max-w-[40ch] text-brand-white/80 md:text-right">
+            {projects.length} brands, from namkeen and drinks to logistics and property. Open any one to see the full story.
+          </p>
+        </div>
+        <BrandIndex />
+      </section>
+
+      <section aria-labelledby="about-logos" className="bg-surface">
+        <div className={`container ${SPACE}`}>
+          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+            <SplitReveal as="h2" by="words" id="about-logos" text="Logos we have drawn." className="max-w-[12ch]" />
+            <TransitionLink href="/work" className="group self-start py-2 font-bold no-underline md:self-auto">
+              <span className="draw-underline">See all our work →</span>
+            </TransitionLink>
+          </div>
+          <p className="mt-5 max-w-[52ch] text-brand-white/80 md:text-lg">
+            Every mark starts with the story of the brand. Then we cut it down until one look is enough.
+          </p>
+          <LogoWall logos={logos} />
+        </div>
+      </section>
+
       <section className={`container ${SPACE}`}>
         <SplitReveal as="h2" by="words" text="Everything a brand needs to be seen." className="max-w-[18ch]" />
         <RevealItems className="mt-10 grid gap-x-6 gap-y-12 sm:grid-cols-2 md:mt-14 md:gap-y-16">
@@ -132,10 +162,24 @@ export default function AboutPage() {
       <section className="overflow-hidden bg-surface">
         <div className={`container ${SPACE}`}>
           <VisitingCard>
-            <SplitReveal as="h2" by="words" text="Keep our card." className="max-w-[12ch]" />
-            <p className="mt-5 max-w-[42ch] text-brand-white/80 md:text-lg">
-              One tap puts our number and email in your phone, ready for the day your brand needs us.
-            </p>
+            <SplitReveal as="h2" by="words" text="The studio at a glance." className="max-w-[12ch]" />
+            <dl className="mt-8 border-t border-border">
+              {studioFacts.map((fact) => (
+                <div key={fact.label} className="grid gap-1 border-b border-border py-4 sm:grid-cols-[11rem_1fr] sm:gap-4">
+                  <dt className="font-semibold text-brand-lime">{fact.label}</dt>
+                  <dd className="m-0 text-brand-white/80">{fact.value}</dd>
+                </div>
+              ))}
+              <div className="grid gap-1 border-b border-border py-4 sm:grid-cols-[11rem_1fr] sm:gap-4">
+                <dt className="font-semibold text-brand-lime">Talk to us</dt>
+                <dd className="m-0 flex flex-wrap gap-x-5 gap-y-1">
+                  <a href={`tel:${site.phone.replace(/\s/g, "")}`} className="font-semibold">{site.phone}</a>
+                  <a href={`mailto:${site.email}`} className="font-semibold">{site.email}</a>
+                  <a href={site.whatsappHello} target="_blank" rel="noopener" className="font-semibold">WhatsApp</a>
+                </dd>
+              </div>
+            </dl>
+            <p className="mt-6 max-w-[42ch] text-[15px] text-muted">Turn the card over: one scan puts our number and email in your phone.</p>
           </VisitingCard>
         </div>
       </section>

@@ -26,14 +26,6 @@ export const logoNotes: TitledText[] = [
   { title: "One loud colour", text: "Lime on black. Easy to spot, and hard to confuse with anyone else." },
 ];
 
-/** Where the mark has to work, from large to small. Height in pixels. */
-export const logoSizes: { label: string; height: number }[] = [
-  { label: "Signboard", height: 88 },
-  { label: "Pack", height: 52 },
-  { label: "App icon", height: 30 },
-  { label: "Browser tab", height: 16 },
-];
-
 export interface Offer extends TitledText {
   href: string;
   background: string;
@@ -69,4 +61,13 @@ export const offers: Offer[] = [
     href: "/services#digital",
     background: "#171717",
   },
+];
+
+/** The studio in a few lines, for the facts beside the visiting card. */
+export const studioFacts: { label: string; value: string }[] = [
+  { label: "Who we are", value: "A brand and creative studio. Small on purpose, so the people you brief are the people who design." },
+  { label: "Where", value: "Based in India. We work online with brands anywhere, and meet when the work needs it." },
+  { label: "Who we work with", value: "Snack, namkeen, food and drinks brands first. Also travel, logistics, property and industry." },
+  { label: "What we make", value: "Logos, brand stories, packaging, posters, films, reels, websites and PR." },
+  { label: "How fast we reply", value: "Within 24 hours, on mail, call or WhatsApp." },
 ];
