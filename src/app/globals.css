@@ -13,7 +13,8 @@
   --brand-soft: #f4f4f1;
   --brand-muted: #8a8a8a;
   --accent-hover: #c5ea00;
-  --glass-bg: rgba(11, 11, 11, 0.7);
+  /* Dark enough that the scrolled header stays black over lime and soft sections, not olive or grey. */
+  --glass-bg: rgba(11, 11, 11, 0.9);
 
   --bg: #0b0b0b;
   --surface: #171717;

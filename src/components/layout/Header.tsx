@@ -11,6 +11,13 @@ import { useChapter } from "@/lib/chapters";
 const GLASS_AFTER_PX = 80;
 /** Scroll distance after which the header hides on scroll down (and slides back on scroll up). */
 const HIDE_AFTER_PX = 200;
+/**
+ * How far the page has to travel before the header reacts: down to hide it, back up to bring it back.
+ * Trackpads kick back a pixel or two when the fingers lift, and pages nudge their own scroll as pictures load;
+ * small moves add up instead of counting, so the header only answers a real change of direction.
+ */
+const HIDE_AFTER_DOWN_PX = 8;
+const SHOW_AFTER_UP_PX = 40;
 
 export function Header() {
   const { isOpen, toggle } = useMenu();
@@ -27,12 +34,18 @@ export function Header() {
       const y = window.scrollY;
       setScrolled(y > GLASS_AFTER_PX);
 
+      const travelled = y - lastY;
       if (y <= HIDE_AFTER_PX) {
         setHidden(false);
-      } else {
-        setHidden(y > lastY);
+        lastY = y;
+      } else if (travelled > HIDE_AFTER_DOWN_PX) {
+        setHidden(true);
+        lastY = y;
+      } else if (travelled < -SHOW_AFTER_UP_PX) {
+        setHidden(false);
+        lastY = y;
       }
-      lastY = y;
+      // Anything smaller waits: lastY stays, so the moves add up until they mean something.
     };
 
     const onScroll = () => {
@@ -56,12 +69,13 @@ export function Header() {
         "fixed inset-x-0 top-0 z-[70] h-16 border-b transition-[transform,height,background-color,border-color,backdrop-filter] duration-[400ms] ease-brand",
         // Tall and open over the top of the page, slimmer glass once reading starts.
         scrolled
-          ? "border-border bg-[var(--glass-bg)] backdrop-blur-[12px]"
+          ? // No grey edge: over lime and soft sections it showed as a dark strip beside the lime reading line.
+            "border-transparent bg-[var(--glass-bg)] backdrop-blur-[12px]"
           : "border-transparent bg-transparent md:h-24",
         isHidden ? "-translate-y-full" : "translate-y-0",
       ].join(" ")}
     >
-      <span aria-hidden="true" className="pf-read-line absolute inset-x-0 -bottom-px h-0.5 bg-brand-lime" />
+      <span aria-hidden="true" className="pf-read-line absolute inset-x-0 bottom-0 h-0.5 bg-brand-lime" />
       <div className="container flex h-full items-center justify-between">
         <div className="flex min-w-0 items-center gap-6">
           <TransitionLink href="/" className="group inline-flex shrink-0 py-1">
