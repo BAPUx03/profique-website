@@ -41,8 +41,9 @@ export function PosterFan({ scene, posters, label, eager = false }: { scene: Sce
   return (
     <div
       ref={rootRef}
-      role="img"
-      aria-label={label}
+      role={label ? "img" : undefined}
+      aria-label={label || undefined}
+      aria-hidden={label ? undefined : true}
       className="absolute inset-0 overflow-hidden [container-type:size]"
       style={{ background: scene.background, color: scene.ink }}
     >

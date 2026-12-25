@@ -83,7 +83,7 @@ export function JupiScene({ label, tagline, invite = false }: { label: string; t
   );
 
   return (
-    <div ref={rootRef} role="img" aria-label={label} data-jupi className="absolute inset-0 overflow-hidden [container-type:size]" style={{ background: "#fff0d2", color: MULBERRY }}>
+    <div ref={rootRef} role={label ? "img" : undefined} aria-label={label || undefined} aria-hidden={label ? undefined : true} data-jupi className="absolute inset-0 overflow-hidden [container-type:size]" style={{ background: "#fff0d2", color: MULBERRY }}>
       <SmilePattern />
       <svg aria-hidden="true" viewBox="120 190 1016 540" className={`absolute inset-x-0 top-0 w-full ${invite ? "h-[88%]" : "h-full"}`}>
         <clipPath id={clipId}>

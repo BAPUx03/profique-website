@@ -8,7 +8,7 @@ import { navItems, site, socials } from "@/content/site";
 import type { NavItem } from "@/content/types";
 
 const LINK = "group inline-block py-1 no-underline pointer-coarse:py-2.5";
-const LABEL = "text-[13px] font-semibold uppercase tracking-[0.08em] text-muted";
+const LABEL = "pf-label text-muted";
 
 const workLinks: NavItem[] = [
   { label: "Packaging", href: "/work#packaging" },
@@ -49,9 +49,12 @@ function ContactRow({ label, children }: { label: string; children: ReactNode })
 
 export function Footer() {
   return (
-    <footer className="overflow-hidden bg-brand-black pt-(--section-space)">
-      <div className="container">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-6">
+    <footer className="pf-footer overflow-hidden bg-brand-black pt-(--section-space)">
+      <div className="pf-footer-rise container">
+        <div className="border-b border-border pb-(--section-space)">
+          <CopyEmail email={site.email} />
+        </div>
+        <div className="mt-(--section-space) grid gap-12 lg:grid-cols-12 lg:gap-6">
           <div className="lg:col-span-6">
             <p className="max-w-[11ch] font-heading text-[clamp(40px,5.4vw,80px)] font-bold leading-none tracking-[-0.035em]">
               {site.tagline}
@@ -62,9 +65,6 @@ export function Footer() {
             </div>
           </div>
           <dl className="self-start border-t border-border lg:col-span-6">
-            <ContactRow label="Email">
-              <CopyEmail email={site.email} />
-            </ContactRow>
             <ContactRow label="Phone">
               <a href={`tel:${site.phone.replaceAll(" ", "")}`} className={LINK}>
                 <span className="draw-underline">{site.phone}</span>

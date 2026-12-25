@@ -54,7 +54,7 @@ export function ActScene({ acts, label, priority = false, invite }: { acts: Act[
   );
 
   return (
-    <div ref={rootRef} role="img" aria-label={label} data-acts className="absolute inset-0 overflow-hidden [container-type:size]">
+    <div ref={rootRef} role={label ? "img" : undefined} aria-label={label || undefined} aria-hidden={label ? undefined : true} data-acts className="absolute inset-0 overflow-hidden [container-type:size]">
       {acts.map((act, index) => {
         // Packs share the width of the stage, so a row of slim bottles and a row of wide bags both fit.
         const ratio = act.items.reduce((sum, item) => sum + item.width / item.height, 0);

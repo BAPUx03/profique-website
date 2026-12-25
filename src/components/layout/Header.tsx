@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { BrandLockup } from "@/components/brand/BrandLockup";
 import { Button, RollingLabel } from "@/components/ui/Button";
 import { useMenu } from "@/components/layout/MenuContext";
+import { useChapter } from "@/lib/chapters";
 
 /** Scroll distance after which the glass background appears. */
 const GLASS_AFTER_PX = 80;
@@ -15,6 +16,7 @@ export function Header() {
   const { isOpen, toggle } = useMenu();
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
+  const chapter = useChapter();
 
   useEffect(() => {
     let lastY = window.scrollY;
@@ -51,18 +53,30 @@ export function Header() {
   return (
     <header
       className={[
-        "fixed inset-x-0 top-0 z-[70] h-16 border-b transition-[transform,background-color,border-color,backdrop-filter] duration-[400ms] ease-brand md:h-20",
+        "fixed inset-x-0 top-0 z-[70] h-16 border-b transition-[transform,height,background-color,border-color,backdrop-filter] duration-[400ms] ease-brand",
+        // Tall and open over the top of the page, slimmer glass once reading starts.
         scrolled
           ? "border-border bg-[var(--glass-bg)] backdrop-blur-[12px]"
-          : "border-transparent bg-transparent",
+          : "border-transparent bg-transparent md:h-24",
         isHidden ? "-translate-y-full" : "translate-y-0",
       ].join(" ")}
     >
       <span aria-hidden="true" className="pf-read-line absolute inset-x-0 -bottom-px h-0.5 bg-brand-lime" />
       <div className="container flex h-full items-center justify-between">
-        <TransitionLink href="/" className="group inline-flex py-1">
-          <BrandLockup />
-        </TransitionLink>
+        <div className="flex min-w-0 items-center gap-6">
+          <TransitionLink href="/" className="group inline-flex shrink-0 py-1">
+            <BrandLockup />
+          </TransitionLink>
+          {/* Where you are: the chapter in the middle of the screen. Screen readers have the headings themselves. */}
+          {chapter ? (
+            <span aria-hidden="true" className="hidden min-w-0 items-center gap-3 overflow-hidden border-l border-border pl-6 lg:flex">
+              <span key={`${chapter.index}-${chapter.name}`} className="pf-label pf-chapter-in flex min-w-0 gap-3">
+                <span className="text-brand-lime">{String(chapter.index).padStart(2, "0")}</span>
+                <span className="max-w-[30ch] truncate text-brand-white/70">{chapter.name}</span>
+              </span>
+            </span>
+          ) : null}
+        </div>
 
         <div className="flex items-center gap-3">
           <Button variant="primary" size="sm" href="/contact" className="max-md:hidden">

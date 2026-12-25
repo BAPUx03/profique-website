@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useRef, type CSSProperties } from "react";
+import { Pack3D } from "@/components/sections/shared/Pack3D";
 import { TurningTub } from "@/components/sections/shared/TurningTub";
 import type { BrandStory, SizedImage } from "@/content/types";
 
@@ -72,7 +73,16 @@ export function BrandStorySection({ story }: { story: BrandStory }) {
         <section className={`${PANEL} ${INK}`}>
           <div className="grid items-center gap-8 md:grid-cols-12 md:gap-12">
             <div className="pf-appear md:col-span-5">
-              <TurningTub label={packaging.label.src} alt={packaging.tubAlt} className="mx-auto h-auto w-[min(100%,440px)]" />
+              {/* The tub in 3D: drag to turn it. The 2D turning tub stands in until then, and where 3D is not used. */}
+              <Pack3D
+                kind="tub"
+                src={packaging.label.src}
+                width={packaging.label.width}
+                height={packaging.label.height}
+                label={packaging.tubAlt}
+                fallback={<TurningTub label={packaging.label.src} alt="" className="h-full w-full" />}
+                className="mx-auto aspect-[720/880] w-[min(100%,440px)]"
+              />
             </div>
             <div className="pf-appear md:col-span-7">
               <h3 className={TITLE}>{packaging.title}</h3>

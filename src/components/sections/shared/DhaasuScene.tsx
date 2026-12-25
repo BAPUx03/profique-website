@@ -73,8 +73,9 @@ export function DhaasuScene({ label, priority = false, invite = false }: { label
   return (
     <div
       ref={rootRef}
-      role="img"
-      aria-label={label}
+      role={label ? "img" : undefined}
+      aria-label={label || undefined}
+      aria-hidden={label ? undefined : true}
       data-dhaasu
       className="absolute inset-0 overflow-hidden text-[#ff7a00] [container-type:size]"
       style={{ background: "linear-gradient(160deg, #ffe14d 0%, #ffb800 100%)" }}

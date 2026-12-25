@@ -121,8 +121,9 @@ export function SamratScene({ posters, label, priority = false, invite }: { post
   return (
     <div
       ref={rootRef}
-      role="img"
-      aria-label={label}
+      role={label ? "img" : undefined}
+      aria-label={label || undefined}
+      aria-hidden={label ? undefined : true}
       className="absolute inset-0 overflow-hidden [container-type:size]"
       style={{ background: "radial-gradient(ellipse at 50% 45%, #6d0f1d 0%, #3a0710 55%, #17030a 100%)" }}
     >

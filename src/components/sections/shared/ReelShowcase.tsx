@@ -10,7 +10,7 @@ import { gsap, useGSAP } from "@/lib/gsap";
 
 const reelUrl = (reel: Reel) => `https://www.instagram.com/reel/${reel.id}/`;
 function ReelCover({ reel }: { reel: Reel }) {
-  const cover = `/reels/${reel.id}.jpg`;
+  const cover = `/reels/${reel.id}.webp`;
   return (
     <span className="relative block aspect-[9/16] overflow-hidden rounded-[24px] bg-surface">
       <span className="absolute inset-0 transition-[scale] duration-reveal ease-brand group-hover:scale-[1.04]">
@@ -42,12 +42,12 @@ export function ReelCard({ reel, clone = false, onOpen }: { reel: Reel; clone?: 
     </>
   );
   return reel.instagramOnly ? (
-    <a href={reelUrl(reel)} tabIndex={clone ? -1 : undefined} target="_blank" rel="noopener noreferrer" draggable={false} className={className}>
+    <a href={reelUrl(reel)} tabIndex={clone ? -1 : undefined} target="_blank" rel="noopener noreferrer" draggable={false} data-cursor="Open" className={className}>
       {body}
       <span className="sr-only">Opens on Instagram in a new tab</span>
     </a>
   ) : (
-    <button type="button" tabIndex={clone ? -1 : undefined} onClick={onOpen} className={className}>
+    <button type="button" tabIndex={clone ? -1 : undefined} onClick={onOpen} data-cursor="Play" className={className}>
       <span className="sr-only">Play reel: </span>
       {body}
     </button>

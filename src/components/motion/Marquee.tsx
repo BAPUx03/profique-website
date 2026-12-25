@@ -34,6 +34,11 @@ export function Marquee({
       if (!root || !track) return;
 
       const mm = gsap.matchMedia();
+      // Still, the row scrolls by hand, so the keyboard needs to reach it too.
+      mm.add("(prefers-reduced-motion: reduce)", () => {
+        root.tabIndex = 0;
+        return () => root.removeAttribute("tabindex");
+      });
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         const loop = gsap.to(track, { xPercent: -50, duration, ease: "none", repeat: -1 });
         // Start far into the timeline so it can also run backwards without hitting zero.

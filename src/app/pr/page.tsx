@@ -1,6 +1,6 @@
 import { FinalCta } from "@/components/sections/shared/FinalCta";
 import { PrStage } from "@/components/sections/shared/PrStage";
-import { ReelShowcase } from "@/components/sections/shared/ReelShowcase";
+import { ReelRing } from "@/components/sections/shared/ReelRing";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata(
@@ -13,7 +13,7 @@ export default function PrPage() {
   return (
     <main>
       <PrStage page />
-      <ReelShowcase />
+      <ReelRing />
       <FinalCta />
     </main>
   );

@@ -62,7 +62,7 @@ export function WebScene({ web, label, priority = false, invite, small = false }
   );
 
   return (
-    <div ref={rootRef} role="img" aria-label={label} data-web className="absolute inset-0 overflow-hidden [container-type:size] [perspective:1400px]" style={{ background: web.background }}>
+    <div ref={rootRef} role={label ? "img" : undefined} aria-label={label || undefined} aria-hidden={label ? undefined : true} data-web className="absolute inset-0 overflow-hidden [container-type:size] [perspective:1400px]" style={{ background: web.background }}>
       <div className={`pf-web-browser absolute ${invite ? "pf-web-up" : ""}`}>
         <div data-web-browser className="overflow-hidden rounded-[2cqmin] bg-brand-white shadow-[0_4cqmin_8cqmin_rgba(0,0,0,0.4)]">
           <div className="flex h-[5cqmin] min-h-5 items-center gap-[1cqmin] bg-[#e9e9e6] px-[2cqmin]">

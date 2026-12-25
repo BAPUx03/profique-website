@@ -1,16 +1,12 @@
-import { SplitReveal } from "@/components/motion/SplitReveal";
-import { Capabilities } from "@/components/sections/home/Capabilities";
+import { Disciplines } from "@/components/sections/home/Disciplines";
 import { Hero } from "@/components/sections/home/Hero";
-import { JournalPreview } from "@/components/sections/home/JournalPreview";
 import { Manifesto } from "@/components/sections/home/Manifesto";
-import { Recognition } from "@/components/sections/home/Recognition";
+import { Numbers } from "@/components/sections/home/Numbers";
+import { ProcessPath } from "@/components/sections/home/ProcessPath";
 import { SelectedWork } from "@/components/sections/home/SelectedWork";
-import { WorkReel } from "@/components/sections/home/WorkReel";
-import { PosterMarquee } from "@/components/sections/shared/PosterMarquee";
-import { PrStage } from "@/components/sections/shared/PrStage";
-import { WebShelf } from "@/components/sections/shared/WebShelf";
 import { FinalCta } from "@/components/sections/shared/FinalCta";
-import { ProcessTrack } from "@/components/sections/shared/ProcessTrack";
+import { PrStage } from "@/components/sections/shared/PrStage";
+import { aboutNumbers } from "@/content/about";
 import { site } from "@/content/site";
 
 export const metadata = { alternates: { canonical: "/" } };
@@ -27,27 +23,20 @@ const jsonLd = {
 
 export default function HomePage() {
   return (
-    <main className="bg-brand-black">
+    <main>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
+      {/* One story in eight chapters: promise, proof, how, invitation. The hero must stay right before the manifesto: its 3D mark flies into it. */}
       <Hero />
-      <Recognition />
       <Manifesto />
       <SelectedWork />
-      <WorkReel />
+      <Numbers items={aboutNumbers} />
+      <Disciplines />
       <PrStage />
-      <PosterMarquee />
-      <section className="container py-(--section-space)">
-        <SplitReveal as="h2" by="words" text="Websites and apps people enjoy using." />
-        <p className="mt-4 max-w-[52ch] text-lg text-brand-white/80">A property app for India, a courier in London, a foundry full of robots. Every screen gets to the point.</p>
-        <WebShelf />
-      </section>
-      <Capabilities />
-      <ProcessTrack />
-      <JournalPreview />
-      <FinalCta />
+      <ProcessPath />
+      <FinalCta finale />
     </main>
   );
 }

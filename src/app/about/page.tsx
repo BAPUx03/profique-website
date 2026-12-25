@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { CountUp } from "@/components/motion/CountUp";
 import { RevealItems } from "@/components/motion/RevealItems";
 import { ScrubText } from "@/components/motion/ScrubText";
 import { SplitReveal } from "@/components/motion/SplitReveal";
@@ -9,6 +8,7 @@ import { AboutSteps } from "@/components/sections/about/AboutSteps";
 import { BrandIndex } from "@/components/sections/about/BrandIndex";
 import { VisitingCard } from "@/components/sections/contact/VisitingCard";
 import { HeroMark } from "@/components/sections/home/HeroMark";
+import { Numbers } from "@/components/sections/home/Numbers";
 import { Recognition } from "@/components/sections/home/Recognition";
 import { FinalCta } from "@/components/sections/shared/FinalCta";
 import { LogoWall } from "@/components/sections/shared/LogoWall";
@@ -32,11 +32,7 @@ function AboutHero() {
       <div className="container flex min-h-svh flex-col gap-6 pb-12 pt-24 md:grid md:min-h-[min(100svh,860px)] md:grid-cols-12 md:items-center md:gap-8 md:pt-28">
         <HeroMark everywhere className="md:order-2 md:col-span-5 md:h-[clamp(320px,42vw,560px)]" />
         <div className="md:order-1 md:col-span-7">
-          <SplitReveal
-            text="We make brands hard to miss."
-            by="words"
-            className="max-w-[12ch] text-[clamp(44px,7vw,104px)] leading-[0.98]"
-          />
+          <SplitReveal text="We make brands hard to miss." by="words" className="pf-display max-w-[11ch] text-[clamp(48px,7.6vw,120px)]" />
           <p className="mt-6 max-w-[46ch] text-brand-white/80 md:mt-8 md:text-lg">{aboutIntro}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Button href="/work">See our work</Button>
@@ -81,27 +77,18 @@ export default function AboutPage() {
   return (
     <main>
       <AboutHero />
+      {/* Our own mark builds itself from the p and the F, right after the opening line. */}
+      <AboutLogo />
       <Recognition />
 
-      <section aria-label="Who we are" className="bg-soft text-brand-black">
-        <div className={`container ${SPACE}`}>
-          <ScrubText
-            as="h2"
-            text={aboutStatement}
-            className="max-w-[26ch] font-heading text-[clamp(28px,4.4vw,60px)] font-bold leading-[1.1] tracking-[-0.035em]"
-          />
-          <dl className="mt-14 grid grid-cols-2 gap-x-5 gap-y-10 md:mt-20 lg:grid-cols-4 lg:gap-x-8">
-            {aboutNumbers.map((item) => (
-              <div key={item.label} className="flex flex-col-reverse justify-end border-t-2 border-brand-black pt-4">
-                <dt className="mt-2 font-semibold">{item.label}</dt>
-                <dd className="m-0 font-heading text-[clamp(48px,8vw,104px)] font-bold leading-none tracking-[-0.035em]">
-                  <CountUp value={item.value} />
-                </dd>
-              </div>
-            ))}
-          </dl>
+      <section aria-label="Who we are" data-chapter="Who we are" data-tone="soft" data-focus="dark" className="pf-chapter bg-soft text-brand-black">
+        <div className="container">
+          <ScrubText as="h2" className="pf-editorial max-w-[22ch] text-[clamp(32px,5vw,80px)]">
+            {aboutStatement}
+          </ScrubText>
         </div>
       </section>
+      <Numbers items={aboutNumbers} />
 
       <section aria-labelledby="about-brands" className={`container ${SPACE}`}>
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
@@ -139,24 +126,20 @@ export default function AboutPage() {
         </RevealItems>
       </section>
 
-      <AboutLogo />
       <AboutSteps />
 
       <section className="container pb-(--section-space)">
         <SplitReveal as="h2" by="words" text="What we hold to." />
-        <RevealItems className="mt-10 border-t border-border md:mt-14">
-          {values.map((value) => (
-            <li
-              key={value.title}
-              className="group grid gap-2 border-b border-border py-7 md:grid-cols-2 md:items-baseline md:gap-8 md:py-9"
-            >
-              <h3 className="text-[clamp(28px,4vw,52px)] tracking-[-0.035em] transition-[color,translate] duration-normal ease-brand group-hover:translate-x-2 group-hover:text-brand-lime">
-                {value.title}
-              </h3>
-              <p className="text-brand-white/80 md:text-lg">{value.text}</p>
+        {/* A horizontal accordion: the panel under the pointer (or focus) opens, the others stay narrow. Stacked on phones. */}
+        <ul className="pf-values mt-10 flex flex-col gap-3 md:mt-14 md:h-[min(62svh,560px)] md:flex-row">
+          {values.map((value, index) => (
+            <li key={value.title} tabIndex={0} className="pf-value group relative overflow-hidden rounded-[24px] bg-surface p-6 outline-offset-4 md:p-8">
+              <span className="pf-label text-brand-lime">{String(index + 1).padStart(2, "0")}</span>
+              <h3 className="pf-display mt-4 text-[clamp(32px,3.6vw,56px)] md:mt-auto">{value.title}</h3>
+              <p className="pf-value-text mt-3 max-w-[36ch] text-brand-white/80 md:text-lg">{value.text}</p>
             </li>
           ))}
-        </RevealItems>
+        </ul>
       </section>
 
       <section className="overflow-hidden bg-surface">

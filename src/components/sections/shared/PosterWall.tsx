@@ -88,6 +88,7 @@ export function PosterWall({ groups, layout = "portrait", inDialog = false }: Po
             <button
               type="button"
               onClick={() => setOpenIndex(index)}
+              data-cursor="View"
               className="group block w-full cursor-pointer overflow-hidden rounded-[16px] bg-surface md:rounded-[24px]"
             >
               <Image

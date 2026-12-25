@@ -58,7 +58,7 @@ export function GulalooScene({ label, invite }: { label: string; invite?: string
   );
 
   return (
-    <div ref={rootRef} role="img" aria-label={label} data-gulaloo className="absolute inset-0 overflow-hidden bg-[#fbf9f4] [container-type:size]">
+    <div ref={rootRef} role={label ? "img" : undefined} aria-label={label || undefined} aria-hidden={label ? undefined : true} data-gulaloo className="absolute inset-0 overflow-hidden bg-[#fbf9f4] [container-type:size]">
       <div data-gu-paper className="absolute inset-0 bg-[linear-gradient(#0b0b0b0d_1px,transparent_1px),linear-gradient(90deg,#0b0b0b0d_1px,transparent_1px)] bg-[length:6cqmin_6cqmin]" />
       <div data-gu-colour className="absolute inset-0 bg-[#fecd3f]" />
       {PUFFS.map((puff) => (

@@ -86,7 +86,7 @@ export function PrStage({ page = false }: { page?: boolean }) {
   );
 
   return (
-    <section ref={rootRef} id="pr" data-pr-stage aria-labelledby="pr-title" className="relative min-h-svh overflow-clip bg-brand-black">
+    <section ref={rootRef} id="pr" data-pr-stage data-chapter="PR" aria-labelledby="pr-title" className="relative min-h-svh overflow-clip bg-brand-black">
       <div data-pr-body className={`container relative py-(--section-space) ${page ? "pt-[clamp(120px,12vw,180px)]" : ""}`}>
         <div className="grid items-end gap-8 md:grid-cols-12 md:gap-12">
           <div className="md:col-span-7 lg:col-span-8">

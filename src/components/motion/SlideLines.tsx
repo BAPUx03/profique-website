@@ -1,15 +1,17 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, type ReactNode } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 
 interface SlideLinesProps {
   lines: [string, string];
+  /** Placed right after the second line, e.g. a full stop of its own. */
+  end?: ReactNode;
   className?: string;
 }
 
 /** Two headline lines that slide in from opposite sides, tied to scroll. */
-export function SlideLines({ lines, className = "" }: SlideLinesProps) {
+export function SlideLines({ lines, end, className = "" }: SlideLinesProps) {
   const ref = useRef<HTMLHeadingElement>(null);
 
   useGSAP(
@@ -39,6 +41,7 @@ export function SlideLines({ lines, className = "" }: SlideLinesProps) {
       </span>
       <span data-slide-line className="block">
         {lines[1]}
+        {end}
       </span>
     </h2>
   );

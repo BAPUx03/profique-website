@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useLenis } from "@/components/motion/SmoothScroll";
 
-/** Click copies the address. If the clipboard is blocked, it opens the mail app instead. */
+/** The address, as big as the page allows. Click copies it; if the clipboard is blocked, it opens the mail app instead. */
 export function CopyEmail({ email }: { email: string }) {
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -22,18 +22,24 @@ export function CopyEmail({ email }: { email: string }) {
   };
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+    <div>
+      <p className="pf-label flex gap-3 text-muted">
+        Say hello
+        <span role="status" className={copied ? "text-brand-lime" : ""}>
+          {copied ? "· Copied to clipboard" : "· Click to copy"}
+        </span>
+      </p>
       <button
         type="button"
         onClick={copy}
+        data-cursor={copied ? "Copied" : "Copy"}
         aria-label={`Copy email address ${email}`}
-        className="group min-w-0 cursor-pointer py-1 text-left pointer-coarse:py-2.5"
+        className="group mt-3 block max-w-full cursor-pointer text-left"
       >
-        <span className="draw-underline [overflow-wrap:anywhere]">{email}</span>
+        <span className="pf-display block text-[clamp(34px,7.2vw,120px)] transition-colors duration-normal ease-brand [overflow-wrap:anywhere] group-hover:text-brand-lime">
+          {email}
+        </span>
       </button>
-      <span role="status" className={`text-[15px] ${copied ? "text-brand-lime" : "text-muted"}`}>
-        {copied ? "Copied" : "Tap to copy"}
-      </span>
     </div>
   );
 }

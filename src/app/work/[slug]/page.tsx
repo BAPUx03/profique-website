@@ -1,19 +1,21 @@
 import { tintOf } from "@/lib/tint";
 import type { Metadata } from "next";
+import { ViewTransition } from "react";
 import { notFound } from "next/navigation";
 import { SplitReveal } from "@/components/motion/SplitReveal";
-import { TransitionLink } from "@/components/motion/TransitionLink";
 import { BrandFlow } from "@/components/sections/shared/BrandFlow";
 import { BrandColours, BrandIdeas } from "@/components/sections/shared/BrandWorld";
 import { BrandStorySection } from "@/components/sections/shared/BrandStorySection";
 import { BrandTale } from "@/components/sections/shared/BrandTale";
+import { ChapterSpread } from "@/components/sections/shared/ChapterSpread";
+import { NextProject } from "@/components/sections/shared/NextProject";
+import { PackStage } from "@/components/sections/shared/PackStage";
 import { FilmShowcase } from "@/components/sections/shared/FilmShowcase";
 import { FinalCta } from "@/components/sections/shared/FinalCta";
-import { PageHero } from "@/components/sections/shared/PageHero";
 import { ProjectScene } from "@/components/sections/shared/ProjectScene";
 import { brandNotes } from "@/content/brand-notes";
 import { getProject, projects } from "@/content/projects";
-import { films } from "@/content/showcase";
+import { films, packs } from "@/content/showcase";
 import { site } from "@/content/site";
 import { websites } from "@/content/websites";
 import { pageMetadata } from "@/lib/metadata";
@@ -43,6 +45,9 @@ export default async function CaseStudyPage({ params }: CaseStudyProps) {
   const web = websites[project.slug];
   const notes = brandNotes[project.slug];
   const projectFilms = films.filter((film) => film.project === project.slug);
+  // Packs to pick up. Tubs, cans, boxes and drinks are round or square, so they are left out of the pouch.
+  const projectPacks = packs.filter((pack) => project.name.startsWith(pack.brand) && !/tub|can|box|revolt/.test(pack.src));
+  const tint = tintOf(project) ?? "#171717";
 
   const meta = [
     ["Client", project.client],
@@ -72,12 +77,27 @@ export default async function CaseStudyPage({ params }: CaseStudyProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
-      <PageHero title={project.name} size="long" intro={project.summary}>
-        <dl className="mt-12 grid grid-cols-2 gap-6 border-t border-border pt-6 lg:grid-cols-4">
+      {/* Full-screen scene with the name over it. The "Next project" scene of the page before grows into it (share="morph"). */}
+      <section data-chapter={project.name} className="relative h-svh min-h-[560px] overflow-hidden">
+        <ViewTransition name={`scene-${project.slug}`} share="morph" default="none">
+          <div className="absolute inset-0">
+            <ProjectScene project={project} priority />
+          </div>
+        </ViewTransition>
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent pb-[clamp(28px,5vw,64px)] pt-48">
+          <div className="container">
+            <SplitReveal as="h1" by="words" text={`${project.name}.`} className="pf-display max-w-[14ch] text-[clamp(48px,10vw,176px)]" />
+            <p className="mt-5 max-w-[52ch] text-lg text-brand-white/85">{project.summary}</p>
+          </div>
+        </div>
+      </section>
+
+      <div className="container pb-(--section-space) pt-10">
+        <dl className="grid grid-cols-2 gap-6 lg:grid-cols-4">
           {meta.map(([label, value]) => (
-            <div key={label}>
-              <dt className="text-[15px] text-muted">{label}</dt>
-              <dd className="mt-1 font-semibold">{value}</dd>
+            <div key={label} className="border-t border-border pt-4">
+              <dt className="pf-label text-muted">{label}</dt>
+              <dd className="mt-2 font-semibold">{value}</dd>
             </div>
           ))}
         </dl>
@@ -90,27 +110,19 @@ export default async function CaseStudyPage({ params }: CaseStudyProps) {
             ))}
           </div>
         ) : null}
-      </PageHero>
-      <div className="relative h-[60svh] overflow-hidden md:h-[88svh]">
-        <ProjectScene project={project} priority />
       </div>
 
       <BrandTale lines={project.tale} name={project.name} />
 
-      <div className="container flex flex-col gap-(--section-space) pb-(--section-space)">
-        {chapters.map(([title, text]) => (
-          <section key={title} className="grid gap-6 md:grid-cols-12">
-            <SplitReveal as="h2" text={title} className="md:col-span-5" />
-            <p className="text-lg leading-[1.6] text-brand-white/80 md:text-xl md:col-span-7">{text}</p>
-          </section>
-        ))}
-      </div>
+      <ChapterSpread chapters={chapters as [string, string][]} images={project.gallery.slice(0, 4)} tint={tint} />
 
       {project.story ? (
         <div className="container pb-(--section-space)">
           <BrandStorySection story={project.story} />
         </div>
       ) : null}
+
+      {projectPacks.length > 0 ? <PackStage packs={projectPacks} brand={projectPacks[0].brand} /> : null}
 
       <div className="container pb-(--section-space)">
         <BrandFlow project={project} />
@@ -122,20 +134,13 @@ export default async function CaseStudyPage({ params }: CaseStudyProps) {
       {project.posters ? null : <BrandColours notes={notes} />}
       <BrandIdeas notes={notes} />
 
-      <TransitionLink
-        href={`/work/${next.slug}`}
-        className="group relative block overflow-hidden border-t border-border no-underline"
-      >
-        <span className="absolute inset-0 scale-105 opacity-0 transition-[opacity,scale] duration-reveal ease-brand group-hover:scale-100 group-hover:opacity-45 group-focus-visible:opacity-45 [@media(hover:none)]:opacity-35">
-          <ProjectScene project={next} decorative />
-        </span>
-        <span className="container relative block py-(--section-space)">
-          <span className="block text-muted">Next project</span>
-          <span className="mt-4 block font-heading text-[clamp(40px,9vw,136px)] font-bold leading-none tracking-[-0.035em]">
-            {next.name}
-          </span>
-        </span>
-      </TransitionLink>
+      <NextProject href={`/work/${next.slug}`} name={next.name}>
+        <ViewTransition name={`scene-${next.slug}`} share="morph" default="none">
+          <div className="absolute inset-0">
+            <ProjectScene project={next} decorative />
+          </div>
+        </ViewTransition>
+      </NextProject>
       <FinalCta />
     </main>
   );

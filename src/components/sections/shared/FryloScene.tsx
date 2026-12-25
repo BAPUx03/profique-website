@@ -116,8 +116,9 @@ export function FryloScene({ label, priority = false, invite }: { label: string;
   return (
     <div
       ref={rootRef}
-      role="img"
-      aria-label={label}
+      role={label ? "img" : undefined}
+      aria-label={label || undefined}
+      aria-hidden={label ? undefined : true}
       className="absolute inset-0 overflow-hidden [container-type:size]"
       style={{ background: "radial-gradient(circle at 70% 120%, #1d5a94 0%, #0b1430 50%, #060a1c 100%)" }}
     >

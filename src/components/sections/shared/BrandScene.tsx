@@ -64,8 +64,9 @@ export function BrandScene({ scene, label, priority = false }: { scene: Scene; l
   return (
     <div
       ref={rootRef}
-      role="img"
-      aria-label={label}
+      role={label ? "img" : undefined}
+      aria-label={label || undefined}
+      aria-hidden={label ? undefined : true}
       className="absolute inset-0 overflow-hidden [container-type:size]"
       style={{ background: scene.background, color: scene.ink }}
     >

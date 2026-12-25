@@ -1,8 +1,10 @@
 import { RevealItems } from "@/components/motion/RevealItems";
+import { RiseColumns } from "@/components/motion/RiseColumns";
+import { inkOn } from "@/lib/tint";
 import { Tag } from "@/components/ui/Tag";
 import type { BrandNotes } from "@/content/brand-notes";
 
-/** The look of the brand: character words and its colours. */
+/** The look of the brand: character words, then its colours as tall columns that rise one by one and fill the width. */
 export function BrandColours({ notes }: { notes: BrandNotes }) {
   return (
     <section aria-labelledby="look-title" className="container pb-(--section-space)">
@@ -17,15 +19,19 @@ export function BrandColours({ notes }: { notes: BrandNotes }) {
           <p className="mt-4 max-w-[52ch] text-brand-white/80">{notes.colourNote}</p>
         </div>
       </div>
-      <RevealItems className="pf-rail mt-10 md:mt-12 md:flex md:gap-6">
+      <RiseColumns className="mt-10 flex h-[min(64svh,620px)] gap-2 md:mt-14 md:gap-3">
         {notes.colours.map((colour) => (
-          <li key={colour.name} className="max-md:w-[38vw] md:flex-1">
-            <div className="aspect-[3/4] rounded-[20px] border border-border" style={{ background: colour.hex }} />
-            <p className="mt-3 font-semibold">{colour.name}</p>
-            <p className="text-[15px] tabular-nums text-muted">{colour.hex}</p>
+          <li
+            key={colour.name}
+            data-rise
+            className="flex min-w-0 flex-1 flex-col justify-end rounded-[16px] border border-white/10 p-3 md:rounded-[24px] md:p-5"
+            style={{ background: colour.hex, color: inkOn(colour.hex) }}
+          >
+            <p className="font-semibold leading-tight [writing-mode:vertical-rl] rotate-180 md:rotate-0 md:[writing-mode:horizontal-tb]">{colour.name}</p>
+            <p className="pf-label mt-1 hidden opacity-75 md:block">{colour.hex}</p>
           </li>
         ))}
-      </RevealItems>
+      </RiseColumns>
     </section>
   );
 }

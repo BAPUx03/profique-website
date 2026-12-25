@@ -17,7 +17,7 @@ export function PageHero({ title, intro, size = "giant", children }: PageHeroPro
         by={size === "giant" ? "chars" : "words"}
         className={
           size === "giant"
-            ? "text-[clamp(56px,14vw,200px)] leading-none"
+            ? "pf-display text-[clamp(56px,15vw,232px)]"
             : "max-w-[18ch] text-[clamp(40px,7vw,104px)]"
         }
       />

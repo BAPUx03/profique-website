@@ -10,13 +10,14 @@ import { Footer } from "@/components/layout/Footer";
 import { LiveFavicon } from "@/components/layout/LiveFavicon";
 import { Preloader } from "@/components/layout/Preloader";
 import { Menu } from "@/components/layout/Menu";
+import { Cursor } from "@/components/layout/Cursor";
 import { site } from "@/content/site";
 import "./globals.css";
 
 const rubik = Rubik({
   variable: "--font-rubik",
   subsets: ["latin"],
-  weight: ["400", "700"],
+  weight: ["400", "700", "800"],
   display: "swap",
 });
 
@@ -81,6 +82,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               </SmoothScroll>
               <FilmGrain />
               <LiveFavicon />
+              <Cursor />
             </>
           }
         >

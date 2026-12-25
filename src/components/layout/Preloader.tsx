@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Logo } from "@/components/ui/Logo";
+import { PfIcon } from "@/components/brand/PfIcon";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { markIntroReady } from "@/lib/intro";
 
@@ -48,10 +48,14 @@ export function Preloader() {
       const left = (seconds: number) => Math.max(0, seconds - CLOSE_SECONDS - spent);
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       const counter = root.querySelector<HTMLElement>("[data-counter]");
+      const ring = root.querySelector("[data-icon-ring]");
       const progress = { value: 0 };
+      // The ring of the icon draws itself as the page loads.
+      gsap.set(ring, { strokeDasharray: 1, strokeDashoffset: 1 });
       const render = () => {
         if (counter) counter.textContent = String(Math.round(progress.value)).padStart(3, "0");
         gsap.set("[data-line]", { scaleX: progress.value / 100 });
+        gsap.set(ring, { strokeDashoffset: 1 - progress.value / 100 });
       };
 
       const close = contextSafe(() => {
@@ -66,11 +70,17 @@ export function Preloader() {
           timeline.call(markIntroReady).to(root, { opacity: 0, duration: 0.3 });
           return;
         }
+        // The words leave, the icon sheds its ring and pF and shrinks to the studio dot, which jumps off the top.
+        // The hero's full stop then falls in from above: the same dot, landing at the end of the sentence.
         timeline
-          .to("[data-content]", { opacity: 0, duration: 0.15 })
-          .to("[data-half='top']", { yPercent: -100, duration: 0.65, ease: "power3.inOut" })
+          .to("[data-fade]", { opacity: 0, y: -16, duration: 0.25, ease: "power2.in", stagger: 0.04 })
+          .to("[data-icon-ring], [data-icon-mark]", { opacity: 0, duration: 0.2 }, "<")
+          .to("[data-icon]", { scale: 0.26, duration: 0.45, ease: "back.in(1.6)" }, "<0.05")
+          .to("[data-icon]", { scaleY: 0.18, scaleX: 0.32, duration: 0.1, ease: "power2.out" })
+          .to("[data-icon]", { y: () => -window.innerHeight * 0.7, scaleX: 0.22, scaleY: 0.3, duration: 0.42, ease: "power2.in" })
+          .to("[data-half='top']", { yPercent: -100, duration: 0.65, ease: "power3.inOut" }, "<0.15")
           .to("[data-half='bottom']", { yPercent: 100, duration: 0.65, ease: "power3.inOut" }, "<")
-          .call(markIntroReady, undefined, "<0.25");
+          .call(markIntroReady, undefined, "<0.2");
       });
 
       const finish = contextSafe(() => {
@@ -80,7 +90,6 @@ export function Preloader() {
         gsap.to(progress, { value: 100, duration: CLOSE_SECONDS, ease: "none", onUpdate: render, onComplete: close });
       });
 
-      if (!reduceMotion) gsap.to("[data-ring]", { rotate: 360, duration: 1.2, ease: "none", repeat: -1 });
       gsap.to(progress, { value: 90, duration: Math.max(0.3, left(MAX_SECONDS)), ease: "power2.out", onUpdate: render });
 
       const eagerImages = Array.from(document.images).filter((image) => image.loading !== "lazy");
@@ -109,22 +118,19 @@ export function Preloader() {
     <div ref={rootRef} data-preloader aria-hidden="true" className="fixed inset-0 z-[90]">
       <div data-half="top" className="absolute inset-x-0 top-0 h-1/2 bg-brand-black" />
       <div data-half="bottom" className="absolute inset-x-0 bottom-0 h-1/2 bg-brand-black" />
-      <div data-content className="absolute inset-0">
-        <div className="absolute left-1/2 top-1/2 grid size-32 -translate-x-1/2 -translate-y-1/2 place-items-center">
-          <div
-            data-ring
-            className="absolute inset-0 rounded-full border-2 border-brand-lime border-r-transparent"
-          />
-          <div className="grid size-24 place-items-center rounded-full bg-brand-lime">
-            <Logo variant="mark" color="black" height={36} alt="" priority />
-          </div>
+      <div className="absolute inset-0">
+        <p data-fade className="pf-label absolute left-[var(--gutter)] top-8 text-muted">Profique — Brand &amp; creative studio</p>
+        <p data-fade className="pf-label absolute right-[var(--gutter)] top-8 text-muted">Make it unmistakable</p>
+        {/* Scaled around the middle of the lime disc, so the disc itself becomes the dot. */}
+        <div data-icon className="absolute left-1/2 top-1/2 w-28 -translate-x-1/2 -translate-y-1/2 origin-[59.7%_41.9%] md:w-36">
+          <PfIcon ring="#ffffff" weight={44} className="block h-auto w-full" />
         </div>
-        <span
-          data-counter
-          className="absolute bottom-8 left-[var(--gutter)] font-body text-2xl font-semibold tabular-nums"
-        >
-          000
-        </span>
+        <div data-fade className="absolute bottom-6 left-[var(--gutter)] flex items-end gap-4">
+          <span data-counter className="pf-display text-[clamp(72px,14vw,200px)] tabular-nums">
+            000
+          </span>
+          <span className="pf-label mb-[0.9em] text-muted">Loading</span>
+        </div>
         <div data-line className="absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-brand-lime" />
       </div>
     </div>

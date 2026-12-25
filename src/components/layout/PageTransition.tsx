@@ -25,7 +25,7 @@ const PANEL_DURATION = 0.5;
 /**
  * Lime dot that grows over the page on internal navigation, with the mark in the middle.
  * Enter: opens from the place that was pressed (0.5s), then the route changes.
- * Exit: once the new route renders, the panel continues off the top (0.5s).
+ * Exit: once the new route renders, the circle closes into the lime full stop of the new title (0.65s).
  * Under prefers-reduced-motion the route changes immediately.
  */
 export function PageTransition({ children }: { children: ReactNode }) {
@@ -57,21 +57,31 @@ export function PageTransition({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  // The route has changed: reveal the new page by sending the panel off the top.
+  // The route has changed: the lime shrinks into the full stop of the new page's title, so the dot carries you in.
+  // Without such a dot it closes into the middle of the screen.
   useEffect(() => {
     const panel = panelRef.current;
     if (!panel || !busyRef.current) return;
 
     busyRef.current = false;
+    const dot = document.querySelector<HTMLElement>("#content h1 .pf-dot, #content [data-hero-dot]");
+    const box = dot?.getBoundingClientRect();
+    // Where the dot will rest: its intro may still hold it above its place, so its own movement is taken off.
+    const shift = dot ? new DOMMatrix(getComputedStyle(dot).transform) : null;
+    const inView = box && shift && box.bottom - shift.m42 > 0 && box.top - shift.m42 < window.innerHeight;
+    panel.style.setProperty("--from-x", inView ? `${box.left + box.width / 2 - shift.m41}px` : "50%");
+    panel.style.setProperty("--from-y", inView ? `${box.top + box.height / 2 - shift.m42}px` : "50%");
+    gsap.to(panel.firstElementChild, { scale: 0, duration: PANEL_DURATION * 0.6, ease: "power2.in" });
     gsap.fromTo(
       panel,
-      { yPercent: 0 },
+      { "--open": 1 },
       {
-        yPercent: -100,
-        duration: PANEL_DURATION,
-        ease: "brand",
+        "--open": 0,
+        duration: PANEL_DURATION * 1.3,
+        ease: "power3.inOut",
         onComplete: () => {
-          gsap.set(panel, { yPercent: 0, visibility: "hidden", "--open": 0 });
+          gsap.set(panel, { visibility: "hidden" });
+          gsap.set(panel.firstElementChild, { scale: 1 });
         },
       },
     );

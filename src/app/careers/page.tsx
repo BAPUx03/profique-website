@@ -1,7 +1,8 @@
+import { ChasingDot } from "@/components/motion/ChasingDot";
 import { SplitReveal } from "@/components/motion/SplitReveal";
 import { FinalCta } from "@/components/sections/shared/FinalCta";
-import { PageHero } from "@/components/sections/shared/PageHero";
 import { Accordion } from "@/components/ui/Accordion";
+import { Button } from "@/components/ui/Button";
 import { perks, roles, type Role } from "@/content/company";
 import { site } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
@@ -33,31 +34,61 @@ function RoleDetail({ role }: { role: Role }) {
   );
 }
 
+/** Perk cards: the first is large and lime, the others fill in around it. */
+const BENTO = [
+  "bg-brand-lime text-brand-black md:col-span-3 md:row-span-2",
+  "bg-surface md:col-span-3",
+  "bg-charcoal md:col-span-2",
+  "bg-soft text-brand-black md:col-span-1",
+];
+
 export default function CareersPage() {
   return (
     <main>
-      <PageHero title="Careers" intro={intro} />
-      <section className="container">
-        <SplitReveal as="h2" by="words" text="What you can expect." />
-        <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-          {perks.map((perk) => (
-            <div key={perk.title} className="border-t border-border pt-6">
-              <h3>{perk.title}</h3>
-              <p className="mt-3 text-brand-white/80">{perk.text}</p>
-            </div>
-          ))}
+      {/* The line misses its full stop until the mouse finds it: the dot chases the pointer around the opening. */}
+      <header data-chapter="Careers" className="relative flex min-h-[88svh] flex-col justify-end overflow-hidden">
+        <div className="container pb-(--section-space) pt-32">
+          <p className="pf-label text-brand-lime">Careers</p>
+          <h1 className="pf-display mt-6 max-w-[11ch] text-[clamp(52px,10vw,168px)]">
+            Come make it unmistakable
+            <ChasingDot />
+          </h1>
+          <p className="mt-8 max-w-[52ch] text-lg text-brand-white/80">{intro}</p>
         </div>
+      </header>
+
+      <section data-chapter="What you can expect" className="container">
+        <SplitReveal as="h2" by="words" text="What you can expect." />
+        {/* A bento of perks: one large, the rest around it, each in a colour of the studio. */}
+        <ul className="mt-12 grid gap-4 md:grid-cols-6 md:grid-rows-2">
+          {perks.map((perk, index) => (
+            <li
+              key={perk.title}
+              data-focus={index === 0 || index === 3 ? "dark" : undefined}
+              className={`flex min-h-[220px] flex-col justify-between rounded-[24px] p-7 md:p-9 ${BENTO[index % BENTO.length]}`}
+            >
+              <span className="pf-label opacity-70">{String(index + 1).padStart(2, "0")}</span>
+              <span>
+                <span className={`pf-display block ${index === 0 ? "text-[clamp(40px,5vw,80px)]" : "text-[clamp(30px,3vw,44px)]"}`}>{perk.title}</span>
+                <span className="mt-3 block max-w-[40ch] opacity-80">{perk.text}</span>
+              </span>
+            </li>
+          ))}
+        </ul>
       </section>
-      <section className="container py-(--section-space)">
+
+      <section data-chapter="Open roles" className="container py-(--section-space)">
         <SplitReveal as="h2" by="words" text="Open roles." className="mb-10" />
         {roles.length === 0 ? (
-          <p className="max-w-[48ch] text-lg text-brand-white/80">
-            There are no open roles right now, but we are always happy to see good work. Send your portfolio to{" "}
-            <a href={`mailto:${site.email}?subject=Portfolio`}>
-              {site.email}
-            </a>
-            .
-          </p>
+          <div className="flex flex-col items-start gap-8 rounded-[28px] border border-border p-8 md:flex-row md:items-end md:justify-between md:p-12">
+            <div>
+              <p className="pf-display text-[clamp(32px,4vw,60px)]">No open roles right now.</p>
+              <p className="mt-4 max-w-[48ch] text-lg text-brand-white/80">We are always happy to see good work. Send us your portfolio and we will write back.</p>
+            </div>
+            <Button href={`mailto:${site.email}?subject=Portfolio`} size="lg">
+              Send your portfolio
+            </Button>
+          </div>
         ) : null}
         <Accordion
           items={roles.map((role, index) => ({

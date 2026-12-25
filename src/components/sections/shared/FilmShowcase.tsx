@@ -17,6 +17,7 @@ function FilmCard({ film, onOpen }: { film: Film; onOpen: () => void }) {
     <button
       type="button"
       onClick={onOpen}
+      data-cursor="Play"
       className="group block w-full cursor-pointer text-left"
     >
       <span className={`relative block overflow-hidden rounded-[24px] bg-surface ${landscape ? "aspect-video" : "aspect-[9/16]"}`}>

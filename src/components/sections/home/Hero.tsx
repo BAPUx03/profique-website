@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { HeroMark } from "@/components/sections/home/HeroMark";
+import { HeroMark3D } from "@/components/sections/home/HeroMark3D";
 import { Button } from "@/components/ui/Button";
 import { Logo } from "@/components/ui/Logo";
 import { site } from "@/content/site";
@@ -53,12 +54,28 @@ export function Hero({ display = "headline" }: HeroProps) {
 
         // Scroll-out runs on the wrapper, so it never fights the intro on the characters.
         gsap.to("[data-hero-title]", {
-          scale: 0.92,
-          yPercent: 40,
-          opacity: 0.3,
-          transformOrigin: "left center",
+          yPercent: 30,
+          opacity: 0,
           ease: "none",
           scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: true },
+        });
+        // The statement and buttons leave early, so nothing of the hero floats over the manifesto while the mark flies.
+        // They fade as a block: their own opacity belongs to the intro.
+        gsap.to("[data-hero-bottom]", {
+          opacity: 0,
+          y: -40,
+          ease: "none",
+          scrollTrigger: { trigger: root, start: "top top", end: "45% top", scrub: true },
+        });
+        // The sentence comes apart: letters drift away from the middle, rise or fall and turn. x, y and rotation are free;
+        // the intro only moves yPercent, so the two never fight.
+        const middle = (chars.length - 1) / 2;
+        gsap.to(chars, {
+          x: (index) => (index - middle) * gsap.utils.random(14, 26),
+          y: () => gsap.utils.random(-140, 140),
+          rotation: () => gsap.utils.random(-35, 35),
+          ease: "none",
+          scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: 0.6 },
         });
         gsap.fromTo(
           "[data-scroll-line]",
@@ -91,6 +108,7 @@ export function Hero({ display = "headline" }: HeroProps) {
   return (
     <section
       ref={rootRef}
+      data-chapter="Intro"
       className="relative overflow-hidden"
     >
       <div
@@ -99,15 +117,17 @@ export function Hero({ display = "headline" }: HeroProps) {
         className="pointer-events-none absolute left-0 top-0 hidden size-[600px] rounded-full bg-brand-lime opacity-[0.08] blur-[120px] [@media(pointer:fine)]:block"
       />
 
-      <div className="container relative flex min-h-svh flex-col justify-between pb-10 pt-28 md:pt-32">
+      {/* The 3D mark is fixed over the page until the manifesto; the text stays above it. */}
+      <HeroMark3D />
+      <div className="container relative z-[2] flex min-h-svh flex-col justify-between pb-10 pt-28 md:pt-32">
       <p
         data-hero-fade
-        className="relative font-body text-[13px] font-semibold uppercase tracking-[0.08em] text-muted"
+        className="pf-label relative text-muted"
       >
         Brand &amp; creative studio — India
       </p>
 
-      <HeroMark />
+      <HeroMark everywhere />
 
       <div className="relative mt-auto pt-6 md:pt-12">
         <div data-hero-title>
@@ -118,7 +138,7 @@ export function Hero({ display = "headline" }: HeroProps) {
           ) : (
             <h1
               aria-label={site.tagline}
-              className="font-heading text-[clamp(40px,13.4vw,192px)] font-bold leading-[0.95] tracking-[-0.035em]"
+              className="pf-display text-[clamp(40px,13.4vw,192px)]"
             >
               <span aria-hidden="true" className="block whitespace-nowrap">
                 <span data-hero-line>Make it</span>
@@ -131,7 +151,7 @@ export function Hero({ display = "headline" }: HeroProps) {
           )}
         </div>
 
-        <div className="mt-10 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+        <div data-hero-bottom className="mt-10 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
           <p data-hero-fade className="max-w-[40ch] text-lg leading-[1.6] text-brand-white/80">
             {site.heroStatement}
           </p>

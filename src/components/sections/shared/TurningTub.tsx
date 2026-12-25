@@ -60,5 +60,5 @@ export function TurningTub({ label, alt, className = "" }: { label: string; alt:
     };
   }, [label]);
 
-  return <canvas ref={canvasRef} data-tub role="img" aria-label={alt} width={720} height={880} className={className} />;
+  return <canvas ref={canvasRef} data-tub role={alt ? "img" : undefined} aria-label={alt || undefined} aria-hidden={alt ? undefined : true} width={720} height={880} className={className} />;
 }

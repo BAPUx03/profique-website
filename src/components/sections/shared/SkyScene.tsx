@@ -124,8 +124,9 @@ export function SkyScene({ label, priority = false, invite = false }: { label: s
   return (
     <div
       ref={rootRef}
-      role="img"
-      aria-label={label}
+      role={label ? "img" : undefined}
+      aria-label={label || undefined}
+      aria-hidden={label ? undefined : true}
       data-sky
       className="absolute inset-0 overflow-hidden [container-type:size]"
       style={{ background: "#f7f5ee" }}

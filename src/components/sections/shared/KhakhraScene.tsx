@@ -101,7 +101,7 @@ export function KhakhraScene({ label, priority = false, invite = false }: Khakhr
   );
 
   return (
-    <div ref={rootRef} role="img" aria-label={label} data-khakhra className="absolute inset-0 overflow-hidden bg-[#f67c37] [container-type:size]">
+    <div ref={rootRef} role={label ? "img" : undefined} aria-label={label || undefined} aria-hidden={label ? undefined : true} data-khakhra className="absolute inset-0 overflow-hidden bg-[#f67c37] [container-type:size]">
       <div className="pf-khakhra absolute aspect-[2000/747]">
         {/* The label wraps around a tub, so its landscape repeats without a seam. */}
         <div className="absolute -left-full w-[300%]" style={land} />

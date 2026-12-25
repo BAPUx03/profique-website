@@ -83,6 +83,7 @@ export function PrCard({ group }: { group: PrGroup }) {
         type="button"
         aria-haspopup="dialog"
         onClick={() => setOpen(true)}
+        data-cursor="Open"
         className="group block w-full cursor-pointer text-left"
       >
         <span className="relative block aspect-square overflow-hidden rounded-[24px] md:aspect-[4/3]" style={{ background: group.background }}>
@@ -91,7 +92,7 @@ export function PrCard({ group }: { group: PrGroup }) {
               key={reel.id}
               className={`absolute inset-0 m-auto aspect-[9/16] h-[60%] overflow-hidden rounded-[14px] shadow-[0_18px_40px_rgba(0,0,0,0.35)] transition-transform duration-reveal ease-brand md:h-[70%] md:rounded-[18px] ${PLACES[(index + 2) % 3]}`}
             >
-              <ContentImage src={`/reels/${reel.id}.jpg`} alt="" sizes="(min-width: 768px) 20vw, 38vw" />
+              <ContentImage src={`/reels/${reel.id}.webp`} alt="" sizes="(min-width: 768px) 20vw, 38vw" />
             </span>
           ))}
         </span>

@@ -31,11 +31,15 @@ export async function generateMetadata({ params }: ArticleProps): Promise<Metada
 function Block({ block }: { block: JournalBlock }) {
   switch (block.type) {
     case "h2":
-      return <h2 className="mt-6 text-[clamp(28px,3vw,40px)]">{block.text}</h2>;
+      return <h2 className="mt-8 text-[clamp(30px,3.4vw,46px)]">{block.text}</h2>;
     case "quote":
+      // Pull quote: wider than the text, with a big lime mark.
       return (
-        <blockquote className="my-6 border-l-4 border-brand-lime pl-6 font-heading text-[clamp(26px,3vw,40px)] font-bold leading-[1.2] tracking-[-0.02em]">
-          {block.text}
+        <blockquote className="relative my-10 md:-mx-[clamp(0px,8vw,140px)]">
+          <span aria-hidden="true" className="pf-display absolute -top-[0.35em] left-0 text-[clamp(96px,12vw,180px)] leading-none text-brand-lime">
+            “
+          </span>
+          <p className="pf-editorial relative max-w-none pt-[0.9em] text-[clamp(32px,4.4vw,64px)] text-brand-white">{block.text}</p>
         </blockquote>
       );
     case "list":
@@ -73,7 +77,11 @@ export default async function ArticlePage({ params }: ArticleProps) {
             <ContentImage src={post.cover.src} alt={post.cover.alt} sizes="(min-width: 1400px) 1280px, 100vw" />
           </ClipReveal>
         </div>
-        <div className="mx-auto flex max-w-[calc(68ch+2*var(--gutter))] flex-col gap-6 px-[var(--gutter)] py-(--section-space) text-lg leading-[1.7]">
+        {/* How far through the note: a lime dot travels down a line at the side (wide screens). */}
+        <span aria-hidden="true" className="pf-read-rail">
+          <span className="pf-read-dot" />
+        </span>
+        <div className="mx-auto flex max-w-[calc(64ch+2*var(--gutter))] flex-col gap-6 px-[var(--gutter)] py-(--section-space) text-[19px] leading-[1.75] text-brand-white/90 md:text-[21px]">
           {post.body.map((block, index) => (
             <Block key={index} block={block} />
           ))}

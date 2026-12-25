@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { ContentImage } from "@/components/ui/ContentImage";
 
 /** Plays silently while it is on screen. Nothing downloads before that, and reduced motion keeps the poster. */
 export function LoopingVideo({ src, poster }: { src: string; poster: string }) {
@@ -21,11 +22,13 @@ export function LoopingVideo({ src, poster }: { src: string; poster: string }) {
       video.pause();
     };
   }, []);
+  // The poster is a lazy, resized next/image under the video: a <video poster> would download on page load.
   return (
+    <>
+    <ContentImage src={poster} alt="" sizes="(min-width: 768px) 50vw, 100vw" />
     <video
       ref={ref}
       src={src}
-      poster={poster}
       muted
       loop
       playsInline
@@ -33,5 +36,6 @@ export function LoopingVideo({ src, poster }: { src: string; poster: string }) {
       aria-hidden="true"
       className="absolute inset-0 h-full w-full object-cover"
     />
+    </>
   );
 }
